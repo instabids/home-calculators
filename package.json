@@ -1,0 +1,132 @@
+{
+  "name": "@instabids/home-calculators",
+  "version": "1.0.0",
+  "description": "Keyless React and vanilla JavaScript embeds for 165 home-improvement calculators (104 live widgets via instabids.ai/us/embed/w.js) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.",
+  "license": "MIT",
+  "author": "InstaBids Labs, Inc. <support@instabids.ai>",
+  "homepage": "https://instabids.ai/us/calculators",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/instabids/home-calculators.git"
+  },
+  "bugs": {
+    "url": "https://github.com/instabids/home-calculators/issues"
+  },
+  "keywords": [
+    "home-calculators",
+    "construction-calculators",
+    "home-improvement",
+    "material-takeoff",
+    "roof-calculator",
+    "roofing",
+    "hvac",
+    "btu-calculator",
+    "solar",
+    "concrete",
+    "plumbing",
+    "electrical",
+    "building-permits",
+    "rebates",
+    "react",
+    "embed",
+    "widget",
+    "open-data",
+    "cc-by-4.0",
+    "mcp",
+    "ai-agents",
+    "llms-txt",
+    "cursor",
+    "lovable",
+    "bolt",
+    "v0",
+    "claude-code",
+    "realtor",
+    "real-estate",
+    "hoa",
+    "contractor-website",
+    "home-inspection",
+    "calculator-widget",
+    "nextjs",
+    "mcp-server",
+    "agent-skills"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./react": {
+      "types": "./dist/esm/react.d.ts",
+      "import": "./dist/esm/react.js",
+      "require": "./dist/cjs/react.js"
+    },
+    "./catalog": {
+      "types": "./dist/esm/catalog.d.ts",
+      "import": "./dist/esm/catalog.js",
+      "require": "./dist/cjs/catalog.js"
+    },
+    "./datasets": {
+      "types": "./dist/esm/datasets.d.ts",
+      "import": "./dist/esm/datasets.js",
+      "require": "./dist/cjs/datasets.js"
+    },
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "server.json",
+    "AGENTS.md",
+    "context7.json",
+    "llms.txt",
+    "llms-full.txt",
+    "llms-install.md",
+    "SKILL.md",
+    ".cursorrules",
+    ".cursor/rules/instabids-home-calculators.mdc",
+    ".agents/skills/instabids-home-calculators/SKILL.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "mcpName": "io.github.instabids/home-calculators",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

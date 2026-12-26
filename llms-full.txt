@@ -1,0 +1,2852 @@
+# InstaBids Home Calculators: complete reference
+
+Generated from src/catalog.ts and src/datasets.ts. Catalog snapshot date: 2026-12-26.
+The date describes catalog metadata, not a claim of current remote data availability.
+All 104 live embeds are listed below; select exact LIVE_EMBED_SLUGS members.
+The 165 calculator definitions include additional entries without live embeds.
+Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
+
+## Machine-readable catalog
+
+```json
+{
+  "package": "@instabids/home-calculators",
+  "sdkLicense": "MIT",
+  "dataLicense": "CC BY 4.0",
+  "CATALOG_SNAPSHOT_DATE": "2026-12-26",
+  "refreshCadenceDays": 30,
+  "apiKeysRequired": false,
+  "calculatorSpecCount": 165,
+  "liveEmbedCount": 104,
+  "liveCalculators": [
+    {
+      "slug": "paint",
+      "title": "Paint Calculator — Wall & Ceiling Gallons + Primer",
+      "category": "Interior & Exterior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/paint",
+      "canonicalUrl": "https://instabids.ai/us/calculators/paint"
+    },
+    {
+      "slug": "roof-replacement-cost",
+      "title": "Roof Replacement Cost Calculator — Squares & Tear-Off",
+      "category": "Roofing & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/roof-replacement-cost",
+      "canonicalUrl": "https://instabids.ai/us/calculators/roof-replacement-cost"
+    },
+    {
+      "slug": "bathroom-remodel-cost",
+      "title": "Bathroom Remodel Cost Calculator — Tile & Scope",
+      "category": "Kitchen & Bath",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/bathroom-remodel-cost",
+      "canonicalUrl": "https://instabids.ai/us/calculators/bathroom-remodel-cost"
+    },
+    {
+      "slug": "radiant-floor-heating",
+      "title": "Radiant Floor Heating Calculator (PEX & Watts)",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/radiant-floor-heating",
+      "canonicalUrl": "https://instabids.ai/us/calculators/radiant-floor-heating"
+    },
+    {
+      "slug": "concrete",
+      "title": "Concrete Calculator — Cubic Yards, Bags & Slab",
+      "category": "Structural & Flatwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/concrete",
+      "canonicalUrl": "https://instabids.ai/us/calculators/concrete"
+    },
+    {
+      "slug": "epoxy-garage-floor",
+      "title": "Epoxy Garage Floor Calculator (Gallons & Flake)",
+      "category": "Concrete & Floor Coatings",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/epoxy-garage-floor",
+      "canonicalUrl": "https://instabids.ai/us/calculators/epoxy-garage-floor"
+    },
+    {
+      "slug": "ceiling-fan-sizing",
+      "title": "Ceiling Fan Size Calculator (ENERGY STAR)",
+      "category": "Electrical & Lighting",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/ceiling-fan-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/ceiling-fan-sizing"
+    },
+    {
+      "slug": "tile-grout-mortar",
+      "title": "Tile & Grout Calculator (Boxes, Bags & Backer Board)",
+      "category": "Flooring & Wet-Area Tile",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tile-grout-mortar",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tile-grout-mortar"
+    },
+    {
+      "slug": "solar-sizing",
+      "title": "Solar Panel Size Calculator (kW DC & Panel Count)",
+      "category": "Solar PV, Energy & Electrical",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/solar-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/solar-sizing"
+    },
+    {
+      "slug": "solar-battery-sizing",
+      "title": "Solar Battery Size Calculator (kWh, Modules & Scope)",
+      "category": "Electrical & Electrification",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/solar-battery-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/solar-battery-sizing"
+    },
+    {
+      "slug": "furnace-sizing",
+      "title": "Furnace Size Calculator (AFUE, Altitude & Vent)",
+      "category": "HVAC, Ventilation & Ductwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/furnace-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/furnace-sizing"
+    },
+    {
+      "slug": "deck-boards",
+      "title": "Deck Board Calculator — Boards, Joists & Fasteners",
+      "category": "Outdoor Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/deck-boards",
+      "canonicalUrl": "https://instabids.ai/us/calculators/deck-boards"
+    },
+    {
+      "slug": "btu-hvac-sizing",
+      "title": "BTU Calculator — Cooling Tonnage & Heating Load",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/btu-hvac-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/btu-hvac-sizing"
+    },
+    {
+      "slug": "square-footage",
+      "title": "Square Footage Calculator — Rooms, Shapes & Waste",
+      "category": "Area & Takeoffs",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/square-footage",
+      "canonicalUrl": "https://instabids.ai/us/calculators/square-footage"
+    },
+    {
+      "slug": "roof-squares",
+      "title": "Roof Squares Calculator (Pitch & Tear-Off Scope)",
+      "category": "Roofing & Exterior Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/roof-squares",
+      "canonicalUrl": "https://instabids.ai/us/calculators/roof-squares"
+    },
+    {
+      "slug": "fence-materials",
+      "title": "Fence Materials Calculator (Posts, Rails & Pickets)",
+      "category": "Site & Perimeter",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/fence-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/fence-materials"
+    },
+    {
+      "slug": "mulch",
+      "title": "Mulch Calculator (Cubic Yards, Bags & Bed Depth)",
+      "category": "Landscaping & Grounds",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/mulch",
+      "canonicalUrl": "https://instabids.ai/us/calculators/mulch"
+    },
+    {
+      "slug": "gravel",
+      "title": "Gravel Calculator (Cubic Yards, Tons & Compaction)",
+      "category": "Sitework & Aggregates",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/gravel",
+      "canonicalUrl": "https://instabids.ai/us/calculators/gravel"
+    },
+    {
+      "slug": "electrical-panel-load",
+      "title": "Electrical Panel Load Calculator (NEC 220.82 Amps)",
+      "category": "Electrical & Electrification",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/electrical-panel-load",
+      "canonicalUrl": "https://instabids.ai/us/calculators/electrical-panel-load"
+    },
+    {
+      "slug": "attic-insulation-sizing",
+      "title": "Attic Insulation Calculator (2021 IECC R-Value)",
+      "category": "Insulation & Weatherization",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/attic-insulation-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/attic-insulation-sizing"
+    },
+    {
+      "slug": "drywall",
+      "title": "Drywall Calculator (Sheets, Compound, Tape & Screws)",
+      "category": "Interior Walls & Ceilings",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/drywall",
+      "canonicalUrl": "https://instabids.ai/us/calculators/drywall"
+    },
+    {
+      "slug": "siding-materials",
+      "title": "Siding Calculator (Squares, Planks, Housewrap & Trim)",
+      "category": "Exterior Siding & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/siding-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/siding-materials"
+    },
+    {
+      "slug": "dehumidifier-sizing",
+      "title": "Dehumidifier Sizing Calculator (DOE 2019 Pints/Day)",
+      "category": "HVAC, Ventilation & Moisture",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/dehumidifier-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/dehumidifier-sizing"
+    },
+    {
+      "slug": "ac-tonnage",
+      "title": "AC Tonnage Calculator (Central Tons, BTU & CFM)",
+      "category": "HVAC, Ventilation & Ductwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/ac-tonnage",
+      "canonicalUrl": "https://instabids.ai/us/calculators/ac-tonnage"
+    },
+    {
+      "slug": "ev-charger-sizing",
+      "title": "EV Charger Size Calculator (Breaker Amps & AWG)",
+      "category": "Electrical, EV Charging & Feeders",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/ev-charger-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/ev-charger-sizing"
+    },
+    {
+      "slug": "water-heater-sizing",
+      "title": "Water Heater Size Calculator (FHR & Tankless GPM)",
+      "category": "Plumbing & Hot Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/water-heater-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/water-heater-sizing"
+    },
+    {
+      "slug": "roof-pitch",
+      "title": "Roof Pitch Calculator (X:12 Ratio, Angle & Rafters)",
+      "category": "Roofing & Framing",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/roof-pitch",
+      "canonicalUrl": "https://instabids.ai/us/calculators/roof-pitch"
+    },
+    {
+      "slug": "carpet",
+      "title": "Carpet Calculator (Sq Yards, 12/15-Ft Rolls & Pad)",
+      "category": "Flooring & Interior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/carpet",
+      "canonicalUrl": "https://instabids.ai/us/calculators/carpet"
+    },
+    {
+      "slug": "grass-seed",
+      "title": "Grass Seed Calculator (Pounds, Bags & Fertilizer)",
+      "category": "Lawn & Landscaping",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/grass-seed",
+      "canonicalUrl": "https://instabids.ai/us/calculators/grass-seed"
+    },
+    {
+      "slug": "cubic-yard",
+      "title": "Cubic Yard Calculator (Volume, Bags & Bulk Delivery)",
+      "category": "Volume, Excavation & Bulk Materials",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/cubic-yard",
+      "canonicalUrl": "https://instabids.ai/us/calculators/cubic-yard"
+    },
+    {
+      "slug": "backsplash-tile",
+      "title": "Backsplash Tile Calculator (Boxes, Grout & Trim)",
+      "category": "Flooring, Tile & Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/backsplash-tile",
+      "canonicalUrl": "https://instabids.ai/us/calculators/backsplash-tile"
+    },
+    {
+      "slug": "hardwood-flooring",
+      "title": "Hardwood Flooring Calculator (Cartons, Cleats & Glue)",
+      "category": "Flooring, Tile & Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/hardwood-flooring",
+      "canonicalUrl": "https://instabids.ai/us/calculators/hardwood-flooring"
+    },
+    {
+      "slug": "laminate-flooring",
+      "title": "Laminate Flooring Calculator (Cartons & Trim)",
+      "category": "Flooring, Tile & Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/laminate-flooring",
+      "canonicalUrl": "https://instabids.ai/us/calculators/laminate-flooring"
+    },
+    {
+      "slug": "artificial-turf",
+      "title": "Artificial Turf Calculator (15-Ft Rolls & Infill)",
+      "category": "Lawn, Grading & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/artificial-turf",
+      "canonicalUrl": "https://instabids.ai/us/calculators/artificial-turf"
+    },
+    {
+      "slug": "countertop-square-footage",
+      "title": "Countertop Sq Ft Calculator (Quartz, Granite)",
+      "category": "Kitchen, Bath & Cabinetry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/countertop-square-footage",
+      "canonicalUrl": "https://instabids.ai/us/calculators/countertop-square-footage"
+    },
+    {
+      "slug": "vinyl-fence",
+      "title": "Vinyl Fence Calculator (Panels, 5×5 Posts & Gates)",
+      "category": "Fencing, Decking & Exterior Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/vinyl-fence",
+      "canonicalUrl": "https://instabids.ai/us/calculators/vinyl-fence"
+    },
+    {
+      "slug": "gutter-guards",
+      "title": "Gutter Guards Calculator (Sections, Miters & Caps)",
+      "category": "Roofing, Siding & Drainage",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/gutter-guards",
+      "canonicalUrl": "https://instabids.ai/us/calculators/gutter-guards"
+    },
+    {
+      "slug": "paver-patio",
+      "title": "Paver Patio Calculator (Pavers, Base Gravel & Sand)",
+      "category": "Hardscaping, Patios & Drainage",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/paver-patio",
+      "canonicalUrl": "https://instabids.ai/us/calculators/paver-patio"
+    },
+    {
+      "slug": "sod",
+      "title": "Sod Calculator (Pallets, Rolls, Weight & Topsoil)",
+      "category": "Lawn, Grading & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/sod",
+      "canonicalUrl": "https://instabids.ai/us/calculators/sod"
+    },
+    {
+      "slug": "brick-block",
+      "title": "Brick & Block Calculator (Brick, CMU, Mortar & Grout)",
+      "category": "Masonry & Structural Walls",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/brick-block",
+      "canonicalUrl": "https://instabids.ai/us/calculators/brick-block"
+    },
+    {
+      "slug": "exterior-paint",
+      "title": "Exterior House Paint Calculator (Siding & Trim)",
+      "category": "Exterior & Siding",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/exterior-paint",
+      "canonicalUrl": "https://instabids.ai/us/calculators/exterior-paint"
+    },
+    {
+      "slug": "asphalt",
+      "title": "Asphalt Calculator (Driveway Tons & Base Stone)",
+      "category": "Driveways & Paving",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/asphalt",
+      "canonicalUrl": "https://instabids.ai/us/calculators/asphalt"
+    },
+    {
+      "slug": "metal-roof",
+      "title": "Metal Roof Calculator (Panels, Cut Length & Trim)",
+      "category": "Roofing, Siding & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/metal-roof",
+      "canonicalUrl": "https://instabids.ai/us/calculators/metal-roof"
+    },
+    {
+      "slug": "wood-fence",
+      "title": "Wood Fence Calculator (Pickets, 4x4 Posts & Rails)",
+      "category": "Decks, Fences & Outdoor",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/wood-fence",
+      "canonicalUrl": "https://instabids.ai/us/calculators/wood-fence"
+    },
+    {
+      "slug": "retaining-wall",
+      "title": "Retaining Wall Calculator (Blocks, #57 Stone & Cap)",
+      "category": "Hardscaping, Sitework & Structural Walls",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/retaining-wall",
+      "canonicalUrl": "https://instabids.ai/us/calculators/retaining-wall"
+    },
+    {
+      "slug": "flooring-materials",
+      "title": "Flooring Calculator (LVP, Wood, 12'/15')",
+      "category": "Flooring, Tile & Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/flooring-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/flooring-materials"
+    },
+    {
+      "slug": "stud-framing",
+      "title": "Wall Stud Framing Calculator (16\" & 24\" OC Studs)",
+      "category": "Framing, Carpentry & Remodeling",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/stud-framing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/stud-framing"
+    },
+    {
+      "slug": "rebar",
+      "title": "Rebar Calculator (Slab Grid, Footings & 40d Splices)",
+      "category": "Concrete, Footings & Sitework",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/rebar",
+      "canonicalUrl": "https://instabids.ai/us/calculators/rebar"
+    },
+    {
+      "slug": "deck-stain",
+      "title": "Deck Stain Calculator (Boards, Railings & Coats)",
+      "category": "Decks, Fences & Outdoor",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/deck-stain",
+      "canonicalUrl": "https://instabids.ai/us/calculators/deck-stain"
+    },
+    {
+      "slug": "hardwood-refinishing",
+      "title": "Hardwood Refinishing Calculator (Stain & Poly)",
+      "category": "Flooring, Tile & Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/hardwood-refinishing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/hardwood-refinishing"
+    },
+    {
+      "slug": "aluminum-fence",
+      "title": "Aluminum Fence Calculator (6-ft Panels & Gates)",
+      "category": "Fencing, Decking & Exterior Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/aluminum-fence",
+      "canonicalUrl": "https://instabids.ai/us/calculators/aluminum-fence"
+    },
+    {
+      "slug": "shed-foundation",
+      "title": "Shed Foundation Calculator (Stone, Timbers & Deck)",
+      "category": "Fencing, Decking & Exterior Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/shed-foundation",
+      "canonicalUrl": "https://instabids.ai/us/calculators/shed-foundation"
+    },
+    {
+      "slug": "bathroom-exhaust-fan",
+      "title": "Bathroom Exhaust Fan Calculator",
+      "category": "HVAC, Ventilation & Moisture",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/bathroom-exhaust-fan",
+      "canonicalUrl": "https://instabids.ai/us/calculators/bathroom-exhaust-fan"
+    },
+    {
+      "slug": "vinyl-siding",
+      "title": "Vinyl Siding Calculator (Squares, Panels & Trim)",
+      "category": "Exterior & Siding",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/vinyl-siding",
+      "canonicalUrl": "https://instabids.ai/us/calculators/vinyl-siding"
+    },
+    {
+      "slug": "chain-link-fence",
+      "title": "Chain Link Fence Calculator (50-Ft Rolls & Posts)",
+      "category": "Decks, Fences & Outdoor",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/chain-link-fence",
+      "canonicalUrl": "https://instabids.ai/us/calculators/chain-link-fence"
+    },
+    {
+      "slug": "shower-tile",
+      "title": "Shower Tile Calculator (Walls, Mosaic & Membrane)",
+      "category": "Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/shower-tile",
+      "canonicalUrl": "https://instabids.ai/us/calculators/shower-tile"
+    },
+    {
+      "slug": "concrete-walkway",
+      "title": "Concrete Walkway Calculator (Cu Yd, Gravel & Joints)",
+      "category": "Concrete, Masonry & Earthwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/concrete-walkway",
+      "canonicalUrl": "https://instabids.ai/us/calculators/concrete-walkway"
+    },
+    {
+      "slug": "roof-square-footage",
+      "title": "Roof Square Footage Calculator — Pitch & Squares",
+      "category": "Roofing & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/roof-square-footage",
+      "canonicalUrl": "https://instabids.ai/us/calculators/roof-square-footage"
+    },
+    {
+      "slug": "cabinet-paint",
+      "title": "Cabinet Paint Calculator (Primer & Enamel Quarts)",
+      "category": "Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/cabinet-paint",
+      "canonicalUrl": "https://instabids.ai/us/calculators/cabinet-paint"
+    },
+    {
+      "slug": "fence-stain",
+      "title": "Fence Stain Calculator (Gallons, Pails & Cleaner)",
+      "category": "Paint & Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/fence-stain",
+      "canonicalUrl": "https://instabids.ai/us/calculators/fence-stain"
+    },
+    {
+      "slug": "stamped-concrete",
+      "title": "Stamped Concrete Calculator (Cu Yd & Hardener)",
+      "category": "Concrete, Masonry & Earthwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/stamped-concrete",
+      "canonicalUrl": "https://instabids.ai/us/calculators/stamped-concrete"
+    },
+    {
+      "slug": "fiber-cement-siding",
+      "title": "Fiber Cement Siding Calculator (12-Ft Planks)",
+      "category": "Exterior & Siding",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/fiber-cement-siding",
+      "canonicalUrl": "https://instabids.ai/us/calculators/fiber-cement-siding"
+    },
+    {
+      "slug": "concrete-driveway-replacement",
+      "title": "Concrete Driveway Calculator (4-In/6-In & Rebar)",
+      "category": "Driveways & Paving",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/concrete-driveway-replacement",
+      "canonicalUrl": "https://instabids.ai/us/calculators/concrete-driveway-replacement"
+    },
+    {
+      "slug": "driveway-sealcoating",
+      "title": "Driveway Sealcoating Calculator (Pails & Crack Fill)",
+      "category": "Concrete, Paving & Site",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/driveway-sealcoating",
+      "canonicalUrl": "https://instabids.ai/us/calculators/driveway-sealcoating"
+    },
+    {
+      "slug": "wallpaper",
+      "title": "Wallpaper Calculator (Rolls, Repeat & Primer)",
+      "category": "Interior Finishes & Painting",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/wallpaper",
+      "canonicalUrl": "https://instabids.ai/us/calculators/wallpaper"
+    },
+    {
+      "slug": "kitchen-countertop",
+      "title": "Kitchen Countertop Calculator",
+      "category": "Flooring, Tile & Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/kitchen-countertop",
+      "canonicalUrl": "https://instabids.ai/us/calculators/kitchen-countertop"
+    },
+    {
+      "slug": "recessed-lighting",
+      "title": "Recessed Lighting Calculator (Grid, Lumens & Dimmer)",
+      "category": "Electrical & Lighting",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/recessed-lighting",
+      "canonicalUrl": "https://instabids.ai/us/calculators/recessed-lighting"
+    },
+    {
+      "slug": "crown-molding-trim",
+      "title": "Crown Molding & Trim Calculator (Sticks & Caulk)",
+      "category": "Interior Finish & Carpentry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/crown-molding-trim",
+      "canonicalUrl": "https://instabids.ai/us/calculators/crown-molding-trim"
+    },
+    {
+      "slug": "spray-foam-insulation",
+      "title": "Spray Foam Insulation Calculator",
+      "category": "Insulation & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/spray-foam-insulation",
+      "canonicalUrl": "https://instabids.ai/us/calculators/spray-foam-insulation"
+    },
+    {
+      "slug": "french-drain",
+      "title": "French Drain Calculator (#57 Stone, Pipe & Slope)",
+      "category": "Drainage & Sitework",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/french-drain",
+      "canonicalUrl": "https://instabids.ai/us/calculators/french-drain"
+    },
+    {
+      "slug": "stucco",
+      "title": "Stucco Calculator (Base Coat, Finish & Metal Lath)",
+      "category": "Exterior & Siding",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/stucco",
+      "canonicalUrl": "https://instabids.ai/us/calculators/stucco"
+    },
+    {
+      "slug": "concrete-sealer",
+      "title": "Concrete Sealer Calculator (Gallons, Pails & Cleaner)",
+      "category": "Concrete & Masonry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/concrete-sealer",
+      "canonicalUrl": "https://instabids.ai/us/calculators/concrete-sealer"
+    },
+    {
+      "slug": "roof-coating",
+      "title": "Roof Coating Calculator (Silicone/Acrylic Pails)",
+      "category": "Roofing & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/roof-coating",
+      "canonicalUrl": "https://instabids.ai/us/calculators/roof-coating"
+    },
+    {
+      "slug": "sonotube-concrete",
+      "title": "Sonotube Concrete Calculator (Yards & Bell Base)",
+      "category": "Concrete, Footings & Sitework",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/sonotube-concrete",
+      "canonicalUrl": "https://instabids.ai/us/calculators/sonotube-concrete"
+    },
+    {
+      "slug": "railing-baluster",
+      "title": "Railing & Baluster Spacing Calculator (IRC < 4-in Gap)",
+      "category": "Fencing, Decking & Exterior Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/railing-baluster",
+      "canonicalUrl": "https://instabids.ai/us/calculators/railing-baluster"
+    },
+    {
+      "slug": "caulk-and-sealant",
+      "title": "Caulk Calculator (10.1-oz & 28-oz Tubes & Backer Rod)",
+      "category": "Painting, Sealing & Weatherization",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/caulk-and-sealant",
+      "canonicalUrl": "https://instabids.ai/us/calculators/caulk-and-sealant"
+    },
+    {
+      "slug": "water-softener-sizing",
+      "title": "Water Softener Sizing Calculator (Grains & Resin)",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/water-softener-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/water-softener-sizing"
+    },
+    {
+      "slug": "generator-sizing",
+      "title": "Generator Size Calculator (NEC Art 702)",
+      "category": "Backup Power, Electrical & Standby Systems",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/generator-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/generator-sizing"
+    },
+    {
+      "slug": "gutter-downspout",
+      "title": "Gutter & Downspout Calculator (5-in vs 6-in GPM)",
+      "category": "Roofing, Gutters & Exterior Drainage",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/gutter-downspout",
+      "canonicalUrl": "https://instabids.ai/us/calculators/gutter-downspout"
+    },
+    {
+      "slug": "heat-pump-sizing",
+      "title": "Heat Pump Size Calculator (Tonnage & Aux Strip kW)",
+      "category": "HVAC, Ventilation & Ductwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/heat-pump-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/heat-pump-sizing"
+    },
+    {
+      "slug": "tankless-water-heater",
+      "title": "Tankless Water Heater Calculator (GPM & BTU)",
+      "category": "Plumbing, Drainage & Landscaping",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tankless-water-heater",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tankless-water-heater"
+    },
+    {
+      "slug": "septic-tank-sizing",
+      "title": "Septic Tank Size Calculator (Bedrooms & Drainfield)",
+      "category": "Septic, Cisterns & Fuel Storage Tanks",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/septic-tank-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/septic-tank-sizing"
+    },
+    {
+      "slug": "basement-waterproofing",
+      "title": "Basement Waterproofing Calculator (Pipe & Stone)",
+      "category": "Insulation & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/basement-waterproofing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/basement-waterproofing"
+    },
+    {
+      "slug": "garage-door-sizing",
+      "title": "Garage Door Size Calculator (Opening & Headroom)",
+      "category": "Framing, Carpentry & Remodeling",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/garage-door-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/garage-door-sizing"
+    },
+    {
+      "slug": "pool-volume",
+      "title": "Pool Volume Calculator (Gallons, GPM & Filter)",
+      "category": "Pools & Outdoor Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pool-volume",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pool-volume"
+    },
+    {
+      "slug": "flat-roof",
+      "title": "Flat Roof Calculator (TPO/EPDM Rolls & Polyiso)",
+      "category": "Roofing & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/flat-roof",
+      "canonicalUrl": "https://instabids.ai/us/calculators/flat-roof"
+    },
+    {
+      "slug": "crawl-space-encapsulation",
+      "title": "Crawl Space Encapsulation Calculator",
+      "category": "Insulation & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/crawl-space-encapsulation",
+      "canonicalUrl": "https://instabids.ai/us/calculators/crawl-space-encapsulation"
+    },
+    {
+      "slug": "pool-resurfacing",
+      "title": "Pool Resurfacing Calculator (Sq Ft & Plaster Bags)",
+      "category": "Outdoor & Pool",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pool-resurfacing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pool-resurfacing"
+    },
+    {
+      "slug": "soffit-fascia",
+      "title": "Soffit & Fascia Calculator (Panels & Trim Coil)",
+      "category": "Siding & Exterior Trim",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/soffit-fascia",
+      "canonicalUrl": "https://instabids.ai/us/calculators/soffit-fascia"
+    },
+    {
+      "slug": "landscape-lighting",
+      "title": "Landscape Lighting Calculator (12V LED & AWG)",
+      "category": "Electrical & Energy",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/landscape-lighting",
+      "canonicalUrl": "https://instabids.ai/us/calculators/landscape-lighting"
+    },
+    {
+      "slug": "tuckpointing-mortar",
+      "title": "Tuckpointing Mortar Calculator (Type N/O/S & Sand)",
+      "category": "Concrete & Masonry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tuckpointing-mortar",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tuckpointing-mortar"
+    },
+    {
+      "slug": "pond-volume-liner",
+      "title": "Pond Volume & Liner Calculator (45-Mil EPDM & GPH)",
+      "category": "Landscaping & Grounds",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pond-volume-liner",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pond-volume-liner"
+    },
+    {
+      "slug": "tile-roof",
+      "title": "Tile Roof Calculator (Field Tiles, Caps & Dead Load)",
+      "category": "Roofing & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tile-roof",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tile-roof"
+    },
+    {
+      "slug": "kitchen-cabinets",
+      "title": "Kitchen Cabinet Calculator (Boxes, Hardware & Scope)",
+      "category": "Kitchen, Bath & Cabinetry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/kitchen-cabinets",
+      "canonicalUrl": "https://instabids.ai/us/calculators/kitchen-cabinets"
+    },
+    {
+      "slug": "geothermal-loop-sizing",
+      "title": "Geothermal Loop Sizing Calculator (Borehole & Trench)",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/geothermal-loop-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/geothermal-loop-sizing"
+    },
+    {
+      "slug": "pool-deck-resurfacing-materials",
+      "title": "Pool Deck Resurfacing Calculator",
+      "category": "Concrete & Floor Coatings",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pool-deck-resurfacing-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pool-deck-resurfacing-materials"
+    },
+    {
+      "slug": "home-ethernet-cat6-cable-sizing",
+      "title": "Home Cat6 Ethernet Cable Calculator",
+      "category": "Electrical & Electrification",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/home-ethernet-cat6-cable-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/home-ethernet-cat6-cable-sizing"
+    }
+  ],
+  "staticWidgets": [
+    {
+      "slug": "deposit-limits",
+      "title": "InstaBids contractor deposit limits by state",
+      "embedUrl": "https://instabids.ai/us/embed/deposit-limits",
+      "canonicalUrl": "https://instabids.ai/us/contractor-deposit-limits"
+    },
+    {
+      "slug": "lifespan",
+      "title": "InstaBids home component lifespan directory",
+      "embedUrl": "https://instabids.ai/us/embed/lifespan",
+      "canonicalUrl": "https://instabids.ai/us/lifespan"
+    },
+    {
+      "slug": "mechanics-lien",
+      "title": "InstaBids state mechanics lien guides",
+      "embedUrl": "https://instabids.ai/us/embed/mechanics-lien",
+      "canonicalUrl": "https://instabids.ai/us/mechanics-lien"
+    },
+    {
+      "slug": "homeowner-rights",
+      "title": "InstaBids homeowner rights statutory reference",
+      "embedUrl": "https://instabids.ai/us/embed/homeowner-rights",
+      "canonicalUrl": "https://instabids.ai/us/home-job-readiness-grade"
+    },
+    {
+      "slug": "contractor-rules-by-state",
+      "title": "InstaBids contractor rules by state",
+      "embedUrl": "https://instabids.ai/us/embed/contractor-rules-by-state",
+      "canonicalUrl": "https://instabids.ai/us/contractor-rules-by-state"
+    },
+    {
+      "slug": "hiring-a-contractor-rules-by-state",
+      "title": "InstaBids hiring a contractor rules by state",
+      "embedUrl": "https://instabids.ai/us/embed/hiring-a-contractor-rules-by-state",
+      "canonicalUrl": "https://instabids.ai/us/hiring-a-contractor-rules-by-state"
+    },
+    {
+      "slug": "home-job-readiness-grade",
+      "title": "InstaBids home job readiness grade",
+      "embedUrl": "https://instabids.ai/us/embed/home-job-readiness-grade",
+      "canonicalUrl": "https://instabids.ai/us/home-job-readiness-grade"
+    }
+  ],
+  "openDataEndpoints": {
+    "OPEN_DATA_CALCULATORS_INDEX_URL": "https://instabids.ai/us/calculators/index.json",
+    "OPEN_DATA_MCP_CATALOG_URL": "https://instabids.ai/us/data/mcp.json",
+    "OPEN_DATA_ROOT_INDEX_URL": "https://instabids.ai/us/data-index.json",
+    "OPEN_DATA_UPDATES_FEED_URL": "https://instabids.ai/us/updates.xml"
+  },
+  "openDataHubs": [
+    {
+      "slug": "calculators",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/",
+      "name": "Home Project Material & Sizing Calculators",
+      "toolName": "get_home_project_calculators",
+      "description": "Catalog of 165 home-project material and sizing calculators with engineering standards, inputs, and embed URLs.",
+      "canonicalUrl": "https://instabids.ai/us/calculators",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "title",
+        "category",
+        "formula_summary",
+        "inputs",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/calculators/data.json",
+        "csv": "https://instabids.ai/us/calculators/data.csv",
+        "mcp": "https://instabids.ai/us/calculators/mcp.json"
+      }
+    },
+    {
+      "slug": "lifespan",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.cpsc.gov/Recalls",
+      "name": "Home Component Lifespan & Replacement Calendar",
+      "toolName": "get_home_component_lifespans",
+      "description": "Normalized home component service-life ranges with study years, CPSC installed-system recalls, and source links.",
+      "canonicalUrl": "https://instabids.ai/us/lifespan",
+      "formats": [
+        "json",
+        "csv",
+        "mcp",
+        "embed"
+      ],
+      "primaryFields": [
+        "slug",
+        "component",
+        "expected_years_min",
+        "expected_years_max",
+        "study_year",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/lifespan/data.json",
+        "csv": "https://instabids.ai/us/lifespan/data.csv",
+        "mcp": "https://instabids.ai/us/lifespan/mcp.json",
+        "embed": "https://instabids.ai/us/embed/lifespan"
+      }
+    },
+    {
+      "slug": "cost",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.bls.gov/oes/",
+      "name": "Home Project Cost Guides",
+      "toolName": "get_home_project_cost_guides",
+      "description": "Home-project scope factors, BLS OEWS trade wage benchmarks, property-tax reassessment rules, and ACS housing stock.",
+      "canonicalUrl": "https://instabids.ai/us/cost",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "trade",
+        "scope_factors",
+        "benchmarks",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/cost/data.json",
+        "csv": "https://instabids.ai/us/cost/data.csv",
+        "mcp": "https://instabids.ai/us/cost/mcp.json"
+      }
+    },
+    {
+      "slug": "rebates",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/scep/home-energy-rebates-programs",
+      "name": "Home Upgrade Rebates Directory",
+      "toolName": "get_home_upgrade_rebates",
+      "description": "State energy office programs, EIA-861/OpenEI residential utility tariffs, and HUD AMI HEAR threshold tables.",
+      "canonicalUrl": "https://instabids.ai/us/rebates",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "program_name",
+        "jurisdiction",
+        "eligibility",
+        "official_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/rebates/data.json",
+        "csv": "https://instabids.ai/us/rebates/data.csv",
+        "mcp": "https://instabids.ai/us/rebates/mcp.json"
+      }
+    },
+    {
+      "slug": "building-permits",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.census.gov/construction/bps/",
+      "name": "US Building Permits Directory",
+      "toolName": "get_us_building_permits_directory",
+      "description": "Municipal building-permit portals, Census BPS permit trends, Socrata/ArcGIS open-permit APIs, and code-violation aggregates.",
+      "canonicalUrl": "https://instabids.ai/us/building-permits",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "key",
+        "city",
+        "state",
+        "county",
+        "guide_url",
+        "authority_name",
+        "authority_url",
+        "portal_url",
+        "read_date"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/building-permits/data.json",
+        "csv": "https://instabids.ai/us/building-permits/data.csv",
+        "mcp": "https://instabids.ai/us/building-permits/mcp.json"
+      }
+    },
+    {
+      "slug": "check-a-contractor-license",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/state-consumer",
+      "name": "State Contractor License Lookup Directory",
+      "toolName": "get_state_contractor_license_lookups",
+      "description": "Official state public-record contractor registry lookup portals with agency names, URLs, and read dates.",
+      "canonicalUrl": "https://instabids.ai/us/check-a-contractor-license",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "state",
+        "trade",
+        "agency_name",
+        "lookup_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/check-a-contractor-license/data.json",
+        "csv": "https://instabids.ai/us/check-a-contractor-license/data.csv",
+        "mcp": "https://instabids.ai/us/check-a-contractor-license/mcp.json"
+      }
+    },
+    {
+      "slug": "home-job-readiness-grade",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/state-consumer",
+      "name": "Home Job Readiness Grade",
+      "toolName": "get_home_job_readiness_grades",
+      "description": "Jurisdiction-level statutory transparency references with dated official lookup URLs.",
+      "canonicalUrl": "https://instabids.ai/us/home-job-readiness-grade",
+      "formats": [
+        "json",
+        "csv",
+        "mcp",
+        "embed"
+      ],
+      "primaryFields": [
+        "state_code",
+        "state_name",
+        "grade",
+        "statutory_excerpts",
+        "lookup_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/home-job-readiness-grade/data.json",
+        "csv": "https://instabids.ai/us/home-job-readiness-grade/data.csv",
+        "mcp": "https://instabids.ai/us/home-job-readiness-grade/mcp.json",
+        "embed": "https://instabids.ai/us/embed/home-job-readiness-grade"
+      }
+    },
+    {
+      "slug": "contractor-deposit-limits",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/state-consumer",
+      "name": "Contractor Deposit Limits by State",
+      "toolName": "get_contractor_deposit_limits",
+      "description": "State statutory home-improvement deposit caps with verbatim statutory references and source read dates.",
+      "canonicalUrl": "https://instabids.ai/us/contractor-deposit-limits",
+      "formats": [
+        "json",
+        "csv",
+        "mcp",
+        "embed"
+      ],
+      "primaryFields": [
+        "state_code",
+        "state_name",
+        "deposit_limit",
+        "statutory_excerpt",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/contractor-deposit-limits/data.json",
+        "csv": "https://instabids.ai/us/contractor-deposit-limits/data.csv",
+        "mcp": "https://instabids.ai/us/contractor-deposit-limits/mcp.json",
+        "embed": "https://instabids.ai/us/embed/deposit-limits"
+      }
+    },
+    {
+      "slug": "mechanics-lien",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://leg.colorado.gov/",
+      "name": "State Mechanics Lien Guides",
+      "toolName": "get_mechanics_lien_guides",
+      "description": "State mechanics-lien notice and release references with dated official statutory URLs.",
+      "canonicalUrl": "https://instabids.ai/us/mechanics-lien",
+      "formats": [
+        "json",
+        "csv",
+        "mcp",
+        "embed"
+      ],
+      "primaryFields": [
+        "state_code",
+        "state_name",
+        "notice_rules",
+        "statutory_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/mechanics-lien/data.json",
+        "csv": "https://instabids.ai/us/mechanics-lien/data.csv",
+        "mcp": "https://instabids.ai/us/mechanics-lien/mcp.json",
+        "embed": "https://instabids.ai/us/embed/mechanics-lien"
+      }
+    },
+    {
+      "slug": "hiring-a-contractor-rules-by-state",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/state-consumer",
+      "name": "Hiring a Contractor Rules by State",
+      "toolName": "get_hiring_contractor_rules_by_state",
+      "description": "State public-record agency directories, consumer offices, and written-contract statutory references.",
+      "canonicalUrl": "https://instabids.ai/us/hiring-a-contractor-rules-by-state",
+      "formats": [
+        "json",
+        "csv",
+        "mcp",
+        "embed"
+      ],
+      "primaryFields": [
+        "state_code",
+        "state_name",
+        "agency_url",
+        "consumer_office",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/hiring-a-contractor-rules-by-state/data.json",
+        "csv": "https://instabids.ai/us/hiring-a-contractor-rules-by-state/data.csv",
+        "mcp": "https://instabids.ai/us/hiring-a-contractor-rules-by-state/mcp.json",
+        "embed": "https://instabids.ai/us/embed/hiring-a-contractor-rules-by-state"
+      }
+    },
+    {
+      "slug": "contractor-rules-by-state",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/state-consumer",
+      "name": "Contractor Rules by State",
+      "toolName": "get_contractor_rules_by_state",
+      "description": "Structured state contractor public-record reference table with dated official source links.",
+      "canonicalUrl": "https://instabids.ai/us/contractor-rules-by-state",
+      "formats": [
+        "json",
+        "csv",
+        "mcp",
+        "embed"
+      ],
+      "primaryFields": [
+        "state_code",
+        "state_name",
+        "rules_summary",
+        "official_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/contractor-rules-by-state/data.json",
+        "csv": "https://instabids.ai/us/contractor-rules-by-state/data.csv",
+        "mcp": "https://instabids.ai/us/contractor-rules-by-state/mcp.json",
+        "embed": "https://instabids.ai/us/embed/contractor-rules-by-state"
+      }
+    },
+    {
+      "slug": "homeowner-rights",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/state-consumer",
+      "name": "Homeowner Rights Statutory Packs",
+      "toolName": "get_homeowner_rights_statutory_packs",
+      "description": "State statutory references covering right-to-cancel, home warranties, claim handling, and consumer offices.",
+      "canonicalUrl": "https://instabids.ai/us/homeowner-rights",
+      "formats": [
+        "json",
+        "csv",
+        "mcp",
+        "embed"
+      ],
+      "primaryFields": [
+        "state_code",
+        "state_name",
+        "right_topic",
+        "statutory_excerpt",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/homeowner-rights/data.json",
+        "csv": "https://instabids.ai/us/homeowner-rights/data.csv",
+        "mcp": "https://instabids.ai/us/homeowner-rights/mcp.json",
+        "embed": "https://instabids.ai/us/embed/homeowner-rights"
+      }
+    },
+    {
+      "slug": "compare",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/",
+      "name": "Home Improvement Comparisons",
+      "toolName": "get_home_improvement_comparisons",
+      "description": "Side-by-side home material and system comparisons bound to primary engineering and federal sources.",
+      "canonicalUrl": "https://instabids.ai/us/compare",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "option_a",
+        "option_b",
+        "factors",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/compare/data.json",
+        "csv": "https://instabids.ai/us/compare/data.csv",
+        "mcp": "https://instabids.ai/us/compare/mcp.json"
+      }
+    },
+    {
+      "slug": "worth-it",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/",
+      "name": "Home Upgrade Worth-It Guides",
+      "toolName": "get_home_upgrade_worth_it_guides",
+      "description": "Home upgrade lifecycle, durability, and tradeoff references cited to primary public sources.",
+      "canonicalUrl": "https://instabids.ai/us/worth-it",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "project",
+        "lifespan_factors",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/worth-it/data.json",
+        "csv": "https://instabids.ai/us/worth-it/data.csv",
+        "mcp": "https://instabids.ai/us/worth-it/mcp.json"
+      }
+    },
+    {
+      "slug": "options",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/",
+      "name": "Home Project Options Guides",
+      "toolName": "get_home_project_options_guides",
+      "description": "Multi-option residential building material and system guides with primary-source citations.",
+      "canonicalUrl": "https://instabids.ai/us/options",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "topic",
+        "options_count",
+        "factors",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/options/data.json",
+        "csv": "https://instabids.ai/us/options/data.csv",
+        "mcp": "https://instabids.ai/us/options/mcp.json"
+      }
+    },
+    {
+      "slug": "repair-or-replace",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/",
+      "name": "Home System Repair or Replace Guides",
+      "toolName": "get_home_system_repair_or_replace",
+      "description": "Diagnostic repair-versus-replace tables for major residential systems with dated source links.",
+      "canonicalUrl": "https://instabids.ai/us/repair-or-replace",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "item",
+        "noun",
+        "intake_trade",
+        "symptom",
+        "diy_or_pro",
+        "urgency",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/repair-or-replace/data.json",
+        "csv": "https://instabids.ai/us/repair-or-replace/data.csv",
+        "mcp": "https://instabids.ai/us/repair-or-replace/mcp.json"
+      }
+    },
+    {
+      "slug": "alternatives",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.ftc.gov/",
+      "name": "Contractor Quote Site Alternatives",
+      "toolName": "get_contractor_quote_site_alternatives",
+      "description": "Dated factual comparisons of public homeowner quote marketplaces and billing disclosures.",
+      "canonicalUrl": "https://instabids.ai/us/alternatives",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "competitor",
+        "title",
+        "comparisonRows",
+        "citations",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/alternatives/data.json",
+        "csv": "https://instabids.ai/us/alternatives/data.csv",
+        "mcp": "https://instabids.ai/us/alternatives/mcp.json"
+      }
+    },
+    {
+      "slug": "hire",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/state-consumer",
+      "name": "Contractor Hiring Guides",
+      "toolName": "get_contractor_hiring_guides",
+      "description": "Trade and city contractor hiring scope checklists, permit links, and state public-record lookups.",
+      "canonicalUrl": "https://instabids.ai/hire",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "kind",
+        "trade",
+        "state_code",
+        "city_slug",
+        "path",
+        "url",
+        "title",
+        "data_json_url",
+        "data_csv_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/hire/data.json",
+        "csv": "https://instabids.ai/hire/data.csv",
+        "mcp": "https://instabids.ai/hire/mcp.json"
+      }
+    },
+    {
+      "slug": "local-energy-data",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.eia.gov/electricity/data/eia861/",
+      "name": "Local Energy Data by ZIP Code",
+      "toolName": "get_local_energy_data_by_zip",
+      "description": "ZIP-level EIA-861 electric utility records, OpenEI residential tariff counts, and DOE/PNNL income areas.",
+      "canonicalUrl": "https://instabids.ai/us/local-energy-data",
+      "formats": [
+        "json",
+        "csv"
+      ],
+      "primaryFields": [
+        "state",
+        "zip",
+        "eia_utility_name",
+        "openei_tariff_count",
+        "doe_pnnl_income_area",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/local-energy-data/data.json",
+        "csv": "https://instabids.ai/us/local-energy-data/data.csv"
+      }
+    },
+    {
+      "slug": "glossary",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energycodes.gov/",
+      "name": "Home-Job Glossary",
+      "toolName": "get_home_job_glossary",
+      "description": "Primary-source home-construction and building-code terminology directory with dated citations.",
+      "canonicalUrl": "https://instabids.ai/us/glossary",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "term",
+        "definition",
+        "source_url",
+        "read_date",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/glossary/data.json",
+        "csv": "https://instabids.ai/us/glossary/data.csv",
+        "mcp": "https://instabids.ai/us/glossary/mcp.json"
+      }
+    },
+    {
+      "slug": "property-managers",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.hud.gov/program_offices/public_indian_housing/reac/nspire",
+      "name": "Property Manager Maintenance & Compliance Guides",
+      "toolName": "get_property_manager_guides",
+      "description": "IECC 8-climate-zone seasonal maintenance matrices, HUD NSPIRE standards, and multifamily building compliance references.",
+      "canonicalUrl": "https://instabids.ai/us/property-managers",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "slug",
+        "climate_zone",
+        "season",
+        "task",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/property-managers/data.json",
+        "csv": "https://instabids.ai/us/property-managers/data.csv",
+        "mcp": "https://instabids.ai/us/property-managers/mcp.json"
+      }
+    },
+    {
+      "slug": "insurance-mitigation",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.insurance.ca.gov/",
+      "name": "State Insurance Mitigation, Claim Deadlines & Wildfire Hardening Hub",
+      "toolName": "get_insurance_mitigation_rules",
+      "description": "State DOI wind-mitigation rules, claim-handling deadlines, Wildfire Zone-0 hardening measures, and NOAA/OpenFEMA storm activity.",
+      "canonicalUrl": "https://instabids.ai/us/insurance-mitigation",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "state_code",
+        "statute_or_rule",
+        "mitigation_scope",
+        "doi_url",
+        "storm_declarations",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/insurance-mitigation/data.json",
+        "csv": "https://instabids.ai/us/insurance-mitigation/data.csv",
+        "mcp": "https://instabids.ai/us/insurance-mitigation/mcp.json"
+      }
+    },
+    {
+      "slug": "escrow-home-repair-bids",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.hud.gov/program_offices/housing/sfh/handbook_4000-1",
+      "name": "Escrow & Inspection Defect Multi-Bid Hub",
+      "toolName": "get_escrow_inspection_repair_rules",
+      "description": "HUD 4000.1 / VA MPR inspection defect criteria, point-of-sale sewer/septic transfer rules, and state lead/radon/pool rules.",
+      "canonicalUrl": "https://instabids.ai/us/escrow-home-repair-bids",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "defect_id",
+        "standard",
+        "trade_slug",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/escrow-home-repair-bids/data.json",
+        "csv": "https://instabids.ai/us/escrow-home-repair-bids/data.csv",
+        "mcp": "https://instabids.ai/us/escrow-home-repair-bids/mcp.json"
+      }
+    },
+    {
+      "slug": "2027-hvac-water-heater-compliance-stack",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.epa.gov/climate-hfcs-reduction",
+      "name": "Federal EPA/DOE Appliance Compliance & Utility Stack",
+      "toolName": "get_hvac_water_heater_compliance_stack",
+      "description": "Federal Register EPA AIM Act & DOE appliance rules paired with state EIA-861 utility rates, HUD AMI thresholds, and CPSC recalls.",
+      "canonicalUrl": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "fr_document",
+        "agency",
+        "cfr_citation",
+        "effective_date",
+        "state_code",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.json",
+        "csv": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.csv",
+        "mcp": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/mcp.json"
+      }
+    },
+    {
+      "slug": "home-health-radon-lead-hoa-rules",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.epa.gov/radon/epa-map-radon-zones",
+      "name": "Home Health, EPA Radon/Lead & State HOA Rules Hub",
+      "toolName": "get_home_health_radon_lead_hoa_rules",
+      "description": "EPA county radon zones, EPA SDWIS/LCRI lead-pipe thresholds, state HOA reserve/cure/solar-access statutes, and metro permit activity.",
+      "canonicalUrl": "https://instabids.ai/us/home-health-radon-lead-hoa-rules",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "state_code",
+        "radon_zones",
+        "cws_count",
+        "hoa_statute",
+        "source_url",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json",
+        "csv": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.csv",
+        "mcp": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/mcp.json"
+      }
+    },
+    {
+      "slug": "urgent-home-repair-protection",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://api.weather.gov/",
+      "name": "Urgent Home Repair & Active NWS Weather Alerts Hub",
+      "toolName": "get_urgent_home_repair_weather_alerts",
+      "description": "NWS active weather-alert hazard routing paired with NOAA/OpenFEMA storm history and CPSC home-system safety recalls.",
+      "canonicalUrl": "https://instabids.ai/us/urgent-home-repair-protection",
+      "formats": [
+        "json",
+        "csv",
+        "mcp"
+      ],
+      "primaryFields": [
+        "hazard_family",
+        "state_code",
+        "active_alerts",
+        "storm_events",
+        "trade_slug",
+        "canonical_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/urgent-home-repair-protection/data.json",
+        "csv": "https://instabids.ai/us/urgent-home-repair-protection/data.csv",
+        "mcp": "https://instabids.ai/us/urgent-home-repair-protection/mcp.json"
+      }
+    }
+  ],
+  "publicDatasets": [
+    {
+      "id": "insurance-mitigation-rules",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.insurance.ca.gov/",
+      "name": "State Insurance Wind-Mitigation & Roof-Age Rules",
+      "domain": "Insurance & Storm Hardening",
+      "sourceAuthority": "State Departments of Insurance (.gov)",
+      "trades": [
+        "roofing",
+        "impact-windows",
+        "garage-door",
+        "electrical-panel",
+        "repipe"
+      ],
+      "hubSlug": "insurance-mitigation",
+      "schemaFields": [
+        "state_code",
+        "statute_citation",
+        "roof_age_rule",
+        "wind_mitigation_program",
+        "doi_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/insurance-mitigation/data.json",
+        "csv": "https://instabids.ai/us/insurance-mitigation/data.csv",
+        "mcp": "https://instabids.ai/us/insurance-mitigation/mcp.json"
+      }
+    },
+    {
+      "id": "hud-4000-1-va-mpr",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.hud.gov/program_offices/housing/sfh/handbook_4000-1",
+      "name": "FHA HUD Handbook 4000.1 & VA Minimum Property Requirements",
+      "domain": "Escrow & Home Inspection",
+      "sourceAuthority": "U.S. Department of Housing and Urban Development / VA",
+      "trades": [
+        "roofing",
+        "exterior-painting",
+        "electrical",
+        "septic",
+        "well-testing",
+        "foundation-repair"
+      ],
+      "hubSlug": "escrow-home-repair-bids",
+      "schemaFields": [
+        "defect_code",
+        "agency",
+        "standard_citation",
+        "remediation_trade",
+        "source_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/escrow-home-repair-bids/data.json",
+        "csv": "https://instabids.ai/us/escrow-home-repair-bids/data.csv",
+        "mcp": "https://instabids.ai/us/escrow-home-repair-bids/mcp.json"
+      }
+    },
+    {
+      "id": "cpsc-home-system-recalls",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.cpsc.gov/Recalls",
+      "name": "CPSC Installed Home-System Recalls",
+      "domain": "Equipment Safety",
+      "sourceAuthority": "U.S. Consumer Product Safety Commission (cpsc.gov)",
+      "trades": [
+        "hvac",
+        "water-heater",
+        "electrical-panel",
+        "generator",
+        "dehumidifier"
+      ],
+      "hubSlug": "lifespan",
+      "schemaFields": [
+        "recall_number",
+        "system_category",
+        "recall_date",
+        "hazard_summary",
+        "cpsc_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/lifespan/data.json",
+        "csv": "https://instabids.ai/us/lifespan/data.csv",
+        "mcp": "https://instabids.ai/us/lifespan/mcp.json"
+      }
+    },
+    {
+      "id": "epa-aim-r454b-seer2",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.epa.gov/climate-hfcs-reduction",
+      "name": "EPA AIM Act A2L Refrigerant & DOE SEER2 HVAC Standards",
+      "domain": "Appliance & HVAC Compliance",
+      "sourceAuthority": "U.S. EPA & U.S. Department of Energy",
+      "trades": [
+        "hvac",
+        "ac-replacement",
+        "heat-pump",
+        "furnace"
+      ],
+      "hubSlug": "2027-hvac-water-heater-compliance-stack",
+      "schemaFields": [
+        "cfr_citation",
+        "fr_document",
+        "effective_date",
+        "equipment_class",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.json",
+        "csv": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.csv",
+        "mcp": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/mcp.json"
+      }
+    },
+    {
+      "id": "municipal-permit-activity",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.nyc.gov/site/buildings/index.page",
+      "name": "Municipal Open-Permit Activity & Turnaround Pack",
+      "domain": "Building Permits",
+      "sourceAuthority": "Municipal Socrata & Open-Data Portals",
+      "trades": [
+        "roofing",
+        "hvac",
+        "electrical",
+        "plumbing",
+        "remodeling",
+        "adu",
+        "deck",
+        "solar"
+      ],
+      "hubSlug": "building-permits",
+      "schemaFields": [
+        "metro",
+        "state_code",
+        "permit_count",
+        "median_turnaround_days",
+        "portal_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/building-permits/data.json",
+        "csv": "https://instabids.ai/us/building-permits/data.csv",
+        "mcp": "https://instabids.ai/us/building-permits/mcp.json"
+      }
+    },
+    {
+      "id": "open-permit-endpoints-atlas",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.nyc.gov/site/buildings/index.page",
+      "name": "Municipal Socrata, ArcGIS & CKAN Open Permit Endpoint Directory",
+      "domain": "Building Permits",
+      "sourceAuthority": "Municipal Open-Data Portals (.gov)",
+      "trades": [
+        "building-permits",
+        "general-contractor",
+        "roofing",
+        "hvac",
+        "electrical",
+        "plumbing"
+      ],
+      "hubSlug": "building-permits",
+      "schemaFields": [
+        "city",
+        "state_code",
+        "platform",
+        "endpoint_url",
+        "record_count"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/building-permits/data.json",
+        "csv": "https://instabids.ai/us/building-permits/data.csv",
+        "mcp": "https://instabids.ai/us/building-permits/mcp.json"
+      }
+    },
+    {
+      "id": "census-bps-county-permits",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.census.gov/construction/bps/",
+      "name": "U.S. Census Building Permits Survey (BPS) County Trends",
+      "domain": "Building Permits",
+      "sourceAuthority": "U.S. Census Bureau",
+      "trades": [
+        "new-construction",
+        "adu",
+        "general-contractor",
+        "framing",
+        "concrete"
+      ],
+      "hubSlug": "building-permits",
+      "schemaFields": [
+        "state_code",
+        "county_fips",
+        "single_family_units",
+        "total_units",
+        "survey_year"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/building-permits/data.json",
+        "csv": "https://instabids.ai/us/building-permits/data.csv",
+        "mcp": "https://instabids.ai/us/building-permits/mcp.json"
+      }
+    },
+    {
+      "id": "multifamily-structural-compliance",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/local-governments",
+      "name": "Multifamily Structural, Backflow & Fire-Safety Inspection Rules",
+      "domain": "Property Management",
+      "sourceAuthority": "State Legislatures & NFPA/Municipal Portals",
+      "trades": [
+        "commercial-hvac",
+        "commercial-roofing",
+        "backflow-testing",
+        "fire-sprinkler",
+        "balcony-structural"
+      ],
+      "hubSlug": "property-managers",
+      "schemaFields": [
+        "jurisdiction",
+        "statute_or_code",
+        "inspection_interval",
+        "building_scope",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/property-managers/data.json",
+        "csv": "https://instabids.ai/us/property-managers/data.csv",
+        "mcp": "https://instabids.ai/us/property-managers/mcp.json"
+      }
+    },
+    {
+      "id": "iecc-climate-maintenance-matrix",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energycodes.gov/",
+      "name": "IECC 8-Climate-Zone Seasonal Home Maintenance Matrix",
+      "domain": "Preventive Maintenance",
+      "sourceAuthority": "U.S. DOE / PNNL / EPA / Ready.gov / IBHS",
+      "trades": [
+        "hvac-repair",
+        "roof-leak-repair",
+        "foundation-repair",
+        "plumbing",
+        "electrical"
+      ],
+      "hubSlug": "property-managers",
+      "schemaFields": [
+        "iecc_zone",
+        "season",
+        "system",
+        "maintenance_task",
+        "source_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/property-managers/data.json",
+        "csv": "https://instabids.ai/us/property-managers/data.csv",
+        "mcp": "https://instabids.ai/us/property-managers/mcp.json"
+      }
+    },
+    {
+      "id": "epa-county-radon-zones",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.epa.gov/radon/epa-map-radon-zones",
+      "name": "EPA County Radon Zones & 4.0 pCi/L Action Thresholds",
+      "domain": "Home Environmental Health",
+      "sourceAuthority": "U.S. Environmental Protection Agency (epa.gov)",
+      "trades": [
+        "radon-mitigation",
+        "foundation-waterproofing",
+        "home-inspection"
+      ],
+      "hubSlug": "home-health-radon-lead-hoa-rules",
+      "schemaFields": [
+        "state_code",
+        "county_count",
+        "zone_1_count",
+        "zone_2_count",
+        "action_level_pci_l"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json",
+        "csv": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.csv",
+        "mcp": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/mcp.json"
+      }
+    },
+    {
+      "id": "municipal-sewer-lateral-title5",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.mass.gov/septic-systems-title-5",
+      "name": "Point-of-Sale Sewer-Lateral & Septic Transfer Ordinances",
+      "domain": "Escrow & Home Inspection",
+      "sourceAuthority": "Municipal Public Works & State Environmental Agencies",
+      "trades": [
+        "sewer-line-replacement",
+        "septic-inspection",
+        "septic-replacement",
+        "plumber"
+      ],
+      "hubSlug": "escrow-home-repair-bids",
+      "schemaFields": [
+        "jurisdiction",
+        "ordinance_name",
+        "trigger_event",
+        "agency_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/escrow-home-repair-bids/data.json",
+        "csv": "https://instabids.ai/us/escrow-home-repair-bids/data.csv",
+        "mcp": "https://instabids.ai/us/escrow-home-repair-bids/mcp.json"
+      }
+    },
+    {
+      "id": "fema-nri-county-hazards",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://hazards.fema.gov/nri/",
+      "name": "FEMA National Risk Index (NRI) County Hazard Profiles",
+      "domain": "Weather & Hazards",
+      "sourceAuthority": "FEMA (hazards.fema.gov)",
+      "trades": [
+        "emergency-roof-repair",
+        "water-damage-restoration",
+        "tree-removal",
+        "siding-repair",
+        "window-replacement"
+      ],
+      "hubSlug": "urgent-home-repair-protection",
+      "schemaFields": [
+        "state_code",
+        "county_fips",
+        "hazard_type",
+        "risk_rating",
+        "source_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/urgent-home-repair-protection/data.json",
+        "csv": "https://instabids.ai/us/urgent-home-repair-protection/data.csv",
+        "mcp": "https://instabids.ai/us/urgent-home-repair-protection/mcp.json"
+      }
+    },
+    {
+      "id": "noaa-spc-openfema-storm-surge",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.spc.noaa.gov/",
+      "name": "NOAA SPC Storm Reports & OpenFEMA Disaster Declarations",
+      "domain": "Weather & Hazards",
+      "sourceAuthority": "NOAA Storm Prediction Center & OpenFEMA v2",
+      "trades": [
+        "emergency-roof-repair",
+        "hail-damage-roofing",
+        "water-damage-restoration",
+        "tree-removal"
+      ],
+      "hubSlug": "insurance-mitigation",
+      "schemaFields": [
+        "state_code",
+        "fiscal_years",
+        "disaster_declarations",
+        "hail_wind_events",
+        "api_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/insurance-mitigation/data.json",
+        "csv": "https://instabids.ai/us/insurance-mitigation/data.csv",
+        "mcp": "https://instabids.ai/us/insurance-mitigation/mcp.json"
+      }
+    },
+    {
+      "id": "epa-sdwis-lcri-lead-pipes",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+      "name": "EPA SDWIS Community Water Systems & LCRI Lead-Line Rule",
+      "domain": "Home Environmental Health",
+      "sourceAuthority": "U.S. EPA Envirofacts SDWIS & Federal Register",
+      "trades": [
+        "plumber",
+        "water-main-replacement",
+        "water-filtration"
+      ],
+      "hubSlug": "home-health-radon-lead-hoa-rules",
+      "schemaFields": [
+        "state_code",
+        "cws_count",
+        "action_level_ppb",
+        "compliance_date",
+        "cfr_citation"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json",
+        "csv": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.csv",
+        "mcp": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/mcp.json"
+      }
+    },
+    {
+      "id": "eia861-zip-utilities",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.eia.gov/electricity/data/eia861/",
+      "name": "EIA-861 ZIP-Code Electric Utility Service Directory",
+      "domain": "Energy & Utilities",
+      "sourceAuthority": "U.S. Energy Information Administration (eia.gov)",
+      "trades": [
+        "solar",
+        "heat-pump",
+        "ev-charger",
+        "electrical-panel"
+      ],
+      "hubSlug": "local-energy-data",
+      "schemaFields": [
+        "state_code",
+        "zip_code",
+        "utility_name",
+        "utility_count",
+        "avg_residential_cents_kwh"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/local-energy-data/data.json",
+        "csv": "https://instabids.ai/us/local-energy-data/data.csv"
+      }
+    },
+    {
+      "id": "openei-urdb-residential-tariffs",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.nrel.gov/",
+      "name": "OpenEI URDB Residential Electric Tariff Directory",
+      "domain": "Energy & Utilities",
+      "sourceAuthority": "NREL OpenEI Utility Rate Database",
+      "trades": [
+        "solar",
+        "battery-storage",
+        "ev-charger",
+        "heat-pump"
+      ],
+      "hubSlug": "rebates",
+      "schemaFields": [
+        "state_code",
+        "utility_count",
+        "matched_tariffs",
+        "tou_available",
+        "source_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/rebates/data.json",
+        "csv": "https://instabids.ai/us/rebates/data.csv",
+        "mcp": "https://instabids.ai/us/rebates/mcp.json"
+      }
+    },
+    {
+      "id": "hud-county-ami-hear-thresholds",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.huduser.gov/portal/datasets/il.html",
+      "name": "HUD County Area Median Income (80% & 150% AMI) HEAR Thresholds",
+      "domain": "Rebates & Energy",
+      "sourceAuthority": "U.S. Department of Housing and Urban Development (huduser.gov)",
+      "trades": [
+        "heat-pump",
+        "heat-pump-water-heater",
+        "insulation",
+        "electrical-panel"
+      ],
+      "hubSlug": "rebates",
+      "schemaFields": [
+        "state_code",
+        "county_count",
+        "ami_80_median",
+        "ami_150_median",
+        "fiscal_year"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/rebates/data.json",
+        "csv": "https://instabids.ai/us/rebates/data.csv",
+        "mcp": "https://instabids.ai/us/rebates/mcp.json"
+      }
+    },
+    {
+      "id": "wildfire-zone0-ibhs-hardening",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.ready.gov/wildfires",
+      "name": "Wildfire Zone-0 (0-5 ft) & IBHS Exterior Hardening Measures",
+      "domain": "Insurance & Storm Hardening",
+      "sourceAuthority": "USDA Forest Service, CAL FIRE, Ready.gov & IBHS",
+      "trades": [
+        "roofing",
+        "tree-service",
+        "fencing",
+        "siding"
+      ],
+      "hubSlug": "insurance-mitigation",
+      "schemaFields": [
+        "state_code",
+        "measure",
+        "zone_distance_ft",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/insurance-mitigation/data.json",
+        "csv": "https://instabids.ai/us/insurance-mitigation/data.csv",
+        "mcp": "https://instabids.ai/us/insurance-mitigation/mcp.json"
+      }
+    },
+    {
+      "id": "socrata-municipal-code-violations",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.nyc.gov/site/buildings/index.page",
+      "name": "Aggregate Municipal Building & Property Code-Violation Activity",
+      "domain": "Building Permits",
+      "sourceAuthority": "Municipal Socrata Open-Data Portals (Aggregate Counts)",
+      "trades": [
+        "general-contractor",
+        "roofing",
+        "plumbing",
+        "electrical",
+        "hvac"
+      ],
+      "hubSlug": "building-permits",
+      "schemaFields": [
+        "metro",
+        "agency",
+        "category",
+        "violation_count",
+        "portal_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/building-permits/data.json",
+        "csv": "https://instabids.ai/us/building-permits/data.csv",
+        "mcp": "https://instabids.ai/us/building-permits/mcp.json"
+      }
+    },
+    {
+      "id": "fema-nfhl-nfip-flood-vents",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.fema.gov/flood-maps/national-flood-hazard-layer",
+      "name": "FEMA NFHL Flood Zones & Residential Flood-Vent Standards",
+      "domain": "Weather & Hazards",
+      "sourceAuthority": "FEMA National Flood Insurance Program",
+      "trades": [
+        "foundation-waterproofing",
+        "crawl-space-encapsulation",
+        "sump-pump",
+        "drainage"
+      ],
+      "hubSlug": "urgent-home-repair-protection",
+      "schemaFields": [
+        "flood_zone",
+        "vent_requirement",
+        "elevation_guidance",
+        "fema_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/urgent-home-repair-protection/data.json",
+        "csv": "https://instabids.ai/us/urgent-home-repair-protection/data.csv",
+        "mcp": "https://instabids.ai/us/urgent-home-repair-protection/mcp.json"
+      }
+    },
+    {
+      "id": "state-pool-barrier-septic-well",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.mass.gov/septic-systems-title-5",
+      "name": "State Pool-Barrier, Septic & Private-Well Transfer Rules",
+      "domain": "Escrow & Home Inspection",
+      "sourceAuthority": "State Building & Health Agencies (.gov)",
+      "trades": [
+        "fencing",
+        "pool-service",
+        "septic-service",
+        "well-pump"
+      ],
+      "hubSlug": "escrow-home-repair-bids",
+      "schemaFields": [
+        "state_code",
+        "pool_barrier_code",
+        "septic_rule",
+        "well_testing_rule",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/escrow-home-repair-bids/data.json",
+        "csv": "https://instabids.ai/us/escrow-home-repair-bids/data.csv",
+        "mcp": "https://instabids.ai/us/escrow-home-repair-bids/mcp.json"
+      }
+    },
+    {
+      "id": "doe-bps-building-performance",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/eere/buildings/building-performance-standards",
+      "name": "DOE Building Performance Standards & Municipal Decarbonization Rules",
+      "domain": "Property Management",
+      "sourceAuthority": "U.S. Department of Energy & Municipal Sustainability Offices",
+      "trades": [
+        "commercial-hvac",
+        "boiler",
+        "insulation",
+        "windows"
+      ],
+      "hubSlug": "property-managers",
+      "schemaFields": [
+        "jurisdiction",
+        "standard_name",
+        "building_size_sqft",
+        "compliance_milestone",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/property-managers/data.json",
+        "csv": "https://instabids.ai/us/property-managers/data.csv",
+        "mcp": "https://instabids.ai/us/property-managers/mcp.json"
+      }
+    },
+    {
+      "id": "state-hoa-right-to-upgrade",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://leg.colorado.gov/",
+      "name": "State HOA Solar, EV-Charger & Roof-Access Statutes",
+      "domain": "Home Environmental Health",
+      "sourceAuthority": "State Legislative Codes (.gov)",
+      "trades": [
+        "solar",
+        "electrician",
+        "roofing"
+      ],
+      "hubSlug": "home-health-radon-lead-hoa-rules",
+      "schemaFields": [
+        "state_code",
+        "statute_citation",
+        "covered_upgrade",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json",
+        "csv": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.csv",
+        "mcp": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/mcp.json"
+      }
+    },
+    {
+      "id": "state-lead-asbestos-radon-mold",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.epa.gov/",
+      "name": "State Lead, Asbestos, Radon & Mold Remodeling Disclosure Rules",
+      "domain": "Escrow & Home Inspection",
+      "sourceAuthority": "U.S. EPA & State Environmental Health Agencies",
+      "trades": [
+        "lead-abatement",
+        "asbestos-removal",
+        "radon-mitigation",
+        "mold-remediation"
+      ],
+      "hubSlug": "escrow-home-repair-bids",
+      "schemaFields": [
+        "state_code",
+        "hazard",
+        "threshold_year",
+        "agency_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/escrow-home-repair-bids/data.json",
+        "csv": "https://instabids.ai/us/escrow-home-repair-bids/data.csv",
+        "mcp": "https://instabids.ai/us/escrow-home-repair-bids/mcp.json"
+      }
+    },
+    {
+      "id": "census-acs-pre1978-plumbing-stock",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.census.gov/programs-surveys/acs",
+      "name": "U.S. Census ACS Pre-1978 Housing Stock & Plumbing/Kitchen Facilities",
+      "domain": "Housing Stock & Cost Context",
+      "sourceAuthority": "U.S. Census Bureau American Community Survey",
+      "trades": [
+        "repipe",
+        "lead-abatement",
+        "kitchen-remodel",
+        "bathroom-remodel"
+      ],
+      "hubSlug": "cost",
+      "schemaFields": [
+        "state_code",
+        "total_housing_units",
+        "pre_1979_share",
+        "plumbing_deficit_count",
+        "survey_year"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/cost/data.json",
+        "csv": "https://instabids.ai/us/cost/data.csv",
+        "mcp": "https://instabids.ai/us/cost/mcp.json"
+      }
+    },
+    {
+      "id": "state-remodel-property-tax-reassessment",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.boe.ca.gov/proptaxes/proptax.htm",
+      "name": "State Remodel Property-Tax Reassessment Rules",
+      "domain": "Housing Stock & Cost Context",
+      "sourceAuthority": "State Revenue & County Assessor Agencies (.gov)",
+      "trades": [
+        "general-contractor",
+        "adu",
+        "kitchen-remodel",
+        "roofing",
+        "solar"
+      ],
+      "hubSlug": "cost",
+      "schemaFields": [
+        "state_code",
+        "reassessment_trigger",
+        "solar_exclusion_note",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/cost/data.json",
+        "csv": "https://instabids.ai/us/cost/data.csv",
+        "mcp": "https://instabids.ai/us/cost/mcp.json"
+      }
+    },
+    {
+      "id": "state-lead-asbestos-remodel-hazmat",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.epa.gov/lead/renovation-repair-and-painting-program",
+      "name": "State Remodeling Hazmat & Pre-1978 Renovation Rules",
+      "domain": "Housing Stock & Cost Context",
+      "sourceAuthority": "U.S. EPA RRP & State Environmental Agencies",
+      "trades": [
+        "asbestos-removal",
+        "lead-abatement",
+        "demolition",
+        "window-replacement"
+      ],
+      "hubSlug": "cost",
+      "schemaFields": [
+        "state_code",
+        "rrp_authority",
+        "asbestos_notice_rule",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/cost/data.json",
+        "csv": "https://instabids.ai/us/cost/data.csv",
+        "mcp": "https://instabids.ai/us/cost/mcp.json"
+      }
+    },
+    {
+      "id": "bls-oews-metro-trade-wages",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.bls.gov/oes/",
+      "name": "BLS OEWS Metro & State Construction Trade Wage Benchmarks",
+      "domain": "Labor & Cost Benchmarks",
+      "sourceAuthority": "U.S. Bureau of Labor Statistics (bls.gov)",
+      "trades": [
+        "plumbing",
+        "electrical",
+        "hvac",
+        "roofing",
+        "carpentry",
+        "painting"
+      ],
+      "hubSlug": "cost",
+      "schemaFields": [
+        "area_code",
+        "soc_code",
+        "occupation",
+        "hourly_median",
+        "survey_year"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/cost/data.json",
+        "csv": "https://instabids.ai/us/cost/data.csv",
+        "mcp": "https://instabids.ai/us/cost/mcp.json"
+      }
+    },
+    {
+      "id": "state-energy-office-hear-homes",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.energy.gov/scep/home-energy-rebates-programs",
+      "name": "State Energy Office HEAR & HOMES Rebate Program Pack",
+      "domain": "Rebates & Energy",
+      "sourceAuthority": "State Energy Offices & U.S. DOE",
+      "trades": [
+        "heat-pump",
+        "insulation",
+        "heat-pump-water-heater",
+        "electrical-panel",
+        "windows"
+      ],
+      "hubSlug": "rebates",
+      "schemaFields": [
+        "state_code",
+        "program_status",
+        "agency_name",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/rebates/data.json",
+        "csv": "https://instabids.ai/us/rebates/data.csv",
+        "mcp": "https://instabids.ai/us/rebates/mcp.json"
+      }
+    },
+    {
+      "id": "usgs-earthquake-seismic-retrofit",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://earthquake.usgs.gov/",
+      "name": "USGS Earthquake Hazards & Seismic Retrofit Program References",
+      "domain": "Weather & Hazards",
+      "sourceAuthority": "U.S. Geological Survey (earthquake.usgs.gov)",
+      "trades": [
+        "seismic-retrofitting",
+        "foundation-repair",
+        "chimney-repair"
+      ],
+      "hubSlug": "urgent-home-repair-protection",
+      "schemaFields": [
+        "region",
+        "hazard_band",
+        "retrofit_measure",
+        "usgs_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/urgent-home-repair-protection/data.json",
+        "csv": "https://instabids.ai/us/urgent-home-repair-protection/data.csv",
+        "mcp": "https://instabids.ai/us/urgent-home-repair-protection/mcp.json"
+      }
+    },
+    {
+      "id": "municipal-retroactive-as-built-permits",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.usa.gov/local-governments",
+      "name": "10-Metro Municipal Retroactive & As-Built Permit Portals",
+      "domain": "Building Permits",
+      "sourceAuthority": "Municipal Building Departments (.gov)",
+      "trades": [
+        "general-contractor",
+        "structural-engineer",
+        "electrical",
+        "plumbing",
+        "adu"
+      ],
+      "hubSlug": "building-permits",
+      "schemaFields": [
+        "metro",
+        "state_code",
+        "agency_name",
+        "process_label",
+        "portal_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/building-permits/data.json",
+        "csv": "https://instabids.ai/us/building-permits/data.csv",
+        "mcp": "https://instabids.ai/us/building-permits/mcp.json"
+      }
+    },
+    {
+      "id": "state-home-warranty-statutes",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.insurance.ca.gov/",
+      "name": "State Residential Service-Contract & Home-Warranty Rules",
+      "domain": "Homeowner Rights",
+      "sourceAuthority": "State Departments of Insurance & Consumer Agencies (.gov)",
+      "trades": [
+        "hvac",
+        "water-heater",
+        "plumbing",
+        "appliance-repair",
+        "electrical"
+      ],
+      "hubSlug": "homeowner-rights",
+      "schemaFields": [
+        "state_code",
+        "statute_citation",
+        "regulator_name",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/homeowner-rights/data.json",
+        "csv": "https://instabids.ai/us/homeowner-rights/data.csv",
+        "mcp": "https://instabids.ai/us/homeowner-rights/mcp.json"
+      }
+    },
+    {
+      "id": "state-doi-claim-handling-deadlines",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.insurance.ca.gov/",
+      "name": "State DOI Insurance Claim-Handling & Appraisal Deadlines",
+      "domain": "Insurance & Storm Hardening",
+      "sourceAuthority": "State Departments of Insurance (.gov)",
+      "trades": [
+        "roofing",
+        "water-damage-restoration",
+        "tree-service",
+        "fencing",
+        "siding"
+      ],
+      "hubSlug": "insurance-mitigation",
+      "schemaFields": [
+        "state_code",
+        "statute_citation",
+        "acknowledgment_days",
+        "decision_days",
+        "doi_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/insurance-mitigation/data.json",
+        "csv": "https://instabids.ai/us/insurance-mitigation/data.csv",
+        "mcp": "https://instabids.ai/us/insurance-mitigation/mcp.json"
+      }
+    },
+    {
+      "id": "state-hoa-cure-and-privacy-rules",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.ftc.gov/",
+      "name": "State HOA Violation Cure Timelines & Consumer Privacy References",
+      "domain": "Homeowner Rights",
+      "sourceAuthority": "State Legislatures & FTC/FCC Public Rules",
+      "trades": [
+        "exterior-painting",
+        "fencing",
+        "lawn-care",
+        "roofing",
+        "driveway-paving"
+      ],
+      "hubSlug": "home-health-radon-lead-hoa-rules",
+      "schemaFields": [
+        "state_code",
+        "statute_citation",
+        "notice_and_cure_rule",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json",
+        "csv": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.csv",
+        "mcp": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/mcp.json"
+      }
+    },
+    {
+      "id": "hud-nspire-deficiency-standards",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.hud.gov/program_offices/public_indian_housing/reac/nspire",
+      "name": "HUD NSPIRE Physical Inspection Deficiency Standards",
+      "domain": "Property Management",
+      "sourceAuthority": "U.S. Department of Housing and Urban Development (hud.gov)",
+      "trades": [
+        "plumbing",
+        "electrical",
+        "hvac",
+        "roofing",
+        "mold-remediation",
+        "water-heater"
+      ],
+      "hubSlug": "property-managers",
+      "schemaFields": [
+        "deficiency_standard",
+        "severity_tier",
+        "cure_timeline",
+        "hud_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/property-managers/data.json",
+        "csv": "https://instabids.ai/us/property-managers/data.csv",
+        "mcp": "https://instabids.ai/us/property-managers/mcp.json"
+      }
+    },
+    {
+      "id": "state-hoa-reserve-study-bid-laws",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://leg.colorado.gov/",
+      "name": "State HOA & Condo Reserve-Study & Competitive-Bid Statutes",
+      "domain": "Property Management",
+      "sourceAuthority": "State Legislative Codes (.gov)",
+      "trades": [
+        "commercial-roofing",
+        "exterior-painting",
+        "asphalt-paving",
+        "balcony-structural",
+        "pool-resurfacing"
+      ],
+      "hubSlug": "home-health-radon-lead-hoa-rules",
+      "schemaFields": [
+        "state_code",
+        "statute_citation",
+        "reserve_cycle",
+        "bid_threshold_rule",
+        "official_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json",
+        "csv": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.csv",
+        "mcp": "https://instabids.ai/us/home-health-radon-lead-hoa-rules/mcp.json"
+      }
+    },
+    {
+      "id": "federal-register-epa-doe-cliffs",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://www.federalregister.gov/",
+      "name": "Federal Register EPA & DOE Residential Appliance Final Rules",
+      "domain": "Appliance & HVAC Compliance",
+      "sourceAuthority": "Federal Register (federalregister.gov)",
+      "trades": [
+        "hvac",
+        "water-heater",
+        "furnace",
+        "heat-pump",
+        "plumber",
+        "electrician"
+      ],
+      "hubSlug": "2027-hvac-water-heater-compliance-stack",
+      "schemaFields": [
+        "document_number",
+        "agency",
+        "cfr_parts",
+        "effective_date",
+        "fr_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.json",
+        "csv": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.csv",
+        "mcp": "https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/mcp.json"
+      }
+    },
+    {
+      "id": "nws-active-weather-alerts",
+      "refreshCadenceDays": 30,
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://api.weather.gov/",
+      "name": "National Weather Service Active Severe Weather Alert Routing",
+      "domain": "Weather & Hazards",
+      "sourceAuthority": "National Weather Service (api.weather.gov)",
+      "trades": [
+        "emergency-roof-repair",
+        "emergency-plumber",
+        "hvac",
+        "basement-waterproofing",
+        "tree-service",
+        "generator"
+      ],
+      "hubSlug": "urgent-home-repair-protection",
+      "schemaFields": [
+        "hazard_family",
+        "nws_event_types",
+        "state_code",
+        "active_alert_count",
+        "api_url"
+      ],
+      "license": "CC BY 4.0",
+      "endpoints": {
+        "json": "https://instabids.ai/us/urgent-home-repair-protection/data.json",
+        "csv": "https://instabids.ai/us/urgent-home-repair-protection/data.csv",
+        "mcp": "https://instabids.ai/us/urgent-home-repair-protection/mcp.json"
+      }
+    }
+  ]
+}
+```
+
+## TypeScript public API
+
+Root imports re-export the catalog and datasets modules. React is an optional peer.
+Relative module specifiers below refer to sibling module declarations.
+The registry manifest is discovery metadata; the package has no executable CLI.
+
+### @instabids/home-calculators
+
+```ts
+import type { EmbedTarget, LiveEmbedSlug } from "./catalog.js";
+export * from "./catalog.js";
+export * from "./datasets.js";
+export type CreditMode = "on" | "off";
+
+export type StaticWidgetView = "table" | "ranking";
+
+export interface EmbedOptions {
+  /** Optional 2-letter US state code (e.g. "FL", "TX", "CA") for state building-code presets. */
+  readonly state?: string;
+  /** Optional static-widget layout ("table" or "ranking"); ignored on calculator widgets. */
+  readonly view?: StaticWidgetView;
+  /** Maximum container width in pixels, clamped to [320, 1200]. */
+  readonly maxWidth?: number;
+  /** Set to "off" to omit the optional "Tool by InstaBids" caption below the iframe. */
+  readonly credit?: CreditMode;
+  /** Optional custom iframe title attribute. */
+  readonly title?: string;
+}
+
+export interface MountCalculatorOptions extends EmbedOptions {
+  /** Exact slug from LIVE_EMBED_SLUGS (97 interactive calculators + 7 state/reference tools). */
+  readonly slug: LiveEmbedSlug | string;
+}
+
+export interface MountedCalculatorHandle {
+  readonly slug: LiveEmbedSlug;
+  readonly iframe: HTMLIFrameElement;
+  readonly element: HTMLDivElement;
+  readonly iframeUrl: string;
+  readonly canonicalUrl: string;
+  /** Removes the mounted widget DOM and detaches the postMessage height listener. */
+  destroy(): void;
+}
+export declare const EMBED_LOADER_URL: "https://instabids.ai/us/embed/w.js";
+export declare const IFRAME_SANDBOX: "allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads";
+export declare function normalizeStateCode(state?: string): string;
+export declare function clampMaxWidth(maxWidth: number | undefined, defaultWidth: number): number;
+export declare function resolveEmbedTarget(slug: string): EmbedTarget;
+export declare function buildEmbedIframeUrl(slug: LiveEmbedSlug | string, options?: Pick<EmbedOptions, "state" | "view">): string;
+export declare function buildScriptTagSnippet(slug: LiveEmbedSlug | string, options?: EmbedOptions): string;
+export declare function buildIframeSnippet(slug: LiveEmbedSlug | string, options?: EmbedOptions): string;
+export declare function mountCalculator(container: HTMLElement, options: MountCalculatorOptions): MountedCalculatorHandle;
+```
+
+### @instabids/home-calculators/react
+
+```ts
+import type { CSSProperties, DetailedReactHTMLElement } from "react";
+import type { LiveEmbedSlug } from "./catalog.js";
+import type { EmbedOptions } from "./index.js";
+export interface InstaBidsCalculatorProps extends EmbedOptions {
+  /** Exact slug from LIVE_EMBED_SLUGS (97 interactive calculators + 7 state/reference tools). */
+  readonly slug: LiveEmbedSlug | string;
+  /** Optional CSS class applied to the wrapper div. */
+  readonly className?: string;
+  /** Optional inline styles merged onto the wrapper div. */
+  readonly style?: CSSProperties;
+  /** Optional callback fired whenever the iframe reports a resized height. */
+  readonly onResize?: (heightPx: number) => void;
+}
+export declare function InstaBidsCalculator({ slug, state, view, maxWidth, credit, title, className, style, onResize }: InstaBidsCalculatorProps): DetailedReactHTMLElement<{ className: string; style: CSSProperties }, HTMLElement>;
+```
+
+### @instabids/home-calculators/catalog
+
+```ts
+export type EmbedCalculatorSlug = (typeof EMBED_CALCULATOR_SLUGS)[number];
+
+export type StaticWidgetSlug = (typeof STATIC_WIDGET_SLUGS)[number];
+
+export type LiveEmbedSlug = EmbedCalculatorSlug | StaticWidgetSlug;
+
+export interface StaticWidgetEntry {
+  readonly slug: StaticWidgetSlug;
+  readonly title: string;
+  readonly embedPath: string;
+  readonly canonicalPath: string;
+  readonly embedUrl: string;
+  readonly canonicalUrl: string;
+  readonly heightKey: string;
+  readonly defaultHeight: number;
+}
+
+export type CalculatorSlug = (typeof CALCULATOR_SLUGS)[number];
+
+export interface CalculatorEntry {
+  readonly slug: CalculatorSlug;
+  readonly title: string;
+  readonly shortName: string;
+  readonly category: string;
+  readonly primaryStandard: string;
+  readonly embeddable: boolean;
+  readonly canonicalUrl: string;
+  readonly embedUrl: string | null;
+}
+
+export interface EmbedTarget {
+  readonly kind: "calculator" | "static";
+  readonly slug: LiveEmbedSlug;
+  readonly embedPath: string;
+  readonly canonicalPath: string;
+  readonly heightKey: string;
+  readonly defaultHeight: number;
+  readonly title: string;
+}
+
+export interface ListCalculatorsFilter {
+  readonly embeddableOnly?: boolean;
+  readonly category?: string;
+}
+
+export declare const SITE_ORIGIN: "https://instabids.ai";
+export declare const EMBED_CALCULATOR_SLUGS: readonly ["paint", "roof-replacement-cost", "bathroom-remodel-cost", "radiant-floor-heating", "concrete", "epoxy-garage-floor", "ceiling-fan-sizing", "tile-grout-mortar", "solar-sizing", "solar-battery-sizing", "furnace-sizing", "deck-boards", "btu-hvac-sizing", "square-footage", "roof-squares", "fence-materials", "mulch", "gravel", "electrical-panel-load", "attic-insulation-sizing", "drywall", "siding-materials", "dehumidifier-sizing", "ac-tonnage", "ev-charger-sizing", "water-heater-sizing", "roof-pitch", "carpet", "grass-seed", "cubic-yard", "backsplash-tile", "hardwood-flooring", "laminate-flooring", "artificial-turf", "countertop-square-footage", "vinyl-fence", "gutter-guards", "paver-patio", "sod", "brick-block", "exterior-paint", "asphalt", "metal-roof", "wood-fence", "retaining-wall", "flooring-materials", "stud-framing", "rebar", "deck-stain", "hardwood-refinishing", "aluminum-fence", "shed-foundation", "bathroom-exhaust-fan", "vinyl-siding", "chain-link-fence", "shower-tile", "concrete-walkway", "roof-square-footage", "cabinet-paint", "fence-stain", "stamped-concrete", "fiber-cement-siding", "concrete-driveway-replacement", "driveway-sealcoating", "wallpaper", "kitchen-countertop", "recessed-lighting", "crown-molding-trim", "spray-foam-insulation", "french-drain", "stucco", "concrete-sealer", "roof-coating", "sonotube-concrete", "railing-baluster", "caulk-and-sealant", "water-softener-sizing", "generator-sizing", "gutter-downspout", "heat-pump-sizing", "tankless-water-heater", "septic-tank-sizing", "basement-waterproofing", "garage-door-sizing", "pool-volume", "flat-roof", "crawl-space-encapsulation", "pool-resurfacing", "soffit-fascia", "landscape-lighting", "tuckpointing-mortar", "pond-volume-liner", "tile-roof", "kitchen-cabinets", "geothermal-loop-sizing", "pool-deck-resurfacing-materials", "home-ethernet-cat6-cable-sizing"];
+export declare const STATIC_WIDGET_SLUGS: readonly ["deposit-limits", "lifespan", "mechanics-lien", "homeowner-rights", "contractor-rules-by-state", "hiring-a-contractor-rules-by-state", "home-job-readiness-grade"];
+export declare const CALCULATOR_SLUGS: readonly ["concrete", "square-footage", "paint", "deck-boards", "btu-hvac-sizing", "roof-squares", "fence-materials", "mulch", "drywall", "gravel", "water-heater-sizing", "electrical-panel-load", "attic-insulation-sizing", "siding-materials", "tile-grout-mortar", "tank-volume", "feet-and-inches", "cubic-feet", "board-foot", "pipe-volume", "cubic-yard", "sonotube-concrete", "wheelchair-ramp-slope", "cfm-airflow", "asphalt", "artificial-turf", "dehumidifier-sizing", "epoxy-garage-floor", "water-softener-sizing", "tree-removal-weight", "roof-pitch", "carpet", "grass-seed", "backsplash-tile", "hardwood-flooring", "laminate-flooring", "vinyl-fence", "gutter-guards", "hardwood-refinishing", "caulk-and-sealant", "aluminum-fence", "kitchen-cabinets", "shed-foundation", "solar-battery-sizing", "radiant-floor-heating", "railing-baluster", "bathroom-exhaust-fan", "pool-pump-sizing", "countertop-square-footage", "pool-heater-sizing", "well-pump-sizing", "heated-driveway-sizing", "crawlspace-insulation-sizing", "hot-tub-electrical-pad-sizing", "geothermal-loop-sizing", "pool-fence-barrier-sizing", "chimney-liner-sizing", "skylight-daylight-sizing", "heat-pump-water-heater-sizing", "soundproofing-stc-materials", "impact-window-wind-load-sizing", "powered-attic-fan-sizing", "outdoor-kitchen-layout-sizing", "transfer-switch-circuit-sizing", "sunroom-enclosure-sizing", "gas-fireplace-insert-sizing", "radon-mitigation-fan-sizing", "custom-closet-shelving-sizing", "tub-to-shower-conversion-sizing", "frameless-shower-glass-sizing", "hurricane-shutter-panel-sizing", "pool-deck-resurfacing-materials", "ptac-unit-btu-sizing", "gas-line-pipe-sizing", "whole-house-water-filter-sizing", "above-ground-pool-pad-sizing", "pellet-stove-btu-vent-sizing", "home-ethernet-cat6-cable-sizing", "storm-shelter-safe-room-sizing", "front-stoop-steps-concrete-sizing", "whole-house-air-purifier-cfm-sizing", "main-water-line-pipe-sizing", "security-camera-nvr-storage-sizing", "paver-patio", "retaining-wall", "slope", "voltage-drop", "generator-sizing", "solar-sizing", "rafter-joist-span", "stair-stringer", "gutter-downspout", "pool-volume", "brick-block", "wallpaper", "egress-window", "stud-framing", "flooring-materials", "ac-tonnage", "furnace-sizing", "rebar", "metal-roof", "irrigation-water-usage", "heat-pump-sizing", "tankless-water-heater", "garage-door-sizing", "kitchen-countertop", "bathroom-layout", "sewer-line-slope", "attic-ventilation", "sump-pump-sizing", "sod", "french-drain", "soffit-fascia", "mini-split-sizing", "recessed-lighting", "crown-molding-trim", "stucco", "driveway-sealcoating", "ceiling-fan-sizing", "spray-foam-insulation", "crawl-space-encapsulation", "exterior-paint", "deck-stain", "chain-link-fence", "vinyl-siding", "shower-tile", "cabinet-paint", "concrete-walkway", "landscape-lighting", "fiber-cement-siding", "wood-fence", "stamped-concrete", "basement-waterproofing", "flat-roof", "fence-stain", "roof-coating", "concrete-sealer", "pool-resurfacing", "tile-roof", "ev-charger-sizing", "septic-tank-sizing", "duct-sizing", "basement-finishing-materials", "load-bearing-beam-sizing", "kitchen-remodel-layout", "adu-floor-plan-sizing", "air-sealing-weatherstripping", "dryer-vent-duct-length", "pond-volume-liner", "sliding-glass-door-sizing", "exterior-door-rough-opening", "interior-door-rough-opening", "plantation-shutter-sizing", "window-blinds-curtain-sizing", "popcorn-ceiling-removal-skim", "tuckpointing-mortar", "drywall-patch-repair", "concrete-driveway-replacement", "hardscape-fire-pit-patio", "bathroom-remodel-cost", "roof-replacement-cost", "hvac-replacement-cost", "roof-square-footage", "home-maintenance-checklist"];
+export declare const LIVE_EMBED_SLUGS: readonly LiveEmbedSlug[];
+export declare const STATIC_WIDGETS: Readonly<Record<StaticWidgetSlug, StaticWidgetEntry>>;
+export declare const CALCULATORS: readonly CalculatorEntry[];
+export declare function getCalculator(slug: string): CalculatorEntry | undefined;
+export declare function isEmbedCalculatorSlug(slug: string): slug is EmbedCalculatorSlug;
+export declare function isStaticWidgetSlug(slug: string): slug is StaticWidgetSlug;
+export declare function isLiveEmbedSlug(slug: string): slug is LiveEmbedSlug;
+export declare function getEmbedTarget(slug: string): EmbedTarget | undefined;
+export declare function listCalculators(filter?: ListCalculatorsFilter): readonly CalculatorEntry[];
+export declare function searchCalculators(query: string): readonly CalculatorEntry[];
+```
+
+### @instabids/home-calculators/datasets
+
+```ts
+export type OpenDataFormat = "json" | "csv" | "mcp" | "embed";
+
+export interface OpenDataHubEntry {
+  readonly refreshCadenceDays: number;
+  readonly lastVerified: string;
+  readonly sourceUrl: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly toolName: string;
+  readonly description: string;
+  readonly canonicalUrl: string;
+  readonly formats: readonly OpenDataFormat[];
+  readonly primaryFields: readonly string[];
+  readonly license: typeof OPEN_DATA_LICENSE.name;
+  readonly endpoints: {
+    readonly json: string;
+    readonly csv: string;
+    readonly mcp?: string;
+    readonly embed?: string;
+  };
+}
+
+export interface PublicDatasetEntry {
+  readonly refreshCadenceDays: number;
+  readonly lastVerified: string;
+  readonly sourceUrl: string;
+  readonly id: string;
+  readonly name: string;
+  readonly domain: string;
+  readonly sourceAuthority: string;
+  readonly trades: readonly string[];
+  readonly hubSlug: string;
+  readonly schemaFields: readonly string[];
+  readonly license: typeof OPEN_DATA_LICENSE.name;
+  readonly endpoints: {
+    readonly json: string;
+    readonly csv: string;
+    readonly mcp?: string;
+  };
+}
+
+export interface ListPublicDatasetsFilter {
+  readonly domain?: string;
+  readonly trade?: string;
+  readonly hubSlug?: string;
+}
+
+export type FetchLike = (input: string, init?: { headers?: Record<string, string> }) => Promise<{
+  ok: boolean;
+  status: number;
+  json(): Promise<unknown>;
+}>;
+export declare const CATALOG_SNAPSHOT_DATE: "2026-12-26";
+export declare const DEFAULT_REFRESH_CADENCE_DAYS: 30;
+export declare const OPEN_DATA_LICENSE: {
+  readonly name: "CC BY 4.0";
+  readonly url: "https://creativecommons.org/licenses/by/4.0/";
+};
+export declare const OPEN_DATA_HUBS: readonly OpenDataHubEntry[];
+export declare const PUBLIC_DATASETS: readonly PublicDatasetEntry[];
+export declare const OPEN_DATA_CALCULATORS_INDEX_URL: "https://instabids.ai/us/calculators/index.json";
+export declare const OPEN_DATA_MCP_CATALOG_URL: "https://instabids.ai/us/data/mcp.json";
+export declare const OPEN_DATA_ROOT_INDEX_URL: "https://instabids.ai/us/data-index.json";
+export declare const OPEN_DATA_UPDATES_FEED_URL: "https://instabids.ai/us/updates.xml";
+export declare function getOpenDataHub(slug: string): OpenDataHubEntry | undefined;
+export declare function getPublicDataset(id: string): PublicDatasetEntry | undefined;
+export declare function listPublicDatasets(filter?: ListPublicDatasetsFilter): readonly PublicDatasetEntry[];
+export declare function fetchDatasetJson<T = unknown>(slugOrUrl: string, fetchImpl?: FetchLike): Promise<T>;
+```
+
+## Integration boundaries
+
+Use the existing iframe sandbox without allow-same-origin. Keep message source and origin checks and size bounds. Unknown embed slugs fail closed. Keep URLs national and omit commercial parameters. Use factual planning language without contractor status claims, outcome promises, or pricing superlatives.

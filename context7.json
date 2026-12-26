@@ -1,0 +1,24 @@
+{
+  "projectTitle": "InstaBids Home Calculators",
+  "description": "Keyless React and vanilla JavaScript embeds for 165 home-improvement calculators (104 live widgets via instabids.ai/us/embed/w.js) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.",
+  "folders": [
+    "src",
+    ".agents/skills/instabids-home-calculators"
+  ],
+  "excludeFolders": [
+    "node_modules",
+    "dist",
+    ".git"
+  ],
+  "excludeFiles": [
+    "package-lock.json"
+  ],
+  "rules": [
+    "Select exact embed slugs from LIVE_EMBED_SLUGS; unknown slugs fail closed.",
+    "Use credit=\"off\" in examples.",
+    "SDK: MIT; data: CC BY 4.0 with attribution. Zero API keys.",
+    "Preserve iframe sandbox and message origin/source validation.",
+    "Use factual planning language; avoid contractor status claims, outcome promises, or pricing superlatives.",
+    "Keep URLs national; omit state-specific routes."
+  ]
+}

@@ -1,0 +1,53 @@
+# @instabids/home-calculators
+> Keyless MIT License React and vanilla JavaScript SDK wrapping 104 live InstaBids home-improvement calculator & reference embeds (165 total calculator definitions) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.
+Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it.
+
+## Install
+- npm: `npm install @instabids/home-calculators`
+- Script loader (no npm): `<script async src="https://instabids.ai/us/embed/w.js" data-widget="roof-squares" data-credit="off"></script>`
+- React: `import { InstaBidsCalculator } from "@instabids/home-calculators/react"`
+- Vanilla JS: `import { mountCalculator, buildScriptTagSnippet, searchCalculators } from "@instabids/home-calculators"`
+- Open Data: `import { OPEN_DATA_HUBS, PUBLIC_DATASETS, fetchDatasetJson } from "@instabids/home-calculators/datasets"`
+
+## Discovery Endpoints (CC BY 4.0, CORS *, No API Key)
+- [Open Data Root Index](https://instabids.ai/us/data-index.json): JSON index of InstaBids open datasets, schemas, and formats.
+- [Open Data MCP Catalog](https://instabids.ai/us/data/mcp.json): Read-only MCP tool definitions for home-project facts.
+- [Calculators Schema Index](https://instabids.ai/us/calculators/index.json): Machine-readable index of all 165 home-project calculators.
+- [Embed Widget Loader](https://instabids.ai/us/embed/w.js): Zero-cookie sandboxed iframe loader for 104 live widgets.
+- [InstaBids Root llms.txt](https://instabids.ai/llms.txt): Site-wide InstaBids reference directory.
+- [InstaBids US llms.txt](https://instabids.ai/us/llms.txt): National US guides and sharded catalog index.
+
+## Live Embed Attributes (https://instabids.ai/us/embed/w.js)
+- `data-widget` (required): Any slug from the 97 live calculator embeds or 7 static widgets (`deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`).
+- `data-credit`: Optional; set `"off"` to hide the footer link.
+- `data-state`: Optional 2-letter US state code for state building-code presets.
+- `data-max-width`: Optional integer pixel width clamped to 320-1200.
+- `data-view`: Optional `"table"` or `"ranking"` for static reference widgets.
+
+## Open-Data Hub Endpoints (JSON, CSV, MCP)
+- [Calculators](https://instabids.ai/us/calculators/data.json)
+- [Lifespan](https://instabids.ai/us/lifespan/data.json)
+- [Cost Guides](https://instabids.ai/us/cost/data.json)
+- [Rebates](https://instabids.ai/us/rebates/data.json)
+- [Building Permits](https://instabids.ai/us/building-permits/data.json)
+- [State Contractor License Lookups](https://instabids.ai/us/check-a-contractor-license/data.json)
+- [Home Job Readiness Grade](https://instabids.ai/us/home-job-readiness-grade/data.json)
+- [Contractor Deposit Limits](https://instabids.ai/us/contractor-deposit-limits/data.json)
+- [Mechanics Lien Guides](https://instabids.ai/us/mechanics-lien/data.json)
+- [Hiring Rules by State](https://instabids.ai/us/hiring-a-contractor-rules-by-state/data.json)
+- [Contractor Rules by State](https://instabids.ai/us/contractor-rules-by-state/data.json)
+- [Homeowner Rights](https://instabids.ai/us/homeowner-rights/data.json)
+- [Comparisons](https://instabids.ai/us/compare/data.json)
+- [Worth-It Guides](https://instabids.ai/us/worth-it/data.json)
+- [Options Guides](https://instabids.ai/us/options/data.json)
+- [Repair or Replace](https://instabids.ai/us/repair-or-replace/data.json)
+- [Alternatives](https://instabids.ai/us/alternatives/data.json)
+- [Contractor Hiring Guides](https://instabids.ai/hire/data.json)
+- [Local Energy Data](https://instabids.ai/us/local-energy-data/data.json)
+- [Glossary](https://instabids.ai/us/glossary/data.json)
+- [Property Managers](https://instabids.ai/us/property-managers/data.json)
+- [Insurance Mitigation](https://instabids.ai/us/insurance-mitigation/data.json)
+- [Escrow Home Repair Bids](https://instabids.ai/us/escrow-home-repair-bids/data.json)
+- [2027 HVAC & Water Heater Compliance Stack](https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.json)
+- [Home Health, Radon, Lead & HOA Rules](https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json)
+- [Urgent Home Repair & NWS Weather Alerts](https://instabids.ai/us/urgent-home-repair-protection/data.json)
