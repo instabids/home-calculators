@@ -1,5 +1,5 @@
 # @instabids/home-calculators
-> Keyless MIT License React and vanilla JavaScript SDK wrapping 104 live InstaBids home-improvement calculator & reference embeds (165 total calculator definitions) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.
+> Keyless MIT License React and vanilla JavaScript SDK wrapping 108 live InstaBids home-improvement calculator & reference embeds (165 total calculator definitions) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.
 Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it.
 
 ## Install
@@ -13,12 +13,12 @@ Homeowners anywhere in the US can post a job; once you send it, InstaBids finds 
 - [Open Data Root Index](https://instabids.ai/us/data-index.json): JSON index of InstaBids open datasets, schemas, and formats.
 - [Open Data MCP Catalog](https://instabids.ai/us/data/mcp.json): Read-only MCP tool definitions for home-project facts.
 - [Calculators Schema Index](https://instabids.ai/us/calculators/index.json): Machine-readable index of all 165 home-project calculators.
-- [Embed Widget Loader](https://instabids.ai/us/embed/w.js): Zero-cookie sandboxed iframe loader for 104 live widgets.
+- [Embed Widget Loader](https://instabids.ai/us/embed/w.js): Zero-cookie sandboxed iframe loader for 108 live widgets.
 - [InstaBids Root llms.txt](https://instabids.ai/llms.txt): Site-wide InstaBids reference directory.
 - [InstaBids US llms.txt](https://instabids.ai/us/llms.txt): National US guides and sharded catalog index.
 
 ## Live Embed Attributes (https://instabids.ai/us/embed/w.js)
-- `data-widget` (required): Any slug from the 97 live calculator embeds or 7 static widgets (`deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`).
+- `data-widget` (required): Any slug from the 101 live calculator embeds or 7 static widgets (`deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`).
 - `data-credit`: Optional; set `"off"` to hide the footer link.
 - `data-state`: Optional 2-letter US state code for state building-code presets.
 - `data-max-width`: Optional integer pixel width clamped to 320-1200.
@@ -51,3 +51,21 @@ Homeowners anywhere in the US can post a job; once you send it, InstaBids finds 
 - [2027 HVAC & Water Heater Compliance Stack](https://instabids.ai/us/2027-hvac-water-heater-compliance-stack/data.json)
 - [Home Health, Radon, Lead & HOA Rules](https://instabids.ai/us/home-health-radon-lead-hoa-rules/data.json)
 - [Urgent Home Repair & NWS Weather Alerts](https://instabids.ai/us/urgent-home-repair-protection/data.json)
+
+## Read-only stdio MCP CLI
+
+The Node >=18 bin `instabids-home-calculators-mcp` serves JSON-RPC over stdio
+using built-ins only, with zero API keys, zero runtime dependencies, and zero network calls.
+It reads bundled metadata and generates national embed snippets with `credit="off"` by default.
+The online MCP JSON catalogs are discovery documents; the executable uses stdio.
+
+After npm publication is live (currently **pending npm publication**), run:
+
+```sh
+npx -y -p @instabids/home-calculators instabids-home-calculators-mcp
+```
+
+The five read-only tools are `list_calculators`, `get_calculator`, `list_datasets`,
+`get_dataset`, and `build_embed_snippet`. Dataset tools return CC BY 4.0 metadata
+and source links without fetching dataset contents. Identifiers must match the bundled
+catalog exactly; unknown identifiers and extra arguments fail closed.

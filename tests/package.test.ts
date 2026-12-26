@@ -1,4 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
+import { PassThrough } from "node:stream";
+import { once } from "node:events";
+import { MCP_SERVER_VERSION, MCP_TOOLS, handleJsonRpcMessage, handleJsonRpcLine, startMcpStdioServer } from "../src/mcp.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -83,19 +86,138 @@ function referencedEmbedSlugs(text: string): string[] {
   return slugs;
 }
 
+describe("read-only stdio MCP server", () => {
+  const pkg = JSON.parse(readProjectFile("package.json"));
+  const rpc = (method: string, params?: unknown) => handleJsonRpcMessage({ jsonrpc: "2.0", id: 1, method, ...(params === undefined ? {} : { params }) });
+  const call = (name: string, args: unknown = {}) => rpc("tools/call", { name, arguments: args });
+  const payload = (name: string, args: unknown = {}): Record<string, unknown> => {
+    const response = call(name, args);
+    expect(response?.result?.isError).toBe(false);
+    const result = response!.result!;
+    expect(result.content).toEqual([{ type: "text", text: JSON.stringify(result.structuredContent) }]);
+    return result.structuredContent as Record<string, unknown>;
+  };
+
+  it("initializes, pings and lists five read-only tools", () => {
+    expect(rpc("initialize")).toEqual({ jsonrpc: "2.0", id: 1, result: {
+      protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } },
+      serverInfo: { name: "instabids-home-calculators", version: pkg.version },
+    } });
+    expect(rpc("ping")?.result).toEqual({});
+    expect(rpc("tools/list")?.result).toEqual({ tools: MCP_TOOLS });
+    expect(MCP_TOOLS.map((tool) => tool.name)).toEqual([
+      "list_calculators", "get_calculator", "list_datasets", "get_dataset", "build_embed_snippet",
+    ]);
+    for (const tool of MCP_TOOLS) {
+      expect(tool.annotations).toEqual({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+      expect(tool.inputSchema.additionalProperties).toBe(false);
+    }
+  });
+
+  it("silences notifications and empty lines and rejects malformed requests", () => {
+    expect(rpc("notifications/initialized")).toBeNull();
+    expect(handleJsonRpcMessage({ jsonrpc: "2.0", method: "ping" })).toBeNull();
+    expect(handleJsonRpcLine(" \t")).toBeNull();
+    expect(handleJsonRpcLine("{")?.error?.code).toBe(-32700);
+    expect(handleJsonRpcLine('{"jsonrpc":"2.0","id":"a","method":"ping"}')?.id).toBe("a");
+    for (const value of [null, [], 1, {}, { jsonrpc: "1.0", id: 1, method: "ping" }, { jsonrpc: "2.0", id: {}, method: "ping" }]) {
+      expect(handleJsonRpcMessage(value)?.error?.code).toBe(-32600);
+    }
+    expect(rpc("unknown")?.error?.code).toBe(-32601);
+    expect(call("unknown")?.error?.code).toBe(-32602);
+    expect(rpc("tools/call", { name: 3 })?.error?.code).toBe(-32602);
+    expect(rpc("tools/call", [])?.error?.code).toBe(-32602);
+  });
+
+  it("reads exact calculators and static widgets and filters the catalog", () => {
+    expect(payload("get_calculator", { slug: "window-blinds-curtain-sizing" })).toMatchObject({
+      embeddable: true, embedUrl: "https://instabids.ai/us/embed/calculators/window-blinds-curtain-sizing",
+    });
+    expect(payload("get_calculator", { slug: "lifespan" })).toEqual(STATIC_WIDGETS.lifespan);
+    const filtered = payload("list_calculators", { embeddableOnly: true, category: "interior" });
+    expect(filtered.calculators).toEqual(listCalculators({ embeddableOnly: true, category: "interior" }));
+    expect(filtered).toMatchObject({ liveEmbedCount: 108, total: (filtered.calculators as unknown[]).length, returned: (filtered.calculators as unknown[]).length });
+    expect(payload("list_calculators", { query: "roof", limit: 2 })).toMatchObject({ returned: 2, calculators: searchCalculators("roof").slice(0, 2) });
+    expect(payload("list_calculators")).toMatchObject({ total: 165, returned: 165 });
+  });
+
+  it("reads local dataset and hub metadata with license and snapshot details", () => {
+    expect(payload("list_datasets")).toEqual({
+      datasets: PUBLIC_DATASETS, total: 38, returned: 38, totalDatasets: 38, totalHubs: 26,
+      license: "CC BY 4.0", snapshotDate: "2026-12-26", refreshCadenceDays: 30,
+      rootIndexUrl: OPEN_DATA_ROOT_INDEX_URL,
+    });
+    expect(payload("get_dataset", { id: "lifespan" })).toEqual(getOpenDataHub("lifespan"));
+    expect(payload("get_dataset", { id: "epa-county-radon-zones" })).toEqual(getPublicDataset("epa-county-radon-zones"));
+    const matches = listPublicDatasets({ domain: "Building Permits", trade: "roofing" });
+    expect(payload("list_datasets", { domain: "Building Permits", trade: "roofing", limit: 1 })).toMatchObject({ datasets: matches.slice(0, 1), total: matches.length });
+  });
+
+  it("builds national snippets with credit off by default for both modes", () => {
+    const slug = "window-blinds-curtain-sizing";
+    const iframe = payload("build_embed_snippet", { slug });
+    expect(iframe).toEqual({ slug, mode: "iframe", credit: "off", embedUrl: getCalculator(slug)!.embedUrl, canonicalUrl: getCalculator(slug)!.canonicalUrl, snippet: buildIframeSnippet(slug, { credit: "off" }) });
+    const script = payload("build_embed_snippet", { slug, mode: "script" });
+    expect(script).toMatchObject({ credit: "off", snippet: buildScriptTagSnippet(slug, { credit: "off" }) });
+    expect(script.snippet).toContain('data-credit="off"');
+    for (const entry of [iframe, script]) expect(entry.snippet).not.toMatch(/state|utm_|[?&]ref=|data-ad/);
+    const options = { credit: "on" as const, maxWidth: 320, view: "ranking" as const, title: 'A "title" <&>' };
+    expect(payload("build_embed_snippet", { slug: "lifespan", ...options }).snippet).toBe(buildIframeSnippet("lifespan", options));
+    expect(payload("build_embed_snippet", { slug: "lifespan", mode: "script", ...options }).snippet).toBe(buildScriptTagSnippet("lifespan", options));
+  });
+
+  it("fails closed on unknown identifiers, extra properties and invalid argument values", () => {
+    for (const value of ["not-a-real-slug", "https://example.com", "../paint", "paint ", "paint\n", "paint\r\n", "PAINT", "paint?x=1"]) {
+      for (const name of ["get_calculator", "build_embed_snippet"]) expect(call(name, { slug: value })?.result?.isError).toBe(true);
+    }
+    expect(call("build_embed_snippet", { slug: "load-bearing-beam-sizing" })?.result?.isError).toBe(true);
+    for (const id of ["https://evil.example", "../lifespan", " lifespan", "lifespan\n", "unknown"]) expect(call("get_dataset", { id })?.result?.isError).toBe(true);
+    for (const tool of MCP_TOOLS) expect(call(tool.name, { extra: true })?.result?.isError).toBe(true);
+    for (const args of [{}, null, [], { slug: 4 }, { slug: "paint", state: "FL" }, { slug: "paint", mode: "other" }, { slug: "paint", credit: "other" }, { slug: "paint", view: "other" }, { slug: "paint", maxWidth: 319 }, { slug: "paint", maxWidth: 1201 }, { slug: "paint", maxWidth: 400.5 }, { slug: "paint", title: "a".repeat(161) }]) {
+      expect(call("build_embed_snippet", args)?.result?.isError).toBe(true);
+    }
+    for (const limit of [0, 166, 1.5, "1", null]) expect(call("list_calculators", { limit })?.result?.isError).toBe(true);
+    for (const limit of [0, 101, 2.5]) expect(call("list_datasets", { limit })?.result?.isError).toBe(true);
+    expect(call("list_calculators", { embeddableOnly: "true" })?.result?.isError).toBe(true);
+  });
+
+  it("writes only JSON-RPC lines over UTF-8 stdio and emits nothing for notifications", async () => {
+    const input = new PassThrough();
+    const output = new PassThrough();
+    let stdout = "";
+    output.setEncoding("utf8");
+    output.on("data", (chunk: string) => { stdout += chunk; });
+    startMcpStdioServer(input, output);
+    const finished = once(input, "end");
+    input.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\r\n\n');
+    expect(stdout).toBe("");
+    const lines = [JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }), "{", JSON.stringify({ jsonrpc: "2.0", id: "été", method: "ping" })];
+    const bytes = Buffer.from(lines.join("\r\n") + "\n");
+    for (const byte of bytes) input.write(Buffer.from([byte]));
+    input.end();
+    await finished;
+    expect(stdout).toBe(lines.map((line) => JSON.stringify(handleJsonRpcLine(line)) + "\n").join(""));
+  });
+});
+
 describe("@instabids/home-calculators catalog", () => {
-  it("exposes all 165 unique calculators and all 104 live embeds (97 calculators + 7 static widgets)", () => {
+  it("exposes all 165 unique calculators and all 108 live embeds (101 calculators + 7 static widgets)", () => {
     expect(CALCULATORS).toHaveLength(165);
     expect(CALCULATOR_SLUGS).toHaveLength(165);
     expect(new Set(CALCULATOR_SLUGS).size).toBe(165);
 
-    expect(EMBED_CALCULATOR_SLUGS).toHaveLength(97);
+    expect(EMBED_CALCULATOR_SLUGS).toHaveLength(101);
     expect(STATIC_WIDGET_SLUGS).toHaveLength(7);
-    expect(LIVE_EMBED_SLUGS).toHaveLength(104);
-    expect(new Set(LIVE_EMBED_SLUGS).size).toBe(104);
+    expect(LIVE_EMBED_SLUGS).toHaveLength(108);
+    expect(new Set(LIVE_EMBED_SLUGS).size).toBe(108);
 
     const embeddable = listCalculators({ embeddableOnly: true });
-    expect(embeddable).toHaveLength(97);
+    expect(embeddable).toHaveLength(101);
+    const newlyLive = ["basement-finishing-materials", "custom-closet-shelving-sizing", "plantation-shutter-sizing", "window-blinds-curtain-sizing"];
+    expect(EMBED_CALCULATOR_SLUGS.slice(-4)).toEqual(newlyLive);
+    for (const slug of newlyLive) {
+      expect(getCalculator(slug)).toMatchObject({ embeddable: true, embedUrl: `${SITE_ORIGIN}/us/embed/calculators/${slug}` });
+    }
 
     for (const calc of CALCULATORS) {
       expect(calc.canonicalUrl).toBe(`${SITE_ORIGIN}/us/calculators/${calc.slug}`);
@@ -356,6 +478,32 @@ describe("@instabids/home-calculators snippets, mountCalculator & React SSR", ()
 
 
 describe("discovery and publication contracts", () => {
+  it("preserves FRIDAY #659484 HTML-first pre-release guidance", () => {
+    for (const path of ["README.md", "SKILL.md", ".agents/skills/instabids-home-calculators/SKILL.md"]) {
+      const text = readProjectFile(path);
+      const installIndex = text.indexOf("npm install @instabids/home-calculators");
+      expect(installIndex, path).toBeGreaterThanOrEqual(0);
+      const firstBlock = text.match(/```html\n([\s\S]*?)\n```/);
+      expect(firstBlock, path).not.toBeNull();
+      expect(firstBlock!.index, path).toBe(text.indexOf("```"));
+      expect(firstBlock!.index!, path).toBeLessThan(installIndex);
+      expect(firstBlock![1], path).toContain('<script async src="https://instabids.ai/us/embed/w.js" data-widget="paint" data-credit="off"></script>');
+      expect(firstBlock![1], path).toContain('<iframe src="https://instabids.ai/us/embed/calculators/btu-hvac-sizing"');
+      expect(firstBlock![1], path).toContain(`sandbox="${IFRAME_SANDBOX}"`);
+      expect(firstBlock![1], path).not.toContain("allow-same-origin");
+
+      const quickStart = text.match(/^## (?:Quick Start|1\. Quick Start)[^\n]*\n([\s\S]*?)(?=^## (?:Copy-Paste|2\.)|$(?![\s\S]))/m);
+      expect(quickStart, path).not.toBeNull();
+      const examples = [...quickStart![1].matchAll(/^[ \t]*```[^\n]*\n([\s\S]*?)\n[ \t]*```/gm)];
+      expect(examples.length, path).toBeGreaterThan(0);
+      for (const example of examples) {
+        expect(example[1], path).not.toMatch(/\b(?:data-state\s*=|state\s*=\s*["']|state\s*:)/);
+      }
+      expect(text, path).toContain("pending npm publication");
+    }
+    expect(readProjectFile("context7.json")).toContain("pending npm publication");
+  });
+
   it("only references live embed slugs in agent guides and examples", () => {
     const live = new Set<string>(LIVE_EMBED_SLUGS);
     for (const path of DISCOVERY_FILES) {
@@ -407,12 +555,14 @@ describe("discovery and publication contracts", () => {
     for (const name of ["llms.txt", "llms-full.txt", "package.json"]) {
       expect(pkg.exports[`./${name}`]).toBe(`./${name}`);
     }
-    for (const name of [".", "./react", "./catalog", "./datasets"]) expect(pkg.exports[name]).toBeDefined();
+    for (const name of [".", "./react", "./catalog", "./datasets", "./mcp"]) expect(pkg.exports[name]).toBeDefined();
     expect(server.$schema).toBe("https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json");
     expect(server.name).toBe(pkg.mcpName);
     expect(server.description.length).toBeLessThanOrEqual(100);
     expect(server.version).toBe(pkg.version);
-    expect(server.remotes).toEqual([{ type: "streamable-http", url: OPEN_DATA_MCP_CATALOG_URL }]);
+    expect(server.remotes).toBeUndefined();
+    expect(pkg.bin).toEqual({ "instabids-home-calculators-mcp": "./dist/esm/mcp-cli.js" });
+    expect(MCP_SERVER_VERSION).toBe(pkg.version);
     expect(server.packages).toEqual([{
       registryType: "npm", identifier: pkg.name, version: pkg.version, transport: { type: "stdio" },
     }]);

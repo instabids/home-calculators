@@ -1,6 +1,6 @@
 {
   "projectTitle": "InstaBids Home Calculators",
-  "description": "Keyless React and vanilla JavaScript embeds for 165 home-improvement calculators (104 live widgets via instabids.ai/us/embed/w.js) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.",
+  "description": "Keyless React and vanilla JavaScript embeds for 165 home-improvement calculators (108 live widgets via instabids.ai/us/embed/w.js) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.",
   "folders": [
     "src",
     ".agents/skills/instabids-home-calculators"
@@ -14,11 +14,15 @@
     "package-lock.json"
   ],
   "rules": [
+    "When no package install is needed, lead with a working no-npm HTML <script async src=\"https://instabids.ai/us/embed/w.js\" data-widget=\"paint\" data-credit=\"off\"></script> or a direct sandboxed <iframe> embed for paint or btu-hvac-sizing.",
+    "Omit state-specific props (data-state / state) from default quick-start examples and keep URLs national.",
+    "npm install @instabids/home-calculators is pending npm publication until the npm registry package is live (HTTP 200); use the no-npm HTML embeds or https://github.com/instabids/home-calculators in the meantime.",
     "Select exact embed slugs from LIVE_EMBED_SLUGS; unknown slugs fail closed.",
     "Use credit=\"off\" in examples.",
     "SDK: MIT; data: CC BY 4.0 with attribution. Zero API keys.",
     "Preserve iframe sandbox and message origin/source validation.",
     "Use factual planning language; avoid contractor status claims, outcome promises, or pricing superlatives.",
-    "Keep URLs national; omit state-specific routes."
+    "Keep URLs national; omit state-specific routes.",
+    "The Node >=18 read-only stdio MCP CLI bin is instabids-home-calculators-mcp. After pending npm publication completes, run npx -y -p @instabids/home-calculators instabids-home-calculators-mcp. Its tools list_calculators, get_calculator, list_datasets, get_dataset, and build_embed_snippet use bundled metadata with zero network calls or API keys. Online MCP JSON catalogs are discovery documents."
   ]
 }

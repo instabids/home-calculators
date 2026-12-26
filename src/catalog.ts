@@ -1,6 +1,6 @@
 /**
- * Typed catalog of all 165 InstaBids home-project calculators and 104 live
- * embeddable widgets (97 interactive calculators + 7 state/reference tools)
+ * Typed catalog of all 165 InstaBids home-project calculators and 108 live
+ * embeddable widgets (101 interactive calculators + 7 state/reference tools)
  * served by https://instabids.ai/us/embed/w.js.
  *
  * Pure module: zero runtime dependencies, zero fs reads, zero API keys.
@@ -106,6 +106,10 @@ export const EMBED_CALCULATOR_SLUGS = [
   "geothermal-loop-sizing",
   "pool-deck-resurfacing-materials",
   "home-ethernet-cat6-cable-sizing",
+  "basement-finishing-materials",
+  "custom-closet-shelving-sizing",
+  "plantation-shutter-sizing",
+  "window-blinds-curtain-sizing",
 ] as const;
 
 export type EmbedCalculatorSlug = (typeof EMBED_CALCULATOR_SLUGS)[number];
@@ -1070,9 +1074,9 @@ export const CALCULATORS: readonly CalculatorEntry[] = [
     shortName: "Custom Closet Storage",
     category: "Woodworking, Carpentry & Lumber",
     primaryStandard: "NKBA Closet Storage Planning Guidelines & U.S. EPA TSCA Title VI Composite Wood Standards",
-    embeddable: false,
+    embeddable: true,
     canonicalUrl: "https://instabids.ai/us/calculators/custom-closet-shelving-sizing",
-    embedUrl: null,
+    embedUrl: "https://instabids.ai/us/embed/calculators/custom-closet-shelving-sizing",
   },
   {
     slug: "tub-to-shower-conversion-sizing",
@@ -1830,9 +1834,9 @@ export const CALCULATORS: readonly CalculatorEntry[] = [
     shortName: "Basement Finishing",
     category: "Framing, Carpentry & Remodeling",
     primaryStandard: "IRC R305, R310 & R702 / DOE BASC",
-    embeddable: false,
+    embeddable: true,
     canonicalUrl: "https://instabids.ai/us/calculators/basement-finishing-materials",
-    embedUrl: null,
+    embedUrl: "https://instabids.ai/us/embed/calculators/basement-finishing-materials",
   },
   {
     slug: "load-bearing-beam-sizing",
@@ -1930,9 +1934,9 @@ export const CALCULATORS: readonly CalculatorEntry[] = [
     shortName: "Plantation Shutters",
     category: "Windows & Basement Safety",
     primaryStandard: "ANSI/WCMA A100.1 & NIST Geometry",
-    embeddable: false,
+    embeddable: true,
     canonicalUrl: "https://instabids.ai/us/calculators/plantation-shutter-sizing",
-    embedUrl: null,
+    embedUrl: "https://instabids.ai/us/embed/calculators/plantation-shutter-sizing",
   },
   {
     slug: "window-blinds-curtain-sizing",
@@ -1940,9 +1944,9 @@ export const CALCULATORS: readonly CalculatorEntry[] = [
     shortName: "Curtain & Blinds",
     category: "Interior Finishes",
     primaryStandard: "NIST Handbook 44 & ANSI/WCMA A100.1",
-    embeddable: false,
+    embeddable: true,
     canonicalUrl: "https://instabids.ai/us/calculators/window-blinds-curtain-sizing",
-    embedUrl: null,
+    embedUrl: "https://instabids.ai/us/embed/calculators/window-blinds-curtain-sizing",
   },
   {
     slug: "popcorn-ceiling-removal-skim",

@@ -1,7 +1,7 @@
 /**
  * @instabids/home-calculators
  *
- * Keyless pure-utility SDK for embedding 104 live home-improvement calculators
+ * Keyless pure-utility SDK for embedding 108 live home-improvement calculators
  * & reference widgets via https://instabids.ai/us/embed/w.js and accessing
  * 165 calculator definitions + 38 CC BY 4.0 US open datasets.
  *
@@ -38,7 +38,7 @@ export interface EmbedOptions {
 }
 
 export interface MountCalculatorOptions extends EmbedOptions {
-  /** Exact slug from LIVE_EMBED_SLUGS (97 interactive calculators + 7 state/reference tools). */
+  /** Exact slug from LIVE_EMBED_SLUGS (101 interactive calculators + 7 state/reference tools). */
   readonly slug: LiveEmbedSlug | string;
 }
 

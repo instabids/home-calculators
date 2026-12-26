@@ -24,7 +24,7 @@ if (!selected) throw new Error("No matching live embed");
 ```
 
 Select exact slugs from `LIVE_EMBED_SLUGS`; never transform a title into a slug.
-Consult `llms-full.txt` for all 104 entries. Unknown slugs fail closed.
+Consult `llms-full.txt` for all 108 entries. Unknown slugs fail closed.
 
 ## React / Next.js / Vite example
 
@@ -68,3 +68,21 @@ Run the host's existing build check (for example, `npm run build`) to confirm Ty
 Confirm the selected embed renders and cleans up when removed. Preserve sandbox,
 message origin/source checks, and size bounds. Keep URLs national and omit commercial
 query parameters. Use factual planning language without contractor status or outcome claims.
+
+## Read-only stdio MCP CLI
+
+The Node >=18 bin `instabids-home-calculators-mcp` serves JSON-RPC over stdio
+using built-ins only, with zero API keys, zero runtime dependencies, and zero network calls.
+It reads bundled metadata and generates national embed snippets with `credit="off"` by default.
+The online MCP JSON catalogs are discovery documents; the executable uses stdio.
+
+After npm publication is live (currently **pending npm publication**), run:
+
+```sh
+npx -y -p @instabids/home-calculators instabids-home-calculators-mcp
+```
+
+The five read-only tools are `list_calculators`, `get_calculator`, `list_datasets`,
+`get_dataset`, and `build_embed_snippet`. Dataset tools return CC BY 4.0 metadata
+and source links without fetching dataset contents. Identifiers must match the bundled
+catalog exactly; unknown identifiers and extra arguments fail closed.

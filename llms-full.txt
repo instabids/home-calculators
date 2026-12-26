@@ -2,7 +2,7 @@
 
 Generated from src/catalog.ts and src/datasets.ts. Catalog snapshot date: 2026-12-26.
 The date describes catalog metadata, not a claim of current remote data availability.
-All 104 live embeds are listed below; select exact LIVE_EMBED_SLUGS members.
+All 108 live embeds are listed below; select exact LIVE_EMBED_SLUGS members.
 The 165 calculator definitions include additional entries without live embeds.
 Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
 
@@ -17,7 +17,7 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
   "refreshCadenceDays": 30,
   "apiKeysRequired": false,
   "calculatorSpecCount": 165,
-  "liveEmbedCount": 104,
+  "liveEmbedCount": 108,
   "liveCalculators": [
     {
       "slug": "paint",
@@ -697,6 +697,34 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
       "category": "Electrical & Electrification",
       "embedUrl": "https://instabids.ai/us/embed/calculators/home-ethernet-cat6-cable-sizing",
       "canonicalUrl": "https://instabids.ai/us/calculators/home-ethernet-cat6-cable-sizing"
+    },
+    {
+      "slug": "basement-finishing-materials",
+      "title": "Basement Finishing Calculator (Studs & Drywall)",
+      "category": "Framing, Carpentry & Remodeling",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/basement-finishing-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/basement-finishing-materials"
+    },
+    {
+      "slug": "custom-closet-shelving-sizing",
+      "title": "Custom Closet Shelving Calculator (Walk-In)",
+      "category": "Woodworking, Carpentry & Lumber",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/custom-closet-shelving-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/custom-closet-shelving-sizing"
+    },
+    {
+      "slug": "plantation-shutter-sizing",
+      "title": "Plantation Shutter Calculator (Louvers & Panels)",
+      "category": "Windows & Basement Safety",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/plantation-shutter-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/plantation-shutter-sizing"
+    },
+    {
+      "slug": "window-blinds-curtain-sizing",
+      "title": "Curtain & Blinds Calculator (Rod Width & Fullness)",
+      "category": "Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/window-blinds-curtain-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/window-blinds-curtain-sizing"
     }
   ],
   "staticWidgets": [
@@ -2641,7 +2669,7 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
 
 Root imports re-export the catalog and datasets modules. React is an optional peer.
 Relative module specifiers below refer to sibling module declarations.
-The registry manifest is discovery metadata; the package has no executable CLI.
+The registry manifest describes the `instabids-home-calculators-mcp` read-only stdio MCP CLI bin.
 
 ### @instabids/home-calculators
 
@@ -2667,7 +2695,7 @@ export interface EmbedOptions {
 }
 
 export interface MountCalculatorOptions extends EmbedOptions {
-  /** Exact slug from LIVE_EMBED_SLUGS (97 interactive calculators + 7 state/reference tools). */
+  /** Exact slug from LIVE_EMBED_SLUGS (101 interactive calculators + 7 state/reference tools). */
   readonly slug: LiveEmbedSlug | string;
 }
 
@@ -2698,7 +2726,7 @@ import type { CSSProperties, DetailedReactHTMLElement } from "react";
 import type { LiveEmbedSlug } from "./catalog.js";
 import type { EmbedOptions } from "./index.js";
 export interface InstaBidsCalculatorProps extends EmbedOptions {
-  /** Exact slug from LIVE_EMBED_SLUGS (97 interactive calculators + 7 state/reference tools). */
+  /** Exact slug from LIVE_EMBED_SLUGS (101 interactive calculators + 7 state/reference tools). */
   readonly slug: LiveEmbedSlug | string;
   /** Optional CSS class applied to the wrapper div. */
   readonly className?: string;
@@ -2850,3 +2878,58 @@ export declare function fetchDatasetJson<T = unknown>(slugOrUrl: string, fetchIm
 ## Integration boundaries
 
 Use the existing iframe sandbox without allow-same-origin. Keep message source and origin checks and size bounds. Unknown embed slugs fail closed. Keep URLs national and omit commercial parameters. Use factual planning language without contractor status claims, outcome promises, or pricing superlatives.
+
+## Read-only stdio MCP CLI
+
+The Node >=18 bin `instabids-home-calculators-mcp` serves JSON-RPC over stdio
+using built-ins only, with zero API keys, zero runtime dependencies, and zero network calls.
+It reads bundled metadata and generates national embed snippets with `credit="off"` by default.
+The online MCP JSON catalogs are discovery documents; the executable uses stdio.
+
+After npm publication is live (currently **pending npm publication**), run:
+
+```sh
+npx -y -p @instabids/home-calculators instabids-home-calculators-mcp
+```
+
+The five read-only tools are `list_calculators`, `get_calculator`, `list_datasets`,
+`get_dataset`, and `build_embed_snippet`. Dataset tools return CC BY 4.0 metadata
+and source links without fetching dataset contents. Identifiers must match the bundled
+catalog exactly; unknown identifiers and extra arguments fail closed.
+
+### Tool arguments
+
+All tool argument schemas reject extra properties. Lists use the bundled snapshot;
+`total` counts matches before the limit and `returned` counts the emitted entries.
+`list_calculators.liveEmbedCount` is 108, including the 7 static widgets.
+
+| Tool | Required arguments | Optional arguments |
+|---|---|---|
+| `list_calculators` | None | `category`: string; `embeddableOnly`: boolean; `query`: string; `limit`: integer 1–165 |
+| `get_calculator` | `slug`: exact calculator or static widget identifier | None |
+| `list_datasets` | None | `domain`: string; `trade`: string; `limit`: integer 1–100 |
+| `get_dataset` | `id`: exact dataset or hub identifier | None |
+| `build_embed_snippet` | `slug`: exact live embed identifier | `mode`: iframe/script (default iframe); `credit`: off/on (default off); `maxWidth`: integer 320–1200; `view`: table/ranking; `title`: string, at most 160 characters |
+
+### @instabids/home-calculators/mcp
+
+```ts
+export declare const MCP_PROTOCOL_VERSION = "2025-06-18";
+export declare const MCP_SERVER_NAME = "instabids-home-calculators";
+export declare const MCP_SERVER_VERSION = "1.0.1";
+export declare const SAFE_SLUG_RE: RegExp;
+export interface JsonRpcResponse {
+  jsonrpc: "2.0";
+  id: string | number | null;
+  result?: Record<string, unknown>;
+  error?: { code: number; message: string };
+}
+export declare function handleJsonRpcMessage(rawMessage: unknown): JsonRpcResponse | null;
+export declare function handleJsonRpcLine(line: string): JsonRpcResponse | null;
+export declare function startMcpStdioServer(input?: NodeJS.ReadableStream, output?: NodeJS.WritableStream): void;
+```
+
+`MCP_TOOLS` exports the readonly array of the five definitions above, each with
+`annotations.readOnlyHint: true` and `inputSchema.additionalProperties: false`.
+Notifications and blank lines produce no output. Each response occupies one UTF-8
+JSON line; stdout contains only JSON-RPC responses.

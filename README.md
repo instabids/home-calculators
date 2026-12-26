@@ -1,31 +1,33 @@
 # @instabids/home-calculators
 
-Keyless React and vanilla JavaScript embeds for **165 home-improvement calculators** (**104 live iframe/script widgets** via `https://instabids.ai/us/embed/w.js`) and **38 CC BY 4.0 US open datasets** (housing, building permits, rebates, weather alerts, utility rates, and state building rules) from InstaBids.
+Keyless React and vanilla JavaScript embeds for **165 home-improvement calculators** (**108 live iframe/script widgets** via `https://instabids.ai/us/embed/w.js`) and **38 CC BY 4.0 US open datasets** (housing, building permits, rebates, weather alerts, utility rates, and state building rules) from InstaBids.
 
 - **MIT License** SDK & **CC BY 4.0** open data
 - **Zero API keys, zero cookies, zero storage access, zero tracking beacons**
 - **Optional credit caption** (`credit="off"` / `data-credit="off"` omits the footer link)
 - **Dual ESM + CJS builds** with strict TypeScript types and zero runtime dependencies (`react` is an optional peer dependency)
 
+## Quick Start
+
+### 1. Working HTML embeds (no npm required)
+
+Copy either embed into an HTML page; zero npm install required.
+
+```html
+<script async src="https://instabids.ai/us/embed/w.js" data-widget="paint" data-credit="off"></script>
+
+<iframe src="https://instabids.ai/us/embed/calculators/btu-hvac-sizing" title="BTU / HVAC Sizing Calculator" width="100%" height="760" loading="lazy" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="no-referrer-when-downgrade" style="border:1px solid #cbd5e1;border-radius:12px;"></iframe>
+```
+
 ## Install
+
+The registry command below is **pending npm publication** until the npm registry package is live (HTTP 200). In the meantime, use the zero-dependency HTML `<script>` / `<iframe>` embeds above or install directly from the [GitHub repository](https://github.com/instabids/home-calculators).
 
 ```bash
 npm install @instabids/home-calculators
 ```
 
-## Quick Start
-
-### 1. One-line HTML embed (no npm required)
-
-```html
-<script
-  async
-  src="https://instabids.ai/us/embed/w.js"
-  data-widget="roof-squares"
-  data-state="FL"
-  data-credit="off"
-></script>
-```
+## Quick Start with the SDK
 
 ### 2. React / Next.js / Remix / Vite
 
@@ -36,7 +38,6 @@ export function RoofEstimator() {
   return (
     <InstaBidsCalculator
       slug="roof-squares"
-      state="FL"
       credit="off"
       maxWidth={720}
     />
@@ -56,7 +57,6 @@ import {
 const container = document.getElementById("calculator-root")!;
 const handle = mountCalculator(container, {
   slug: "btu-hvac-sizing",
-  state: "TX",
   credit: "off",
 });
 
@@ -126,17 +126,36 @@ Read https://instabids.ai/us/data-index.json and https://instabids.ai/us/data/mc
 |---|---|
 | `@instabids/home-calculators` | `mountCalculator`, `buildScriptTagSnippet`, `buildIframeSnippet`, `buildEmbedIframeUrl`, plus all catalog & dataset exports |
 | `@instabids/home-calculators/react` | `<InstaBidsCalculator />` SSR-safe React 18/19 component with origin-gated `postMessage` auto-resize |
-| `@instabids/home-calculators/catalog` | All **165** typed calculator specs (`CALCULATORS`), **97** live calculator embed slugs (`EMBED_CALCULATOR_SLUGS`), **7** live static widgets (`STATIC_WIDGETS`) = **104 live embeds** (`LIVE_EMBED_SLUGS`), `getCalculator`, `listCalculators`, `searchCalculators` |
+| `@instabids/home-calculators/catalog` | All **165** typed calculator specs (`CALCULATORS`), **101** live calculator embed slugs (`EMBED_CALCULATOR_SLUGS`), **7** live static widgets (`STATIC_WIDGETS`) = **108 live embeds** (`LIVE_EMBED_SLUGS`), `getCalculator`, `listCalculators`, `searchCalculators` |
 | `@instabids/home-calculators/datasets` | All **26** open-data JSON/CSV/MCP hub endpoints (`OPEN_DATA_HUBS`), all **38** CC BY 4.0 public-record source datasets (`PUBLIC_DATASETS`), `getOpenDataHub`, `getPublicDataset`, `listPublicDatasets`, `fetchDatasetJson` |
+| `@instabids/home-calculators/mcp` | Read-only tool definitions, JSON-RPC handlers, and `startMcpStdioServer` for Node >=18 |
 
-### Popular Live Embed Slugs (104 Total)
+### Popular Live Embed Slugs (108 Total)
 
 - **Roofing & Exterior:** `roof-squares`, `roof-pitch`, `metal-roof`, `flat-roof`, `tile-roof`, `roof-square-footage`, `roof-coating`, `soffit-fascia`, `gutter-downspout`, `gutter-guards`, `vinyl-siding`, `fiber-cement-siding`, `stucco`
 - **HVAC, Energy & Electrical:** `btu-hvac-sizing`, `ac-tonnage`, `heat-pump-sizing`, `furnace-sizing`, `dehumidifier-sizing`, `generator-sizing`, `electrical-panel-load`, `ev-charger-sizing`, `recessed-lighting`, `geothermal-loop-sizing`, `solar-sizing`, `solar-battery-sizing`, `radiant-floor-heating`, `attic-insulation-sizing`, `spray-foam-insulation`, `bathroom-exhaust-fan`, `ceiling-fan-sizing`, `landscape-lighting`, `home-ethernet-cat6-cable-sizing`
 - **Concrete, Framing & Sitework:** `concrete`, `cubic-yard`, `sonotube-concrete`, `rebar`, `concrete-walkway`, `concrete-driveway-replacement`, `stamped-concrete`, `concrete-sealer`, `asphalt`, `retaining-wall`, `paver-patio`, `french-drain`, `gravel`, `mulch`, `stud-framing`, `deck-boards`, `brick-block`, `shed-foundation`, `railing-baluster`, `driveway-sealcoating`
 - **Plumbing, Water & Pools:** `water-heater-sizing`, `tankless-water-heater`, `water-softener-sizing`, `septic-tank-sizing`, `pool-volume`, `pool-resurfacing`, `basement-waterproofing`, `crawl-space-encapsulation`, `pond-volume-liner`, `pool-deck-resurfacing-materials`
-- **Interior Finishes & Fencing:** `square-footage`, `paint`, `drywall`, `tile-grout-mortar`, `shower-tile`, `backsplash-tile`, `flooring-materials`, `hardwood-flooring`, `laminate-flooring`, `carpet`, `wallpaper`, `kitchen-countertop`, `kitchen-cabinets`, `wood-fence`, `vinyl-fence`, `chain-link-fence`, `aluminum-fence`
+- **Interior Finishes & Fencing:** `square-footage`, `paint`, `drywall`, `tile-grout-mortar`, `shower-tile`, `backsplash-tile`, `flooring-materials`, `hardwood-flooring`, `laminate-flooring`, `carpet`, `wallpaper`, `kitchen-countertop`, `kitchen-cabinets`, `wood-fence`, `vinyl-fence`, `chain-link-fence`, `aluminum-fence`, `basement-finishing-materials`, `custom-closet-shelving-sizing`, `plantation-shutter-sizing`, `window-blinds-curtain-sizing`
 - **State & Reference Static Widgets (7):** `deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`
+
+## Read-only stdio MCP CLI
+
+The Node >=18 bin `instabids-home-calculators-mcp` serves JSON-RPC over stdio
+using built-ins only, with zero API keys, zero runtime dependencies, and zero network calls.
+It reads bundled metadata and generates national embed snippets with `credit="off"` by default.
+The online MCP JSON catalogs are discovery documents; the executable uses stdio.
+
+After npm publication is live (currently **pending npm publication**), run:
+
+```sh
+npx -y -p @instabids/home-calculators instabids-home-calculators-mcp
+```
+
+The five read-only tools are `list_calculators`, `get_calculator`, `list_datasets`,
+`get_dataset`, and `build_embed_snippet`. Dataset tools return CC BY 4.0 metadata
+and source links without fetching dataset contents. Identifiers must match the bundled
+catalog exactly; unknown identifiers and extra arguments fail closed.
 
 ## Security & Sandbox Design
 

@@ -3,6 +3,24 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1] - 2026-12-26
+
+### Added
+
+- Read-only stdio MCP CLI bin `instabids-home-calculators-mcp` for Node >=18 using built-ins only, zero API keys and zero network calls.
+- Five tools: `list_calculators`, `get_calculator`, `list_datasets`, `get_dataset`, and `build_embed_snippet`.
+- Four live calculator embeds: `basement-finishing-materials`, `custom-closet-shelving-sizing`, `plantation-shutter-sizing`, and `window-blinds-curtain-sizing`, increasing the live catalog from 104 to 108 (101 calculators + 7 static widgets).
+
+### Changed
+
+- Remove `remotes` from `server.json`; the npm package provides stdio transport.
+- Match package, registry and CLI versions before release validation and builds.
+- Preserve FRIDAY #659484 HTML-first quick starts and pending npm publication guidance.
+
+- Lead quick starts with no-npm HTML embeds using `paint` and `btu-hvac-sizing`.
+- Remove state-specific props from default quick-start examples and keep URLs national.
+- Add an explicit pending npm publication notice with HTML embeds and GitHub source as interim options.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

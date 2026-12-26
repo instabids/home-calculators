@@ -2,24 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.instabids/home-calculators",
   "title": "InstaBids Home Calculators & CC BY 4.0 Open Data",
-  "description": "104 embeds (165 specs); 38 CC BY 4.0 US housing/permit/energy/weather datasets. Zero API keys.",
-  "version": "1.0.0",
+  "description": "108 embeds (165 specs); 38 CC BY 4.0 US housing/permit/energy/weather datasets. Zero API keys.",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/instabids/home-calculators",
     "source": "github"
   },
   "websiteUrl": "https://instabids.ai/us/calculators",
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://instabids.ai/us/data/mcp.json"
-    }
-  ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@instabids/home-calculators",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       }

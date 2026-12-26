@@ -40,9 +40,6 @@ jobs:
             npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           fi
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
       - name: Compute monthly version
         id: version
         run: |
@@ -54,7 +51,7 @@ jobs:
           // npm versions require numeric components without leading zeroes.
           appendFileSync(process.env.GITHUB_OUTPUT, `version=${year}.${month}.0\ntag=v${year}.${String(month).padStart(2, '0')}.0\n`);
           JS
-      - name: Bump package and registry versions
+      - name: Bump package, registry and MCP versions
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -66,6 +63,41 @@ jobs:
           server.version = process.env.RELEASE_VERSION;
           for (const pkg of server.packages) pkg.version = process.env.RELEASE_VERSION;
           writeFileSync(path, JSON.stringify(server, null, 2) + '\n');
+          const mcpPath = 'src/mcp.ts';
+          const mcp = readFileSync(mcpPath, 'utf8');
+          const versionPattern = /export const MCP_SERVER_VERSION = "[^"]+";/;
+          if (!versionPattern.test(mcp)) throw new Error('Missing MCP server version');
+          writeFileSync(mcpPath, mcp.replace(versionPattern, `export const MCP_SERVER_VERSION = "${process.env.RELEASE_VERSION}";`));
+          JS
+      - name: Validate release versions and stdio manifest
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          const server = JSON.parse(readFileSync('server.json', 'utf8'));
+          const version = readFileSync('src/mcp.ts', 'utf8').match(/export const MCP_SERVER_VERSION = "([^"]+)";/)?.[1];
+          assert.equal(server.version, pkg.version);
+          assert.ok(server.packages.length > 0);
+          for (const entry of server.packages) assert.equal(entry.version, pkg.version);
+          assert.equal(version, pkg.version);
+          assert.equal(server.remotes, undefined);
+          JS
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Validate built CLI release version
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { spawnSync } from 'node:child_process';
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          const cli = spawnSync(process.execPath, ['dist/esm/mcp-cli.js'], {
+            input: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize' }) + '\n', encoding: 'utf8',
+          });
+          assert.equal(cli.status, 0, cli.stderr);
+          assert.equal(JSON.parse(cli.stdout).result.serverInfo.version, pkg.version);
           JS
       - name: Preview package
         run: npm pack --dry-run --ignore-scripts
@@ -76,7 +108,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json server.json
+          git add package.json package-lock.json server.json src/mcp.ts
           git commit -m "Release $RELEASE_TAG"
           git tag "$RELEASE_TAG"
       - name: Publish with OIDC provenance
