@@ -502,6 +502,9 @@ describe("discovery and publication contracts", () => {
       expect(text, path).toContain("pending npm publication");
     }
     expect(readProjectFile("context7.json")).toContain("pending npm publication");
+    for (const path of DISCOVERY_FILES) {
+      expect(readProjectFile(path), path).not.toMatch(/install directly from|npm install git\+/i);
+    }
   });
 
   it("only references live embed slugs in agent guides and examples", () => {

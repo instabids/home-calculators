@@ -19,7 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Lead quick starts with no-npm HTML embeds using `paint` and `btu-hvac-sizing`.
 - Remove state-specific props from default quick-start examples and keep URLs national.
-- Add an explicit pending npm publication notice with HTML embeds and GitHub source as interim options.
+- Add an explicit pending npm publication notice directing users to working HTML embeds or cloning and building the GitHub repository locally (`npm install && npm run build`).
 
 ## [1.0.0] - 2026-12-26
 

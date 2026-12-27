@@ -21,7 +21,7 @@ Copy either embed into an HTML page; zero npm install required.
 
 ## Install
 
-The registry command below is **pending npm publication** until the npm registry package is live (HTTP 200). In the meantime, use the zero-dependency HTML `<script>` / `<iframe>` embeds above or install directly from the [GitHub repository](https://github.com/instabids/home-calculators).
+The registry command below is **pending npm publication** until the npm registry package is live (HTTP 200). In the meantime, use the zero-dependency HTML `<script>` / `<iframe>` embeds above or clone the [GitHub repository](https://github.com/instabids/home-calculators) and run `npm install && npm run build`.
 
 ```bash
 npm install @instabids/home-calculators
