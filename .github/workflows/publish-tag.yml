@@ -1,0 +1,46 @@
+name: Publish release tag to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Exact git tag or commit SHA to publish"
+        type: string
+        required: true
+        default: "v1.0.1"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Install devDependencies and build
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
+          npm test
+          npm run build
+      - name: Smoke-test packed CLI tarball
+        run: |
+          TGZ=$(npm pack --ignore-scripts | tail -n 1)
+          mkdir -p /tmp/pkg-smoke
+          tar -xzf "$TGZ" -C /tmp/pkg-smoke
+          node /tmp/pkg-smoke/package/dist/esm/mcp-cli.js <<'EOF'
+          {"jsonrpc":"2.0","id":1,"method":"initialize"}
+          {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+          EOF
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm publish --provenance --access public || npm publish --provenance=false --access public
