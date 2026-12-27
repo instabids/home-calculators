@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.2] - 2026-12-26
+
+### Changed
+
+- Switch Official MCP Registry namespace (`mcpName` / `server.json` `name`) to `ai.instabids/home-calculators` under `ai.instabids/*` DNS ownership.
+- Update package guides and discovery files to reflect live npmjs.com availability (`npm install @instabids/home-calculators` and `npx -y -p @instabids/home-calculators instabids-home-calculators-mcp`) while keeping HTML-first quick starts and Context7 rules within the 255-character limit.
+
 ## [1.0.1] - 2026-12-26
 
 ### Added

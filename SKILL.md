@@ -19,7 +19,7 @@ Zero npm install required. Use either zero-dependency HTML embed first:
 
 ### SDK installation
 
-The registry command below is **pending npm publication** until the npm registry package is live (HTTP 200). In the meantime, use the zero-dependency HTML `<script>` / `<iframe>` embeds above or clone the [GitHub repository](https://github.com/instabids/home-calculators) and run `npm install && npm run build`.
+Install the published MIT package from [npmjs.com](https://www.npmjs.com/package/@instabids/home-calculators) (or keep using the zero-dependency HTML `<script>` / `<iframe>` embeds above with no package install):
 
 ```bash
 npm install @instabids/home-calculators
@@ -62,7 +62,7 @@ using built-ins only, with zero API keys, zero runtime dependencies, and zero ne
 It reads bundled metadata and generates national embed snippets with `credit="off"` by default.
 The online MCP JSON catalogs are discovery documents; the executable uses stdio.
 
-After npm publication is live (currently **pending npm publication**), run:
+Run the published read-only stdio MCP CLI directly from npmjs.com:
 
 ```sh
 npx -y -p @instabids/home-calculators instabids-home-calculators-mcp

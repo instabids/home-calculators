@@ -2886,7 +2886,7 @@ using built-ins only, with zero API keys, zero runtime dependencies, and zero ne
 It reads bundled metadata and generates national embed snippets with `credit="off"` by default.
 The online MCP JSON catalogs are discovery documents; the executable uses stdio.
 
-After npm publication is live (currently **pending npm publication**), run:
+Run the published read-only stdio MCP CLI directly from npmjs.com:
 
 ```sh
 npx -y -p @instabids/home-calculators instabids-home-calculators-mcp
@@ -2916,7 +2916,7 @@ All tool argument schemas reject extra properties. Lists use the bundled snapsho
 ```ts
 export declare const MCP_PROTOCOL_VERSION = "2025-06-18";
 export declare const MCP_SERVER_NAME = "instabids-home-calculators";
-export declare const MCP_SERVER_VERSION = "1.0.1";
+export declare const MCP_SERVER_VERSION = "1.0.2";
 export declare const SAFE_SLUG_RE: RegExp;
 export interface JsonRpcResponse {
   jsonrpc: "2.0";

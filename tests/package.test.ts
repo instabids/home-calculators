@@ -478,7 +478,7 @@ describe("@instabids/home-calculators snippets, mountCalculator & React SSR", ()
 
 
 describe("discovery and publication contracts", () => {
-  it("preserves FRIDAY #659484 HTML-first pre-release guidance", () => {
+  it("preserves FRIDAY #659484 HTML-first live npm guidance", () => {
     for (const path of ["README.md", "SKILL.md", ".agents/skills/instabids-home-calculators/SKILL.md"]) {
       const text = readProjectFile(path);
       const installIndex = text.indexOf("npm install @instabids/home-calculators");
@@ -499,9 +499,28 @@ describe("discovery and publication contracts", () => {
       for (const example of examples) {
         expect(example[1], path).not.toMatch(/\b(?:data-state\s*=|state\s*=\s*["']|state\s*:)/);
       }
-      expect(text, path).toContain("pending npm publication");
     }
-    expect(readProjectFile("context7.json")).toContain("pending npm publication");
+    for (const path of [
+      "README.md",
+      "SKILL.md",
+      ".agents/skills/instabids-home-calculators/SKILL.md",
+      "context7.json",
+      "AGENTS.md",
+      "llms.txt",
+      "llms-full.txt",
+      "llms-install.md",
+    ]) {
+      expect(readProjectFile(path), path).not.toMatch(/pending npm publication/i);
+    }
+    for (const path of ["README.md", "SKILL.md", ".agents/skills/instabids-home-calculators/SKILL.md", "context7.json"]) {
+      const text = readProjectFile(path);
+      expect(text, path).toContain("npmjs.com");
+      expect(text, path).toContain("npx -y -p @instabids/home-calculators instabids-home-calculators-mcp");
+    }
+    const context = JSON.parse(readProjectFile("context7.json")) as { rules: string[] };
+    for (const rule of context.rules) {
+      expect(rule.length, rule).toBeLessThanOrEqual(255);
+    }
     for (const path of DISCOVERY_FILES) {
       expect(readProjectFile(path), path).not.toMatch(/install directly from|npm install git\+/i);
     }
@@ -553,7 +572,7 @@ describe("discovery and publication contracts", () => {
     const server = JSON.parse(readProjectFile("server.json"));
     const context = JSON.parse(readProjectFile("context7.json"));
     expect(pkg.license).toBe("MIT");
-    expect(pkg.mcpName).toBe("io.github.instabids/home-calculators");
+    expect(pkg.mcpName).toBe("ai.instabids/home-calculators");
     expect(pkg.publishConfig).toEqual({ access: "public", provenance: true });
     for (const name of ["llms.txt", "llms-full.txt", "package.json"]) {
       expect(pkg.exports[`./${name}`]).toBe(`./${name}`);
@@ -566,6 +585,7 @@ describe("discovery and publication contracts", () => {
     expect(server.remotes).toBeUndefined();
     expect(pkg.bin).toEqual({ "instabids-home-calculators-mcp": "./dist/esm/mcp-cli.js" });
     expect(MCP_SERVER_VERSION).toBe(pkg.version);
+    expect(readProjectFile("llms-full.txt")).toContain('export declare const MCP_SERVER_VERSION = "' + pkg.version + '";');
     expect(server.packages).toEqual([{
       registryType: "npm", identifier: pkg.name, version: pkg.version, transport: { type: "stdio" },
     }]);

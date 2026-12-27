@@ -12,7 +12,7 @@ import { buildIframeSnippet, buildScriptTagSnippet, type EmbedOptions } from "./
 
 export const MCP_PROTOCOL_VERSION = "2025-06-18";
 export const MCP_SERVER_NAME = "instabids-home-calculators";
-export const MCP_SERVER_VERSION = "1.0.1";
+export const MCP_SERVER_VERSION = "1.0.2";
 export const SAFE_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 interface PropertySchema {
