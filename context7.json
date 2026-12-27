@@ -23,6 +23,7 @@
     "Preserve iframe sandbox and message origin/source validation.",
     "Use factual planning language; avoid contractor status claims, outcome promises, or pricing superlatives.",
     "Keep URLs national; omit state-specific routes.",
-    "The Node >=18 read-only stdio MCP CLI bin is instabids-home-calculators-mcp. After pending npm publication completes, run npx -y -p @instabids/home-calculators instabids-home-calculators-mcp. Its tools list_calculators, get_calculator, list_datasets, get_dataset, and build_embed_snippet use bundled metadata with zero network calls or API keys. Online MCP JSON catalogs are discovery documents."
+    "The Node >=18 read-only stdio MCP CLI bin is instabids-home-calculators-mcp. Run npx -y -p @instabids/home-calculators instabids-home-calculators-mcp.",
+    "Its tools list_calculators, get_calculator, list_datasets, get_dataset, and build_embed_snippet use bundled metadata with zero network calls or API keys. Online MCP JSON catalogs are discovery documents."
   ]
 }
