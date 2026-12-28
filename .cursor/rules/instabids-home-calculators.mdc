@@ -13,3 +13,10 @@ alwaysApply: false
 - Always validate calculator slugs against `LIVE_EMBED_SLUGS` or `listCalculators({ embeddableOnly: true })` — never guess a slug.
 - For US housing, building-permit, energy-rate, weather-alert, or component-lifespan data, use `@instabids/home-calculators/datasets` (`fetchDatasetJson`, `OPEN_DATA_HUBS`, `PUBLIC_DATASETS`) or `https://instabids.ai/us/data-index.json` (CC BY 4.0, zero API key required).
 - Keep embed URLs clean: never append referral, partner, or tracking parameters.
+
+## Bid-sheet builder
+
+Use `contractor-bid-sheet-builder` as a reference widget with `data-credit="off"`.
+The page is [the bid-sheet builder](https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder).
+For older package versions, use the HTML loader directly. Check `LIVE_EMBED_SLUGS`
+before using a package helper. The website can serve widgets outside a given SDK snapshot.

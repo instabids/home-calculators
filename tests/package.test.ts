@@ -136,9 +136,32 @@ describe("read-only stdio MCP server", () => {
     expect(payload("get_calculator", { slug: "lifespan" })).toEqual(STATIC_WIDGETS.lifespan);
     const filtered = payload("list_calculators", { embeddableOnly: true, category: "interior" });
     expect(filtered.calculators).toEqual(listCalculators({ embeddableOnly: true, category: "interior" }));
-    expect(filtered).toMatchObject({ liveEmbedCount: 108, total: (filtered.calculators as unknown[]).length, returned: (filtered.calculators as unknown[]).length });
+    expect(filtered).toMatchObject({ liveEmbedCount: 209, total: (filtered.calculators as unknown[]).length, returned: (filtered.calculators as unknown[]).length });
     expect(payload("list_calculators", { query: "roof", limit: 2 })).toMatchObject({ returned: 2, calculators: searchCalculators("roof").slice(0, 2) });
-    expect(payload("list_calculators")).toMatchObject({ total: 165, returned: 165 });
+    expect(payload("list_calculators")).toMatchObject({ total: 201, returned: 201 });
+  });
+
+  it("lists through the catalog boundary and supports both bid-sheet snippets", () => {
+    for (const limit of [166, CALCULATORS.length]) {
+      const response = payload("list_calculators", { limit });
+      expect(response.returned).toBe(limit);
+      expect(response.total).toBe(CALCULATORS.length);
+      expect(response.calculators).toEqual(CALCULATORS.slice(0, limit));
+    }
+    expect(call("list_calculators", { limit: CALCULATORS.length + 1 })?.result?.isError).toBe(true);
+    const slug = "contractor-bid-sheet-builder";
+    expect(payload("get_calculator", { slug })).toMatchObject({
+      canonicalPath: "/us/scope-checklists/contractor-bid-sheet-builder",
+      embedPath: "/us/embed/contractor-bid-sheet-builder",
+      heightKey: "instabidsBidSheetHeight", defaultHeight: 720,
+    });
+    expect(payload("build_embed_snippet", { slug, mode: "script", credit: "off" }).snippet).toContain('data-widget="contractor-bid-sheet-builder"');
+    expect(payload("build_embed_snippet", { slug, mode: "iframe", credit: "off" }).snippet).toContain('src="https://instabids.ai/us/embed/contractor-bid-sheet-builder"');
+    for (const key of LIVE_EMBED_SLUGS) {
+      expect(getEmbedTarget(key)?.slug).toBe(key);
+      expect(buildScriptTagSnippet(key, { credit: "off" })).toContain(`data-widget="${key}"`);
+      expect(buildIframeSnippet(key, { credit: "off" })).toContain(`src="${SITE_ORIGIN}${getEmbedTarget(key)!.embedPath}"`);
+    }
   });
 
   it("reads local dataset and hub metadata with license and snapshot details", () => {
@@ -170,13 +193,13 @@ describe("read-only stdio MCP server", () => {
     for (const value of ["not-a-real-slug", "https://example.com", "../paint", "paint ", "paint\n", "paint\r\n", "PAINT", "paint?x=1"]) {
       for (const name of ["get_calculator", "build_embed_snippet"]) expect(call(name, { slug: value })?.result?.isError).toBe(true);
     }
-    expect(call("build_embed_snippet", { slug: "load-bearing-beam-sizing" })?.result?.isError).toBe(true);
+    expect(call("build_embed_snippet", { slug: "unknown-widget" })?.result?.isError).toBe(true);
     for (const id of ["https://evil.example", "../lifespan", " lifespan", "lifespan\n", "unknown"]) expect(call("get_dataset", { id })?.result?.isError).toBe(true);
     for (const tool of MCP_TOOLS) expect(call(tool.name, { extra: true })?.result?.isError).toBe(true);
     for (const args of [{}, null, [], { slug: 4 }, { slug: "paint", state: "FL" }, { slug: "paint", mode: "other" }, { slug: "paint", credit: "other" }, { slug: "paint", view: "other" }, { slug: "paint", maxWidth: 319 }, { slug: "paint", maxWidth: 1201 }, { slug: "paint", maxWidth: 400.5 }, { slug: "paint", title: "a".repeat(161) }]) {
       expect(call("build_embed_snippet", args)?.result?.isError).toBe(true);
     }
-    for (const limit of [0, 166, 1.5, "1", null]) expect(call("list_calculators", { limit })?.result?.isError).toBe(true);
+    for (const limit of [0, 202, 1.5, "1", null]) expect(call("list_calculators", { limit })?.result?.isError).toBe(true);
     for (const limit of [0, 101, 2.5]) expect(call("list_datasets", { limit })?.result?.isError).toBe(true);
     expect(call("list_calculators", { embeddableOnly: "true" })?.result?.isError).toBe(true);
   });
@@ -201,20 +224,20 @@ describe("read-only stdio MCP server", () => {
 });
 
 describe("@instabids/home-calculators catalog", () => {
-  it("exposes all 165 unique calculators and all 108 live embeds (101 calculators + 7 static widgets)", () => {
-    expect(CALCULATORS).toHaveLength(165);
-    expect(CALCULATOR_SLUGS).toHaveLength(165);
-    expect(new Set(CALCULATOR_SLUGS).size).toBe(165);
+  it("exposes all 201 unique calculators and all 209 supported embeds (201 calculators + 8 reference widgets)", () => {
+    expect(CALCULATORS).toHaveLength(201);
+    expect(CALCULATOR_SLUGS).toHaveLength(201);
+    expect(new Set(CALCULATOR_SLUGS).size).toBe(201);
 
-    expect(EMBED_CALCULATOR_SLUGS).toHaveLength(101);
-    expect(STATIC_WIDGET_SLUGS).toHaveLength(7);
-    expect(LIVE_EMBED_SLUGS).toHaveLength(108);
-    expect(new Set(LIVE_EMBED_SLUGS).size).toBe(108);
+    expect(EMBED_CALCULATOR_SLUGS).toHaveLength(201);
+    expect(STATIC_WIDGET_SLUGS).toHaveLength(8);
+    expect(LIVE_EMBED_SLUGS).toHaveLength(209);
+    expect(new Set(LIVE_EMBED_SLUGS).size).toBe(209);
 
     const embeddable = listCalculators({ embeddableOnly: true });
-    expect(embeddable).toHaveLength(101);
+    expect(embeddable).toHaveLength(201);
     const newlyLive = ["basement-finishing-materials", "custom-closet-shelving-sizing", "plantation-shutter-sizing", "window-blinds-curtain-sizing"];
-    expect(EMBED_CALCULATOR_SLUGS.slice(-4)).toEqual(newlyLive);
+    expect(new Set(EMBED_CALCULATOR_SLUGS)).toEqual(new Set(CALCULATOR_SLUGS));
     for (const slug of newlyLive) {
       expect(getCalculator(slug)).toMatchObject({ embeddable: true, embedUrl: `${SITE_ORIGIN}/us/embed/calculators/${slug}` });
     }

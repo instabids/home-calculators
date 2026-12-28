@@ -1,6 +1,6 @@
 {
   "projectTitle": "InstaBids Home Calculators",
-  "description": "Keyless React and vanilla JavaScript embeds for 165 home-improvement calculators (108 live widgets via instabids.ai/us/embed/w.js) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.",
+  "description": "201 home-project calculators and eight reference widgets including the bid-sheet builder. React and vanilla JS embeds, a local stdio MCP server and 38 US datasets.",
   "folders": [
     "src",
     ".agents/skills/instabids-home-calculators"
@@ -24,6 +24,7 @@
     "Use factual planning language; avoid contractor status claims, outcome promises, or pricing superlatives.",
     "Keep URLs national; omit state-specific routes.",
     "The Node >=18 read-only stdio MCP CLI bin is instabids-home-calculators-mcp. Run npx -y -p @instabids/home-calculators instabids-home-calculators-mcp.",
-    "Its tools list_calculators, get_calculator, list_datasets, get_dataset, and build_embed_snippet use bundled metadata with zero network calls or API keys. Online MCP JSON catalogs are discovery documents."
+    "Its tools list_calculators, get_calculator, list_datasets, get_dataset, and build_embed_snippet use bundled metadata with zero network calls or API keys. Online MCP JSON catalogs are discovery documents.",
+    "Use contractor-bid-sheet-builder as a reference widget at /us/embed/contractor-bid-sheet-builder. Check the installed SDK slug list first. Older versions can use the HTML loader."
   ]
 }

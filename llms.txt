@@ -1,5 +1,5 @@
 # @instabids/home-calculators
-> Keyless MIT License React and vanilla JavaScript SDK wrapping 108 live InstaBids home-improvement calculator & reference embeds (165 total calculator definitions) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.
+> Keyless MIT License React and vanilla JavaScript SDK wrapping 209 live InstaBids home-improvement calculator & reference embeds (201 total calculator definitions) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.
 Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it.
 
 ## Install
@@ -12,13 +12,13 @@ Homeowners anywhere in the US can post a job; once you send it, InstaBids finds 
 ## Discovery Endpoints (CC BY 4.0, CORS *, No API Key)
 - [Open Data Root Index](https://instabids.ai/us/data-index.json): JSON index of InstaBids open datasets, schemas, and formats.
 - [Open Data MCP Catalog](https://instabids.ai/us/data/mcp.json): Read-only MCP tool definitions for home-project facts.
-- [Calculators Schema Index](https://instabids.ai/us/calculators/index.json): Machine-readable index of all 165 home-project calculators.
-- [Embed Widget Loader](https://instabids.ai/us/embed/w.js): Zero-cookie sandboxed iframe loader for 108 live widgets.
+- [Calculators Schema Index](https://instabids.ai/us/calculators/index.json): Machine-readable index of all 201 home-project calculators.
+- [Embed Widget Loader](https://instabids.ai/us/embed/w.js): Iframe loader. This SDK snapshot exposes 209 targets. The site can offer more.
 - [InstaBids Root llms.txt](https://instabids.ai/llms.txt): Site-wide InstaBids reference directory.
 - [InstaBids US llms.txt](https://instabids.ai/us/llms.txt): National US guides and sharded catalog index.
 
 ## Live Embed Attributes (https://instabids.ai/us/embed/w.js)
-- `data-widget` (required): Any slug from the 101 live calculator embeds or 7 static widgets (`deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`).
+- `data-widget` (required): Any slug from the 201 live calculator embeds or 8 static widgets (`deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`, `contractor-bid-sheet-builder`).
 - `data-credit`: Optional; set `"off"` to hide the footer link.
 - `data-state`: Optional 2-letter US state code for state building-code presets.
 - `data-max-width`: Optional integer pixel width clamped to 320-1200.
@@ -69,3 +69,10 @@ The five read-only tools are `list_calculators`, `get_calculator`, `list_dataset
 `get_dataset`, and `build_embed_snippet`. Dataset tools return CC BY 4.0 metadata
 and source links without fetching dataset contents. Identifiers must match the bundled
 catalog exactly; unknown identifiers and extra arguments fail closed.
+
+## Bid-sheet builder
+
+Use `contractor-bid-sheet-builder` as a reference widget with `data-credit="off"`.
+The page is [the bid-sheet builder](https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder).
+For older package versions, use the HTML loader directly. Check `LIVE_EMBED_SLUGS`
+before using a package helper. The website can serve widgets outside a given SDK snapshot.

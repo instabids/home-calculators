@@ -1,6 +1,6 @@
 import { createInterface } from "node:readline";
 import {
-  LIVE_EMBED_SLUGS, SITE_ORIGIN, STATIC_WIDGETS, getCalculator, getEmbedTarget,
+  CALCULATORS, LIVE_EMBED_SLUGS, SITE_ORIGIN, STATIC_WIDGETS, getCalculator, getEmbedTarget,
   isStaticWidgetSlug, listCalculators, searchCalculators,
 } from "./catalog.js";
 import {
@@ -12,7 +12,7 @@ import { buildIframeSnippet, buildScriptTagSnippet, type EmbedOptions } from "./
 
 export const MCP_PROTOCOL_VERSION = "2025-06-18";
 export const MCP_SERVER_NAME = "instabids-home-calculators";
-export const MCP_SERVER_VERSION = "1.0.2";
+export const MCP_SERVER_VERSION = "1.1.0";
 export const SAFE_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 interface PropertySchema {
@@ -35,7 +35,7 @@ function tool(name: string, description: string, properties: Record<string, Prop
 export const MCP_TOOLS = [
   tool("list_calculators", "List local calculator specifications and live embed counts.", {
     category: { type: "string" }, embeddableOnly: { type: "boolean" }, query: { type: "string" },
-    limit: { type: "integer", minimum: 1, maximum: 165 },
+    limit: { type: "integer", minimum: 1, maximum: CALCULATORS.length },
   }),
   tool("get_calculator", "Get a local calculator or static widget by exact slug.", {
     slug: { type: "string" },
@@ -106,7 +106,7 @@ function callTool(name: string, args: Record<string, unknown>): Record<string, u
       const matches = listCalculators(args as { category?: string; embeddableOnly?: boolean });
       const search = new Set(searchCalculators((args.query as string | undefined) ?? "").map((entry) => entry.slug));
       const filtered = matches.filter((entry) => search.has(entry.slug));
-      const calculators = filtered.slice(0, (args.limit as number | undefined) ?? 165);
+      const calculators = filtered.slice(0, (args.limit as number | undefined) ?? filtered.length);
       return { calculators, total: filtered.length, returned: calculators.length, liveEmbedCount: LIVE_EMBED_SLUGS.length };
     }
     case "get_calculator": {
