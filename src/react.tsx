@@ -1,5 +1,5 @@
 /**
- * SSR-safe React component for embedding any of the 108 live InstaBids
+ * SSR-safe React component for embedding any of the 209 live InstaBids
  * home-project calculators and state/reference widgets with zero API keys.
  */
 import { createElement, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -13,7 +13,7 @@ import {
 } from "./index.js";
 
 export interface InstaBidsCalculatorProps extends EmbedOptions {
-  /** Exact slug from LIVE_EMBED_SLUGS (101 interactive calculators + 7 state/reference tools). */
+  /** Exact slug from LIVE_EMBED_SLUGS (201 interactive calculators + 8 state/reference tools). */
   readonly slug: LiveEmbedSlug | string;
   /** Optional CSS class applied to the wrapper div. */
   readonly className?: string;

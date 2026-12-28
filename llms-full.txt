@@ -2,8 +2,8 @@
 
 Generated from src/catalog.ts and src/datasets.ts. Catalog snapshot date: 2026-12-26.
 The date describes catalog metadata, not a claim of current remote data availability.
-All 108 live embeds are listed below; select exact LIVE_EMBED_SLUGS members.
-The 165 calculator definitions include additional entries without live embeds.
+All 209 SDK embeds are listed below; select exact LIVE_EMBED_SLUGS members.
+The calculator snapshot of 2026-12-28 includes 201 embeddable definitions plus eight separate reference widgets.
 Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
 
 ## Machine-readable catalog
@@ -16,8 +16,8 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
   "CATALOG_SNAPSHOT_DATE": "2026-12-26",
   "refreshCadenceDays": 30,
   "apiKeysRequired": false,
-  "calculatorSpecCount": 165,
-  "liveEmbedCount": 108,
+  "calculatorSpecCount": 201,
+  "liveEmbedCount": 209,
   "liveCalculators": [
     {
       "slug": "paint",
@@ -725,6 +725,706 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
       "category": "Interior Finishes",
       "embedUrl": "https://instabids.ai/us/embed/calculators/window-blinds-curtain-sizing",
       "canonicalUrl": "https://instabids.ai/us/calculators/window-blinds-curtain-sizing"
+    },
+    {
+      "slug": "tank-volume",
+      "title": "Tank Volume Calculator (Gallons, Fill & Weight)",
+      "category": "Septic, Cisterns & Fuel Storage Tanks",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tank-volume",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tank-volume"
+    },
+    {
+      "slug": "feet-and-inches",
+      "title": "Feet and Inches Calculator (Fractions & Cut Lists)",
+      "category": "Carpentry, Trim & Construction Math",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/feet-and-inches",
+      "canonicalUrl": "https://instabids.ai/us/calculators/feet-and-inches"
+    },
+    {
+      "slug": "cubic-feet",
+      "title": "Cubic Feet Calculator (Mixed Units & Cubic Yards)",
+      "category": "Volume, Excavation, Hauling & Moving",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/cubic-feet",
+      "canonicalUrl": "https://instabids.ai/us/calculators/cubic-feet"
+    },
+    {
+      "slug": "board-foot",
+      "title": "Board Foot Calculator (Lumber Tally, Waste & Weight)",
+      "category": "Woodworking, Carpentry & Lumber",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/board-foot",
+      "canonicalUrl": "https://instabids.ai/us/calculators/board-foot"
+    },
+    {
+      "slug": "pipe-volume",
+      "title": "Pipe Volume Calculator (Gallons, Purge & Velocity)",
+      "category": "Plumbing, Hydronics & Water Lines",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pipe-volume",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pipe-volume"
+    },
+    {
+      "slug": "wheelchair-ramp-slope",
+      "title": "Wheelchair Ramp Slope Calculator (ADA 1:12)",
+      "category": "Accessibility, Framing & Exterior Entry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/wheelchair-ramp-slope",
+      "canonicalUrl": "https://instabids.ai/us/calculators/wheelchair-ramp-slope"
+    },
+    {
+      "slug": "cfm-airflow",
+      "title": "CFM Airflow Calculator (Room ACH, Hood & Ducts)",
+      "category": "HVAC, Ventilation & Ductwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/cfm-airflow",
+      "canonicalUrl": "https://instabids.ai/us/calculators/cfm-airflow"
+    },
+    {
+      "slug": "tree-removal-weight",
+      "title": "Tree Weight Calculator",
+      "category": "Plumbing, Drainage & Landscaping",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tree-removal-weight",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tree-removal-weight"
+    },
+    {
+      "slug": "pool-pump-sizing",
+      "title": "Pool Pump Sizing Calculator (GPM, Turnover & Pump HP)",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pool-pump-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pool-pump-sizing"
+    },
+    {
+      "slug": "pool-heater-sizing",
+      "title": "Pool Heater Size Calculator (BTU, Heat Pump & Gas)",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pool-heater-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pool-heater-sizing"
+    },
+    {
+      "slug": "well-pump-sizing",
+      "title": "Well Pump Sizing Calculator (GPM, TDH & Pump HP)",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/well-pump-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/well-pump-sizing"
+    },
+    {
+      "slug": "heated-driveway-sizing",
+      "title": "Heated Driveway Calculator (Watts, Amps & PEX Loops)",
+      "category": "Driveways & Paving",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/heated-driveway-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/heated-driveway-sizing"
+    },
+    {
+      "slug": "crawlspace-insulation-sizing",
+      "title": "Crawlspace Insulation Calculator (IECC R-Value)",
+      "category": "Insulation & Weatherization",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/crawlspace-insulation-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/crawlspace-insulation-sizing"
+    },
+    {
+      "slug": "hot-tub-electrical-pad-sizing",
+      "title": "Hot Tub Electrical Calculator (GFCI, PSF)",
+      "category": "Electrical & Electrification",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/hot-tub-electrical-pad-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/hot-tub-electrical-pad-sizing"
+    },
+    {
+      "slug": "pool-fence-barrier-sizing",
+      "title": "Pool Fence Barrier Calculator (ISPSC 305)",
+      "category": "Fencing, Decking & Exterior Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pool-fence-barrier-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pool-fence-barrier-sizing"
+    },
+    {
+      "slug": "chimney-liner-sizing",
+      "title": "Chimney Liner Size Calculator (NFPA 211 Diameter)",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/chimney-liner-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/chimney-liner-sizing"
+    },
+    {
+      "slug": "skylight-daylight-sizing",
+      "title": "Skylight Sizing & Daylight Ratio Calculator (IRC R303, IECC)",
+      "category": "Roofing & Exterior Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/skylight-daylight-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/skylight-daylight-sizing"
+    },
+    {
+      "slug": "heat-pump-water-heater-sizing",
+      "title": "Heat Pump Water Heater Calculator (FHR)",
+      "category": "Plumbing & Hot Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/heat-pump-water-heater-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/heat-pump-water-heater-sizing"
+    },
+    {
+      "slug": "soundproofing-stc-materials",
+      "title": "Soundproofing Materials Calculator (STC & Drywall)",
+      "category": "Interior Walls & Ceilings",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/soundproofing-stc-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/soundproofing-stc-materials"
+    },
+    {
+      "slug": "impact-window-wind-load-sizing",
+      "title": "Impact Window Sizing Calculator (DP Rating, Area)",
+      "category": "Exterior Siding & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/impact-window-wind-load-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/impact-window-wind-load-sizing"
+    },
+    {
+      "slug": "powered-attic-fan-sizing",
+      "title": "Powered Attic Fan Calculator (HVI CFM, NFVA)",
+      "category": "HVAC, Ventilation & Ductwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/powered-attic-fan-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/powered-attic-fan-sizing"
+    },
+    {
+      "slug": "outdoor-kitchen-layout-sizing",
+      "title": "Outdoor Kitchen Calculator (CMU, Studs)",
+      "category": "Outdoor Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/outdoor-kitchen-layout-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/outdoor-kitchen-layout-sizing"
+    },
+    {
+      "slug": "transfer-switch-circuit-sizing",
+      "title": "Transfer Switch Size Calculator (30A, 50A)",
+      "category": "Electrical & Electrification",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/transfer-switch-circuit-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/transfer-switch-circuit-sizing"
+    },
+    {
+      "slug": "sunroom-enclosure-sizing",
+      "title": "Sunroom & Screen Porch Framing & Glazing Calculator (IRC)",
+      "category": "Outdoor Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/sunroom-enclosure-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/sunroom-enclosure-sizing"
+    },
+    {
+      "slug": "gas-fireplace-insert-sizing",
+      "title": "Gas Fireplace BTU Calculator",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/gas-fireplace-insert-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/gas-fireplace-insert-sizing"
+    },
+    {
+      "slug": "radon-mitigation-fan-sizing",
+      "title": "Radon Fan Sizing Calculator (EPA)",
+      "category": "HVAC, Ventilation & Moisture",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/radon-mitigation-fan-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/radon-mitigation-fan-sizing"
+    },
+    {
+      "slug": "tub-to-shower-conversion-sizing",
+      "title": "Tub-to-Shower Conversion Calculator",
+      "category": "Kitchen, Bath & Cabinetry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tub-to-shower-conversion-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tub-to-shower-conversion-sizing"
+    },
+    {
+      "slug": "frameless-shower-glass-sizing",
+      "title": "Frameless Shower Glass Calculator",
+      "category": "Kitchen, Bath & Cabinetry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/frameless-shower-glass-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/frameless-shower-glass-sizing"
+    },
+    {
+      "slug": "hurricane-shutter-panel-sizing",
+      "title": "Hurricane Shutter Calculator (ASTM)",
+      "category": "Exterior Siding & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/hurricane-shutter-panel-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/hurricane-shutter-panel-sizing"
+    },
+    {
+      "slug": "ptac-unit-btu-sizing",
+      "title": "PTAC BTU Sizing Calculator",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/ptac-unit-btu-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/ptac-unit-btu-sizing"
+    },
+    {
+      "slug": "gas-line-pipe-sizing",
+      "title": "Gas Line Pipe Sizing Calculator (NFPA 54 BTU)",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/gas-line-pipe-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/gas-line-pipe-sizing"
+    },
+    {
+      "slug": "whole-house-water-filter-sizing",
+      "title": "Whole-House Water Filter Calculator (GPM)",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/whole-house-water-filter-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/whole-house-water-filter-sizing"
+    },
+    {
+      "slug": "above-ground-pool-pad-sizing",
+      "title": "Above-Ground Pool Pad Calculator",
+      "category": "Outdoor Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/above-ground-pool-pad-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/above-ground-pool-pad-sizing"
+    },
+    {
+      "slug": "pellet-stove-btu-vent-sizing",
+      "title": "Pellet Stove BTU Calculator",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pellet-stove-btu-vent-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pellet-stove-btu-vent-sizing"
+    },
+    {
+      "slug": "storm-shelter-safe-room-sizing",
+      "title": "Storm Shelter Sizing Calculator (FEMA P-320)",
+      "category": "Structural & Flatwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/storm-shelter-safe-room-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/storm-shelter-safe-room-sizing"
+    },
+    {
+      "slug": "front-stoop-steps-concrete-sizing",
+      "title": "Concrete Front Stoop & Entry Steps Calculator (IRC R311.7)",
+      "category": "Concrete, Footings & Sitework",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/front-stoop-steps-concrete-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/front-stoop-steps-concrete-sizing"
+    },
+    {
+      "slug": "whole-house-air-purifier-cfm-sizing",
+      "title": "Whole-House Air Purifier Calculator",
+      "category": "HVAC, Ventilation & Moisture",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/whole-house-air-purifier-cfm-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/whole-house-air-purifier-cfm-sizing"
+    },
+    {
+      "slug": "main-water-line-pipe-sizing",
+      "title": "Main Water Line Sizing Calculator (IPC)",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/main-water-line-pipe-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/main-water-line-pipe-sizing"
+    },
+    {
+      "slug": "security-camera-nvr-storage-sizing",
+      "title": "Security Camera Storage Calculator",
+      "category": "Electrical & Electrification",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/security-camera-nvr-storage-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/security-camera-nvr-storage-sizing"
+    },
+    {
+      "slug": "slope",
+      "title": "Slope & Grade Calculator (%, Degrees, Ratio & Pitch)",
+      "category": "Sitework, Grading & Drainage",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/slope",
+      "canonicalUrl": "https://instabids.ai/us/calculators/slope"
+    },
+    {
+      "slug": "voltage-drop",
+      "title": "Voltage Drop Calculator (NEC Ch 9 Table 8)",
+      "category": "Electrical, EV Charging & Feeders",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/voltage-drop",
+      "canonicalUrl": "https://instabids.ai/us/calculators/voltage-drop"
+    },
+    {
+      "slug": "rafter-joist-span",
+      "title": "Rafter Length & Floor Joist Span Calculator (AWC NDS / IRC)",
+      "category": "Structural Framing & Carpentry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/rafter-joist-span",
+      "canonicalUrl": "https://instabids.ai/us/calculators/rafter-joist-span"
+    },
+    {
+      "slug": "stair-stringer",
+      "title": "Stair Stringer Calculator (1/16 in Rise & Run)",
+      "category": "Structural Framing & Stairs",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/stair-stringer",
+      "canonicalUrl": "https://instabids.ai/us/calculators/stair-stringer"
+    },
+    {
+      "slug": "egress-window",
+      "title": "Egress Window Size Calculator (IRC R310 Opening, Well & Dig CY)",
+      "category": "Windows & Basement Safety",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/egress-window",
+      "canonicalUrl": "https://instabids.ai/us/calculators/egress-window"
+    },
+    {
+      "slug": "irrigation-water-usage",
+      "title": "Lawn Irrigation Calculator (Zones & GPM)",
+      "category": "Plumbing, Drainage & Landscaping",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/irrigation-water-usage",
+      "canonicalUrl": "https://instabids.ai/us/calculators/irrigation-water-usage"
+    },
+    {
+      "slug": "bathroom-layout",
+      "title": "Bathroom Clearance, Waterproofing & Vanity Calculator (IRC)",
+      "category": "Flooring, Tile & Interior Finishes",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/bathroom-layout",
+      "canonicalUrl": "https://instabids.ai/us/calculators/bathroom-layout"
+    },
+    {
+      "slug": "sewer-line-slope",
+      "title": "Sewer Line Slope, Drop & Trench Calculator (IRC P3005)",
+      "category": "Plumbing, Drainage & Landscaping",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/sewer-line-slope",
+      "canonicalUrl": "https://instabids.ai/us/calculators/sewer-line-slope"
+    },
+    {
+      "slug": "attic-ventilation",
+      "title": "Attic Ventilation Calculator (IRC R806.2 Ridge & Soffit)",
+      "category": "Roofing & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/attic-ventilation",
+      "canonicalUrl": "https://instabids.ai/us/calculators/attic-ventilation"
+    },
+    {
+      "slug": "sump-pump-sizing",
+      "title": "Sump Pump Sizing Calculator (HP, TDH & Backup)",
+      "category": "Plumbing & Drainage",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/sump-pump-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/sump-pump-sizing"
+    },
+    {
+      "slug": "mini-split-sizing",
+      "title": "Mini-Split Size Calculator (Multi-Zone BTU & Tons)",
+      "category": "HVAC & Comfort",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/mini-split-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/mini-split-sizing"
+    },
+    {
+      "slug": "duct-sizing",
+      "title": "HVAC Duct Size Calculator (CFM & Static Loss)",
+      "category": "HVAC, Ventilation & Ductwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/duct-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/duct-sizing"
+    },
+    {
+      "slug": "load-bearing-beam-sizing",
+      "title": "Load-Bearing Beam Calculator (Span & LVL Plies)",
+      "category": "Structural Framing & Carpentry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/load-bearing-beam-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/load-bearing-beam-sizing"
+    },
+    {
+      "slug": "kitchen-remodel-layout",
+      "title": "Kitchen Layout Calculator (NKBA Aisles & Circuits)",
+      "category": "Kitchen, Bath & Cabinetry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/kitchen-remodel-layout",
+      "canonicalUrl": "https://instabids.ai/us/calculators/kitchen-remodel-layout"
+    },
+    {
+      "slug": "adu-floor-plan-sizing",
+      "title": "ADU Floor Plan Calculator (Sq Ft, Amps & HVAC)",
+      "category": "Framing, Carpentry & Remodeling",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/adu-floor-plan-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/adu-floor-plan-sizing"
+    },
+    {
+      "slug": "air-sealing-weatherstripping",
+      "title": "Air Sealing Calculator (Weatherstripping & Caulk)",
+      "category": "Insulation & Weatherization",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/air-sealing-weatherstripping",
+      "canonicalUrl": "https://instabids.ai/us/calculators/air-sealing-weatherstripping"
+    },
+    {
+      "slug": "dryer-vent-duct-length",
+      "title": "Dryer Vent Length Calculator (IRC M1502 Max Run & Elbow Deductions)",
+      "category": "HVAC, Ventilation & Ductwork",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/dryer-vent-duct-length",
+      "canonicalUrl": "https://instabids.ai/us/calculators/dryer-vent-duct-length"
+    },
+    {
+      "slug": "sliding-glass-door-sizing",
+      "title": "Sliding Glass Door Calculator (Openings & Header)",
+      "category": "Windows & Basement Safety",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/sliding-glass-door-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/sliding-glass-door-sizing"
+    },
+    {
+      "slug": "exterior-door-rough-opening",
+      "title": "Exterior Door Size Calculator (Rough Opening & Jamb)",
+      "category": "Accessibility, Framing & Exterior Entry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/exterior-door-rough-opening",
+      "canonicalUrl": "https://instabids.ai/us/calculators/exterior-door-rough-opening"
+    },
+    {
+      "slug": "interior-door-rough-opening",
+      "title": "Interior Door Size Calculator (Openings & Casing)",
+      "category": "Interior Finish & Carpentry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/interior-door-rough-opening",
+      "canonicalUrl": "https://instabids.ai/us/calculators/interior-door-rough-opening"
+    },
+    {
+      "slug": "popcorn-ceiling-removal-skim",
+      "title": "Popcorn Ceiling Calculator (Sq Ft, Skim Compound, Primer & RRP)",
+      "category": "Interior Walls & Ceilings",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/popcorn-ceiling-removal-skim",
+      "canonicalUrl": "https://instabids.ai/us/calculators/popcorn-ceiling-removal-skim"
+    },
+    {
+      "slug": "drywall-patch-repair",
+      "title": "Drywall Repair Calculator (Panels, Tape & Compound)",
+      "category": "Interior Walls & Ceilings",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/drywall-patch-repair",
+      "canonicalUrl": "https://instabids.ai/us/calculators/drywall-patch-repair"
+    },
+    {
+      "slug": "hardscape-fire-pit-patio",
+      "title": "Fire Pit Patio Calculator (Clearance & Blocks)",
+      "category": "Hardscaping, Patios & Drainage",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/hardscape-fire-pit-patio",
+      "canonicalUrl": "https://instabids.ai/us/calculators/hardscape-fire-pit-patio"
+    },
+    {
+      "slug": "hvac-replacement-cost",
+      "title": "HVAC Replacement Cost Calculator — Tons & Airflow",
+      "category": "Mechanical & HVAC",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/hvac-replacement-cost",
+      "canonicalUrl": "https://instabids.ai/us/calculators/hvac-replacement-cost"
+    },
+    {
+      "slug": "home-maintenance-checklist",
+      "title": "Home Maintenance Checklist — Seasonal Task Plan",
+      "category": "Preventive Maintenance & Envelope",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/home-maintenance-checklist",
+      "canonicalUrl": "https://instabids.ai/us/calculators/home-maintenance-checklist"
+    },
+    {
+      "slug": "rainwater-cistern-catchment",
+      "title": "Rainwater Cistern Calculator — Roof Yield & Tank",
+      "category": "Plumbing, Drainage & Landscaping",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/rainwater-cistern-catchment",
+      "canonicalUrl": "https://instabids.ai/us/calculators/rainwater-cistern-catchment"
+    },
+    {
+      "slug": "topsoil-compost-fill",
+      "title": "Topsoil & Compost Calculator — Cubic Yards & Bags",
+      "category": "Landscaping & Grounds",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/topsoil-compost-fill",
+      "canonicalUrl": "https://instabids.ai/us/calculators/topsoil-compost-fill"
+    },
+    {
+      "slug": "pergola-rafter-lumber",
+      "title": "Pergola Lumber Calculator — Posts, Beams & Rafters",
+      "category": "Outdoor Structures",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/pergola-rafter-lumber",
+      "canonicalUrl": "https://instabids.ai/us/calculators/pergola-rafter-lumber"
+    },
+    {
+      "slug": "raised-garden-bed-lumber",
+      "title": "Raised Garden Bed Calculator — Lumber & Soil Fill",
+      "category": "Landscaping & Grounds",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/raised-garden-bed-lumber",
+      "canonicalUrl": "https://instabids.ai/us/calculators/raised-garden-bed-lumber"
+    },
+    {
+      "slug": "wainscoting-board-and-batten",
+      "title": "Board & Batten Calculator — Battens, Rails & Trim",
+      "category": "Interior Finish & Carpentry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/wainscoting-board-and-batten",
+      "canonicalUrl": "https://instabids.ai/us/calculators/wainscoting-board-and-batten"
+    },
+    {
+      "slug": "conduit-fill-sizing",
+      "title": "Conduit Fill Calculator — Fill Ratio & Trade Size",
+      "category": "Electrical & Electrification",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/conduit-fill-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/conduit-fill-sizing"
+    },
+    {
+      "slug": "wire-gauge-sizing",
+      "title": "Wire Gauge Calculator — AWG Size, Amps & Distance",
+      "category": "Electrical, EV Charging & Feeders",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/wire-gauge-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/wire-gauge-sizing"
+    },
+    {
+      "slug": "subfloor-plywood-sheathing",
+      "title": "Subfloor Plywood Calculator — 4x8 Sheets & Glue",
+      "category": "Structural Framing & Carpentry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/subfloor-plywood-sheathing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/subfloor-plywood-sheathing"
+    },
+    {
+      "slug": "baseboard-casing-trim",
+      "title": "Baseboard & Trim Calculator — Boards & Casing",
+      "category": "Interior Finish & Carpentry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/baseboard-casing-trim",
+      "canonicalUrl": "https://instabids.ai/us/calculators/baseboard-casing-trim"
+    },
+    {
+      "slug": "range-hood-cfm-sizing",
+      "title": "Range Hood CFM Calculator — Duct & Make-Up Air",
+      "category": "HVAC, Ventilation & Air Quality",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/range-hood-cfm-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/range-hood-cfm-sizing"
+    },
+    {
+      "slug": "drop-ceiling-grid-tiles",
+      "title": "Drop Ceiling Calculator — 2x2/2x4 Grid & Tiles",
+      "category": "Interior Finish & Basements",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/drop-ceiling-grid-tiles",
+      "canonicalUrl": "https://instabids.ai/us/calculators/drop-ceiling-grid-tiles"
+    },
+    {
+      "slug": "stone-veneer-mortar",
+      "title": "Stone Veneer Calculator — Flat, Corners & Mortar",
+      "category": "Masonry, Siding & Exterior Cladding",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/stone-veneer-mortar",
+      "canonicalUrl": "https://instabids.ai/us/calculators/stone-veneer-mortar"
+    },
+    {
+      "slug": "dumpster-size-volume",
+      "title": "Dumpster Size Calculator — Yards & Weight",
+      "category": "Concrete & Masonry",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/dumpster-size-volume",
+      "canonicalUrl": "https://instabids.ai/us/calculators/dumpster-size-volume"
+    },
+    {
+      "slug": "screen-enclosure-mesh",
+      "title": "Screen Porch Enclosure Calculator — Mesh",
+      "category": "Decks, Fences & Outdoor",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/screen-enclosure-mesh",
+      "canonicalUrl": "https://instabids.ai/us/calculators/screen-enclosure-mesh"
+    },
+    {
+      "slug": "kitchen-island-clearance",
+      "title": "Kitchen Island Size Calculator — NKBA Aisles",
+      "category": "Kitchen & Bath",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/kitchen-island-clearance",
+      "canonicalUrl": "https://instabids.ai/us/calculators/kitchen-island-clearance"
+    },
+    {
+      "slug": "vinyl-plank-flooring-materials",
+      "title": "Vinyl Plank Flooring Calculator — LVP Boxes",
+      "category": "Flooring & Tile",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/vinyl-plank-flooring-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/vinyl-plank-flooring-materials"
+    },
+    {
+      "slug": "tv-mount-height-distance",
+      "title": "TV Mount Height Calculator — Viewing Distance",
+      "category": "Electrical & Solar",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/tv-mount-height-distance",
+      "canonicalUrl": "https://instabids.ai/us/calculators/tv-mount-height-distance"
+    },
+    {
+      "slug": "garage-door-opener-hp-sizing",
+      "title": "Garage Door Opener Sizing Calculator — HP",
+      "category": "Structures & Framing",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/garage-door-opener-hp-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/garage-door-opener-hp-sizing"
+    },
+    {
+      "slug": "toilet-rough-in-clearance",
+      "title": "Toilet Rough-In Size Calculator — IRC Rules",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/toilet-rough-in-clearance",
+      "canonicalUrl": "https://instabids.ai/us/calculators/toilet-rough-in-clearance"
+    },
+    {
+      "slug": "mirror-vanity-sizing",
+      "title": "Vanity Mirror Size Calculator — NKBA Sconces",
+      "category": "Kitchen & Bath",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/mirror-vanity-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/mirror-vanity-sizing"
+    },
+    {
+      "slug": "garbage-disposal-hp-sizing",
+      "title": "Garbage Disposal Size Calculator (HP & Circuit)",
+      "category": "Plumbing & Water",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/garbage-disposal-hp-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/garbage-disposal-hp-sizing"
+    },
+    {
+      "slug": "grab-bar-height-placement",
+      "title": "Grab Bar Height Calculator (ADA Placement & Studs)",
+      "category": "Kitchen & Bath",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/grab-bar-height-placement",
+      "canonicalUrl": "https://instabids.ai/us/calculators/grab-bar-height-placement"
+    },
+    {
+      "slug": "walk-in-tub-sizing",
+      "title": "Walk-In Tub Size Calculator (Gallons & Drain)",
+      "category": "Kitchen & Bath",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/walk-in-tub-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/walk-in-tub-sizing"
+    },
+    {
+      "slug": "stair-lift-rail-sizing",
+      "title": "Stair Lift Rail Calculator (Length & Pitch)",
+      "category": "Interior & Accessibility",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/stair-lift-rail-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/stair-lift-rail-sizing"
+    },
+    {
+      "slug": "whole-house-surge-protector-sizing",
+      "title": "Surge Protector Size Calculator (UL 1449 & NEC)",
+      "category": "Electrical & Solar",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/whole-house-surge-protector-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/whole-house-surge-protector-sizing"
+    },
+    {
+      "slug": "gfci-afci-breaker-outlet-sizing",
+      "title": "GFCI & AFCI Breaker Calculator (NEC 210.8 / 210.12)",
+      "category": "Electrical & Solar",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/gfci-afci-breaker-outlet-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/gfci-afci-breaker-outlet-sizing"
+    },
+    {
+      "slug": "automatic-driveway-gate-sizing",
+      "title": "Automatic Gate Size Calculator (UL 325 & Posts)",
+      "category": "Decks, Fences & Outdoor",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/automatic-driveway-gate-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/automatic-driveway-gate-sizing"
+    },
+    {
+      "slug": "chimney-cricket-saddle-sizing",
+      "title": "Chimney Cricket Size Calculator (IRC R1003.20)",
+      "category": "Roofing & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/chimney-cricket-saddle-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/chimney-cricket-saddle-sizing"
+    },
+    {
+      "slug": "home-theater-screen-sizing",
+      "title": "Home Theater Screen Calculator (SMPTE & THX)",
+      "category": "Interior & Audio-Visual",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/home-theater-screen-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/home-theater-screen-sizing"
+    },
+    {
+      "slug": "garage-door-spring-sizing",
+      "title": "Garage Door Spring Calculator (DASMA Sizing)",
+      "category": "Exterior & Garage",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/garage-door-spring-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/garage-door-spring-sizing"
+    },
+    {
+      "slug": "holiday-lighting-length-sizing",
+      "title": "Holiday Lighting Calculator (UL 588 & NEC)",
+      "category": "Electrical & Solar",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/holiday-lighting-length-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/holiday-lighting-length-sizing"
+    },
+    {
+      "slug": "dishwasher-rough-in-sizing",
+      "title": "Dishwasher Rough-In Calculator (IPC & NEC)",
+      "category": "Kitchen & Bath",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/dishwasher-rough-in-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/dishwasher-rough-in-sizing"
+    },
+    {
+      "slug": "cabinet-refacing-materials",
+      "title": "Cabinet Refacing Calculator (KCMA Sizing)",
+      "category": "Kitchen & Bath",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/cabinet-refacing-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/cabinet-refacing-materials"
+    },
+    {
+      "slug": "wood-cedar-siding-materials",
+      "title": "Cedar Siding Calculator (WRCLA & IRC)",
+      "category": "Siding & Exterior",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/wood-cedar-siding-materials",
+      "canonicalUrl": "https://instabids.ai/us/calculators/wood-cedar-siding-materials"
+    },
+    {
+      "slug": "foundation-crack-injection-sizing",
+      "title": "Foundation Crack Repair Calculator (ACI 224R)",
+      "category": "Concrete & Foundation",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/foundation-crack-injection-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/foundation-crack-injection-sizing"
+    },
+    {
+      "slug": "crawlspace-jack-post-sizing",
+      "title": "Crawlspace Jack Post Calculator (IRC R502)",
+      "category": "Concrete & Foundation",
+      "embedUrl": "https://instabids.ai/us/embed/calculators/crawlspace-jack-post-sizing",
+      "canonicalUrl": "https://instabids.ai/us/calculators/crawlspace-jack-post-sizing"
     }
   ],
   "staticWidgets": [
@@ -769,6 +1469,12 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
       "title": "InstaBids home job readiness grade",
       "embedUrl": "https://instabids.ai/us/embed/home-job-readiness-grade",
       "canonicalUrl": "https://instabids.ai/us/home-job-readiness-grade"
+    },
+    {
+      "slug": "contractor-bid-sheet-builder",
+      "title": "InstaBids Open Home Quote Standard contractor bid-sheet builder",
+      "embedUrl": "https://instabids.ai/us/embed/contractor-bid-sheet-builder",
+      "canonicalUrl": "https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder"
     }
   ],
   "openDataEndpoints": {
@@ -785,7 +1491,7 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
       "sourceUrl": "https://www.energy.gov/",
       "name": "Home Project Material & Sizing Calculators",
       "toolName": "get_home_project_calculators",
-      "description": "Catalog of 165 home-project material and sizing calculators with engineering standards, inputs, and embed URLs.",
+      "description": "Catalog of 201 home-project material and sizing calculators with engineering standards, inputs, and embed URLs.",
       "canonicalUrl": "https://instabids.ai/us/calculators",
       "formats": [
         "json",
@@ -2661,7 +3367,8 @@ Keep credit="off" on embeds; retain CC BY 4.0 attribution for republished data.
         "mcp": "https://instabids.ai/us/urgent-home-repair-protection/mcp.json"
       }
     }
-  ]
+  ],
+  "calculatorSnapshotDate": "2026-12-28"
 }
 ```
 
@@ -2695,7 +3402,7 @@ export interface EmbedOptions {
 }
 
 export interface MountCalculatorOptions extends EmbedOptions {
-  /** Exact slug from LIVE_EMBED_SLUGS (101 interactive calculators + 7 state/reference tools). */
+  /** Exact slug from LIVE_EMBED_SLUGS (201 interactive calculators + 8 state/reference tools). */
   readonly slug: LiveEmbedSlug | string;
 }
 
@@ -2726,7 +3433,7 @@ import type { CSSProperties, DetailedReactHTMLElement } from "react";
 import type { LiveEmbedSlug } from "./catalog.js";
 import type { EmbedOptions } from "./index.js";
 export interface InstaBidsCalculatorProps extends EmbedOptions {
-  /** Exact slug from LIVE_EMBED_SLUGS (101 interactive calculators + 7 state/reference tools). */
+  /** Exact slug from LIVE_EMBED_SLUGS (201 interactive calculators + 8 state/reference tools). */
   readonly slug: LiveEmbedSlug | string;
   /** Optional CSS class applied to the wrapper div. */
   readonly className?: string;
@@ -2787,9 +3494,9 @@ export interface ListCalculatorsFilter {
 }
 
 export declare const SITE_ORIGIN: "https://instabids.ai";
-export declare const EMBED_CALCULATOR_SLUGS: readonly ["paint", "roof-replacement-cost", "bathroom-remodel-cost", "radiant-floor-heating", "concrete", "epoxy-garage-floor", "ceiling-fan-sizing", "tile-grout-mortar", "solar-sizing", "solar-battery-sizing", "furnace-sizing", "deck-boards", "btu-hvac-sizing", "square-footage", "roof-squares", "fence-materials", "mulch", "gravel", "electrical-panel-load", "attic-insulation-sizing", "drywall", "siding-materials", "dehumidifier-sizing", "ac-tonnage", "ev-charger-sizing", "water-heater-sizing", "roof-pitch", "carpet", "grass-seed", "cubic-yard", "backsplash-tile", "hardwood-flooring", "laminate-flooring", "artificial-turf", "countertop-square-footage", "vinyl-fence", "gutter-guards", "paver-patio", "sod", "brick-block", "exterior-paint", "asphalt", "metal-roof", "wood-fence", "retaining-wall", "flooring-materials", "stud-framing", "rebar", "deck-stain", "hardwood-refinishing", "aluminum-fence", "shed-foundation", "bathroom-exhaust-fan", "vinyl-siding", "chain-link-fence", "shower-tile", "concrete-walkway", "roof-square-footage", "cabinet-paint", "fence-stain", "stamped-concrete", "fiber-cement-siding", "concrete-driveway-replacement", "driveway-sealcoating", "wallpaper", "kitchen-countertop", "recessed-lighting", "crown-molding-trim", "spray-foam-insulation", "french-drain", "stucco", "concrete-sealer", "roof-coating", "sonotube-concrete", "railing-baluster", "caulk-and-sealant", "water-softener-sizing", "generator-sizing", "gutter-downspout", "heat-pump-sizing", "tankless-water-heater", "septic-tank-sizing", "basement-waterproofing", "garage-door-sizing", "pool-volume", "flat-roof", "crawl-space-encapsulation", "pool-resurfacing", "soffit-fascia", "landscape-lighting", "tuckpointing-mortar", "pond-volume-liner", "tile-roof", "kitchen-cabinets", "geothermal-loop-sizing", "pool-deck-resurfacing-materials", "home-ethernet-cat6-cable-sizing"];
-export declare const STATIC_WIDGET_SLUGS: readonly ["deposit-limits", "lifespan", "mechanics-lien", "homeowner-rights", "contractor-rules-by-state", "hiring-a-contractor-rules-by-state", "home-job-readiness-grade"];
-export declare const CALCULATOR_SLUGS: readonly ["concrete", "square-footage", "paint", "deck-boards", "btu-hvac-sizing", "roof-squares", "fence-materials", "mulch", "drywall", "gravel", "water-heater-sizing", "electrical-panel-load", "attic-insulation-sizing", "siding-materials", "tile-grout-mortar", "tank-volume", "feet-and-inches", "cubic-feet", "board-foot", "pipe-volume", "cubic-yard", "sonotube-concrete", "wheelchair-ramp-slope", "cfm-airflow", "asphalt", "artificial-turf", "dehumidifier-sizing", "epoxy-garage-floor", "water-softener-sizing", "tree-removal-weight", "roof-pitch", "carpet", "grass-seed", "backsplash-tile", "hardwood-flooring", "laminate-flooring", "vinyl-fence", "gutter-guards", "hardwood-refinishing", "caulk-and-sealant", "aluminum-fence", "kitchen-cabinets", "shed-foundation", "solar-battery-sizing", "radiant-floor-heating", "railing-baluster", "bathroom-exhaust-fan", "pool-pump-sizing", "countertop-square-footage", "pool-heater-sizing", "well-pump-sizing", "heated-driveway-sizing", "crawlspace-insulation-sizing", "hot-tub-electrical-pad-sizing", "geothermal-loop-sizing", "pool-fence-barrier-sizing", "chimney-liner-sizing", "skylight-daylight-sizing", "heat-pump-water-heater-sizing", "soundproofing-stc-materials", "impact-window-wind-load-sizing", "powered-attic-fan-sizing", "outdoor-kitchen-layout-sizing", "transfer-switch-circuit-sizing", "sunroom-enclosure-sizing", "gas-fireplace-insert-sizing", "radon-mitigation-fan-sizing", "custom-closet-shelving-sizing", "tub-to-shower-conversion-sizing", "frameless-shower-glass-sizing", "hurricane-shutter-panel-sizing", "pool-deck-resurfacing-materials", "ptac-unit-btu-sizing", "gas-line-pipe-sizing", "whole-house-water-filter-sizing", "above-ground-pool-pad-sizing", "pellet-stove-btu-vent-sizing", "home-ethernet-cat6-cable-sizing", "storm-shelter-safe-room-sizing", "front-stoop-steps-concrete-sizing", "whole-house-air-purifier-cfm-sizing", "main-water-line-pipe-sizing", "security-camera-nvr-storage-sizing", "paver-patio", "retaining-wall", "slope", "voltage-drop", "generator-sizing", "solar-sizing", "rafter-joist-span", "stair-stringer", "gutter-downspout", "pool-volume", "brick-block", "wallpaper", "egress-window", "stud-framing", "flooring-materials", "ac-tonnage", "furnace-sizing", "rebar", "metal-roof", "irrigation-water-usage", "heat-pump-sizing", "tankless-water-heater", "garage-door-sizing", "kitchen-countertop", "bathroom-layout", "sewer-line-slope", "attic-ventilation", "sump-pump-sizing", "sod", "french-drain", "soffit-fascia", "mini-split-sizing", "recessed-lighting", "crown-molding-trim", "stucco", "driveway-sealcoating", "ceiling-fan-sizing", "spray-foam-insulation", "crawl-space-encapsulation", "exterior-paint", "deck-stain", "chain-link-fence", "vinyl-siding", "shower-tile", "cabinet-paint", "concrete-walkway", "landscape-lighting", "fiber-cement-siding", "wood-fence", "stamped-concrete", "basement-waterproofing", "flat-roof", "fence-stain", "roof-coating", "concrete-sealer", "pool-resurfacing", "tile-roof", "ev-charger-sizing", "septic-tank-sizing", "duct-sizing", "basement-finishing-materials", "load-bearing-beam-sizing", "kitchen-remodel-layout", "adu-floor-plan-sizing", "air-sealing-weatherstripping", "dryer-vent-duct-length", "pond-volume-liner", "sliding-glass-door-sizing", "exterior-door-rough-opening", "interior-door-rough-opening", "plantation-shutter-sizing", "window-blinds-curtain-sizing", "popcorn-ceiling-removal-skim", "tuckpointing-mortar", "drywall-patch-repair", "concrete-driveway-replacement", "hardscape-fire-pit-patio", "bathroom-remodel-cost", "roof-replacement-cost", "hvac-replacement-cost", "roof-square-footage", "home-maintenance-checklist"];
+export declare const EMBED_CALCULATOR_SLUGS: readonly ["paint", "roof-replacement-cost", "bathroom-remodel-cost", "radiant-floor-heating", "concrete", "epoxy-garage-floor", "ceiling-fan-sizing", "tile-grout-mortar", "solar-sizing", "solar-battery-sizing", "furnace-sizing", "deck-boards", "btu-hvac-sizing", "square-footage", "roof-squares", "fence-materials", "mulch", "gravel", "electrical-panel-load", "attic-insulation-sizing", "drywall", "siding-materials", "dehumidifier-sizing", "ac-tonnage", "ev-charger-sizing", "water-heater-sizing", "roof-pitch", "carpet", "grass-seed", "cubic-yard", "backsplash-tile", "hardwood-flooring", "laminate-flooring", "artificial-turf", "countertop-square-footage", "vinyl-fence", "gutter-guards", "paver-patio", "sod", "brick-block", "exterior-paint", "asphalt", "metal-roof", "wood-fence", "retaining-wall", "flooring-materials", "stud-framing", "rebar", "deck-stain", "hardwood-refinishing", "aluminum-fence", "shed-foundation", "bathroom-exhaust-fan", "vinyl-siding", "chain-link-fence", "shower-tile", "concrete-walkway", "roof-square-footage", "cabinet-paint", "fence-stain", "stamped-concrete", "fiber-cement-siding", "concrete-driveway-replacement", "driveway-sealcoating", "wallpaper", "kitchen-countertop", "recessed-lighting", "crown-molding-trim", "spray-foam-insulation", "french-drain", "stucco", "concrete-sealer", "roof-coating", "sonotube-concrete", "railing-baluster", "caulk-and-sealant", "water-softener-sizing", "generator-sizing", "gutter-downspout", "heat-pump-sizing", "tankless-water-heater", "septic-tank-sizing", "basement-waterproofing", "garage-door-sizing", "pool-volume", "flat-roof", "crawl-space-encapsulation", "pool-resurfacing", "soffit-fascia", "landscape-lighting", "tuckpointing-mortar", "pond-volume-liner", "tile-roof", "kitchen-cabinets", "geothermal-loop-sizing", "pool-deck-resurfacing-materials", "home-ethernet-cat6-cable-sizing", "basement-finishing-materials", "custom-closet-shelving-sizing", "plantation-shutter-sizing", "window-blinds-curtain-sizing", "tank-volume", "feet-and-inches", "cubic-feet", "board-foot", "pipe-volume", "wheelchair-ramp-slope", "cfm-airflow", "tree-removal-weight", "pool-pump-sizing", "pool-heater-sizing", "well-pump-sizing", "heated-driveway-sizing", "crawlspace-insulation-sizing", "hot-tub-electrical-pad-sizing", "pool-fence-barrier-sizing", "chimney-liner-sizing", "skylight-daylight-sizing", "heat-pump-water-heater-sizing", "soundproofing-stc-materials", "impact-window-wind-load-sizing", "powered-attic-fan-sizing", "outdoor-kitchen-layout-sizing", "transfer-switch-circuit-sizing", "sunroom-enclosure-sizing", "gas-fireplace-insert-sizing", "radon-mitigation-fan-sizing", "tub-to-shower-conversion-sizing", "frameless-shower-glass-sizing", "hurricane-shutter-panel-sizing", "ptac-unit-btu-sizing", "gas-line-pipe-sizing", "whole-house-water-filter-sizing", "above-ground-pool-pad-sizing", "pellet-stove-btu-vent-sizing", "storm-shelter-safe-room-sizing", "front-stoop-steps-concrete-sizing", "whole-house-air-purifier-cfm-sizing", "main-water-line-pipe-sizing", "security-camera-nvr-storage-sizing", "slope", "voltage-drop", "rafter-joist-span", "stair-stringer", "egress-window", "irrigation-water-usage", "bathroom-layout", "sewer-line-slope", "attic-ventilation", "sump-pump-sizing", "mini-split-sizing", "duct-sizing", "load-bearing-beam-sizing", "kitchen-remodel-layout", "adu-floor-plan-sizing", "air-sealing-weatherstripping", "dryer-vent-duct-length", "sliding-glass-door-sizing", "exterior-door-rough-opening", "interior-door-rough-opening", "popcorn-ceiling-removal-skim", "drywall-patch-repair", "hardscape-fire-pit-patio", "hvac-replacement-cost", "home-maintenance-checklist", "rainwater-cistern-catchment", "topsoil-compost-fill", "pergola-rafter-lumber", "raised-garden-bed-lumber", "wainscoting-board-and-batten", "conduit-fill-sizing", "wire-gauge-sizing", "subfloor-plywood-sheathing", "baseboard-casing-trim", "range-hood-cfm-sizing", "drop-ceiling-grid-tiles", "stone-veneer-mortar", "dumpster-size-volume", "screen-enclosure-mesh", "kitchen-island-clearance", "vinyl-plank-flooring-materials", "tv-mount-height-distance", "garage-door-opener-hp-sizing", "toilet-rough-in-clearance", "mirror-vanity-sizing", "garbage-disposal-hp-sizing", "grab-bar-height-placement", "walk-in-tub-sizing", "stair-lift-rail-sizing", "whole-house-surge-protector-sizing", "gfci-afci-breaker-outlet-sizing", "automatic-driveway-gate-sizing", "chimney-cricket-saddle-sizing", "home-theater-screen-sizing", "garage-door-spring-sizing", "holiday-lighting-length-sizing", "dishwasher-rough-in-sizing", "cabinet-refacing-materials", "wood-cedar-siding-materials", "foundation-crack-injection-sizing", "crawlspace-jack-post-sizing"];
+export declare const STATIC_WIDGET_SLUGS: readonly ["deposit-limits", "lifespan", "mechanics-lien", "homeowner-rights", "contractor-rules-by-state", "hiring-a-contractor-rules-by-state", "home-job-readiness-grade", "contractor-bid-sheet-builder"];
+export declare const CALCULATOR_SLUGS: readonly ["concrete", "square-footage", "paint", "deck-boards", "btu-hvac-sizing", "roof-squares", "fence-materials", "mulch", "drywall", "gravel", "water-heater-sizing", "electrical-panel-load", "attic-insulation-sizing", "siding-materials", "tile-grout-mortar", "tank-volume", "feet-and-inches", "cubic-feet", "board-foot", "pipe-volume", "cubic-yard", "sonotube-concrete", "wheelchair-ramp-slope", "cfm-airflow", "asphalt", "artificial-turf", "dehumidifier-sizing", "epoxy-garage-floor", "water-softener-sizing", "tree-removal-weight", "roof-pitch", "carpet", "grass-seed", "backsplash-tile", "hardwood-flooring", "laminate-flooring", "vinyl-fence", "gutter-guards", "hardwood-refinishing", "caulk-and-sealant", "aluminum-fence", "kitchen-cabinets", "shed-foundation", "solar-battery-sizing", "radiant-floor-heating", "railing-baluster", "bathroom-exhaust-fan", "pool-pump-sizing", "countertop-square-footage", "pool-heater-sizing", "well-pump-sizing", "heated-driveway-sizing", "crawlspace-insulation-sizing", "hot-tub-electrical-pad-sizing", "geothermal-loop-sizing", "pool-fence-barrier-sizing", "chimney-liner-sizing", "skylight-daylight-sizing", "heat-pump-water-heater-sizing", "soundproofing-stc-materials", "impact-window-wind-load-sizing", "powered-attic-fan-sizing", "outdoor-kitchen-layout-sizing", "transfer-switch-circuit-sizing", "sunroom-enclosure-sizing", "gas-fireplace-insert-sizing", "radon-mitigation-fan-sizing", "custom-closet-shelving-sizing", "tub-to-shower-conversion-sizing", "frameless-shower-glass-sizing", "hurricane-shutter-panel-sizing", "pool-deck-resurfacing-materials", "ptac-unit-btu-sizing", "gas-line-pipe-sizing", "whole-house-water-filter-sizing", "above-ground-pool-pad-sizing", "pellet-stove-btu-vent-sizing", "home-ethernet-cat6-cable-sizing", "storm-shelter-safe-room-sizing", "front-stoop-steps-concrete-sizing", "whole-house-air-purifier-cfm-sizing", "main-water-line-pipe-sizing", "security-camera-nvr-storage-sizing", "paver-patio", "retaining-wall", "slope", "voltage-drop", "generator-sizing", "solar-sizing", "rafter-joist-span", "stair-stringer", "gutter-downspout", "pool-volume", "brick-block", "wallpaper", "egress-window", "stud-framing", "flooring-materials", "ac-tonnage", "furnace-sizing", "rebar", "metal-roof", "irrigation-water-usage", "heat-pump-sizing", "tankless-water-heater", "garage-door-sizing", "kitchen-countertop", "bathroom-layout", "sewer-line-slope", "attic-ventilation", "sump-pump-sizing", "sod", "french-drain", "soffit-fascia", "mini-split-sizing", "recessed-lighting", "crown-molding-trim", "stucco", "driveway-sealcoating", "ceiling-fan-sizing", "spray-foam-insulation", "crawl-space-encapsulation", "exterior-paint", "deck-stain", "chain-link-fence", "vinyl-siding", "shower-tile", "cabinet-paint", "concrete-walkway", "landscape-lighting", "fiber-cement-siding", "wood-fence", "stamped-concrete", "basement-waterproofing", "flat-roof", "fence-stain", "roof-coating", "concrete-sealer", "pool-resurfacing", "tile-roof", "ev-charger-sizing", "septic-tank-sizing", "duct-sizing", "basement-finishing-materials", "load-bearing-beam-sizing", "kitchen-remodel-layout", "adu-floor-plan-sizing", "air-sealing-weatherstripping", "dryer-vent-duct-length", "pond-volume-liner", "sliding-glass-door-sizing", "exterior-door-rough-opening", "interior-door-rough-opening", "plantation-shutter-sizing", "window-blinds-curtain-sizing", "popcorn-ceiling-removal-skim", "tuckpointing-mortar", "drywall-patch-repair", "concrete-driveway-replacement", "hardscape-fire-pit-patio", "bathroom-remodel-cost", "roof-replacement-cost", "hvac-replacement-cost", "roof-square-footage", "home-maintenance-checklist", "rainwater-cistern-catchment", "topsoil-compost-fill", "pergola-rafter-lumber", "raised-garden-bed-lumber", "wainscoting-board-and-batten", "conduit-fill-sizing", "wire-gauge-sizing", "subfloor-plywood-sheathing", "baseboard-casing-trim", "range-hood-cfm-sizing", "drop-ceiling-grid-tiles", "stone-veneer-mortar", "dumpster-size-volume", "screen-enclosure-mesh", "kitchen-island-clearance", "vinyl-plank-flooring-materials", "tv-mount-height-distance", "garage-door-opener-hp-sizing", "toilet-rough-in-clearance", "mirror-vanity-sizing", "garbage-disposal-hp-sizing", "grab-bar-height-placement", "walk-in-tub-sizing", "stair-lift-rail-sizing", "whole-house-surge-protector-sizing", "gfci-afci-breaker-outlet-sizing", "automatic-driveway-gate-sizing", "chimney-cricket-saddle-sizing", "home-theater-screen-sizing", "garage-door-spring-sizing", "holiday-lighting-length-sizing", "dishwasher-rough-in-sizing", "cabinet-refacing-materials", "wood-cedar-siding-materials", "foundation-crack-injection-sizing", "crawlspace-jack-post-sizing"];
 export declare const LIVE_EMBED_SLUGS: readonly LiveEmbedSlug[];
 export declare const STATIC_WIDGETS: Readonly<Record<StaticWidgetSlug, StaticWidgetEntry>>;
 export declare const CALCULATORS: readonly CalculatorEntry[];
@@ -2901,11 +3608,11 @@ catalog exactly; unknown identifiers and extra arguments fail closed.
 
 All tool argument schemas reject extra properties. Lists use the bundled snapshot;
 `total` counts matches before the limit and `returned` counts the emitted entries.
-`list_calculators.liveEmbedCount` is 108, including the 7 static widgets.
+`list_calculators.liveEmbedCount` is 209, including the 8 static widgets.
 
 | Tool | Required arguments | Optional arguments |
 |---|---|---|
-| `list_calculators` | None | `category`: string; `embeddableOnly`: boolean; `query`: string; `limit`: integer 1–165 |
+| `list_calculators` | None | `category`: string; `embeddableOnly`: boolean; `query`: string; `limit`: integer 1–201 |
 | `get_calculator` | `slug`: exact calculator or static widget identifier | None |
 | `list_datasets` | None | `domain`: string; `trade`: string; `limit`: integer 1–100 |
 | `get_dataset` | `id`: exact dataset or hub identifier | None |
@@ -2916,7 +3623,7 @@ All tool argument schemas reject extra properties. Lists use the bundled snapsho
 ```ts
 export declare const MCP_PROTOCOL_VERSION = "2025-06-18";
 export declare const MCP_SERVER_NAME = "instabids-home-calculators";
-export declare const MCP_SERVER_VERSION = "1.0.2";
+export declare const MCP_SERVER_VERSION = "1.1.0";
 export declare const SAFE_SLUG_RE: RegExp;
 export interface JsonRpcResponse {
   jsonrpc: "2.0";

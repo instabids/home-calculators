@@ -1,6 +1,6 @@
 # @instabids/home-calculators
 
-Keyless React and vanilla JavaScript embeds for **165 home-improvement calculators** (**108 live iframe/script widgets** via `https://instabids.ai/us/embed/w.js`) and **38 CC BY 4.0 US open datasets** (housing, building permits, rebates, weather alerts, utility rates, and state building rules) from InstaBids.
+Keyless React and vanilla JavaScript embeds for **201 home-improvement calculators** (**209 live iframe/script widgets** via `https://instabids.ai/us/embed/w.js`) and **38 CC BY 4.0 US open datasets** (housing, building permits, rebates, weather alerts, utility rates, and state building rules) from InstaBids.
 
 - **MIT License** SDK & **CC BY 4.0** open data
 - **Zero API keys, zero cookies, zero storage access, zero tracking beacons**
@@ -66,7 +66,7 @@ handle.destroy();
 // Or emit a copy-paste HTML <script> snippet
 const html = buildScriptTagSnippet("concrete", { credit: "off" });
 
-// Search all 165 calculator specs
+// Search all 201 calculator specs
 const hvacTools = searchCalculators("hvac");
 ```
 
@@ -126,18 +126,18 @@ Read https://instabids.ai/us/data-index.json and https://instabids.ai/us/data/mc
 |---|---|
 | `@instabids/home-calculators` | `mountCalculator`, `buildScriptTagSnippet`, `buildIframeSnippet`, `buildEmbedIframeUrl`, plus all catalog & dataset exports |
 | `@instabids/home-calculators/react` | `<InstaBidsCalculator />` SSR-safe React 18/19 component with origin-gated `postMessage` auto-resize |
-| `@instabids/home-calculators/catalog` | All **165** typed calculator specs (`CALCULATORS`), **101** live calculator embed slugs (`EMBED_CALCULATOR_SLUGS`), **7** live static widgets (`STATIC_WIDGETS`) = **108 live embeds** (`LIVE_EMBED_SLUGS`), `getCalculator`, `listCalculators`, `searchCalculators` |
+| `@instabids/home-calculators/catalog` | All **201** typed calculator specs (`CALCULATORS`), **201** live calculator embed slugs (`EMBED_CALCULATOR_SLUGS`), **8** live static widgets (`STATIC_WIDGETS`) = **209 live embeds** (`LIVE_EMBED_SLUGS`), `getCalculator`, `listCalculators`, `searchCalculators` |
 | `@instabids/home-calculators/datasets` | All **26** open-data JSON/CSV/MCP hub endpoints (`OPEN_DATA_HUBS`), all **38** CC BY 4.0 public-record source datasets (`PUBLIC_DATASETS`), `getOpenDataHub`, `getPublicDataset`, `listPublicDatasets`, `fetchDatasetJson` |
 | `@instabids/home-calculators/mcp` | Read-only tool definitions, JSON-RPC handlers, and `startMcpStdioServer` for Node >=18 |
 
-### Popular Live Embed Slugs (108 Total)
+### Popular Live Embed Slugs (209 Total)
 
 - **Roofing & Exterior:** `roof-squares`, `roof-pitch`, `metal-roof`, `flat-roof`, `tile-roof`, `roof-square-footage`, `roof-coating`, `soffit-fascia`, `gutter-downspout`, `gutter-guards`, `vinyl-siding`, `fiber-cement-siding`, `stucco`
 - **HVAC, Energy & Electrical:** `btu-hvac-sizing`, `ac-tonnage`, `heat-pump-sizing`, `furnace-sizing`, `dehumidifier-sizing`, `generator-sizing`, `electrical-panel-load`, `ev-charger-sizing`, `recessed-lighting`, `geothermal-loop-sizing`, `solar-sizing`, `solar-battery-sizing`, `radiant-floor-heating`, `attic-insulation-sizing`, `spray-foam-insulation`, `bathroom-exhaust-fan`, `ceiling-fan-sizing`, `landscape-lighting`, `home-ethernet-cat6-cable-sizing`
 - **Concrete, Framing & Sitework:** `concrete`, `cubic-yard`, `sonotube-concrete`, `rebar`, `concrete-walkway`, `concrete-driveway-replacement`, `stamped-concrete`, `concrete-sealer`, `asphalt`, `retaining-wall`, `paver-patio`, `french-drain`, `gravel`, `mulch`, `stud-framing`, `deck-boards`, `brick-block`, `shed-foundation`, `railing-baluster`, `driveway-sealcoating`
 - **Plumbing, Water & Pools:** `water-heater-sizing`, `tankless-water-heater`, `water-softener-sizing`, `septic-tank-sizing`, `pool-volume`, `pool-resurfacing`, `basement-waterproofing`, `crawl-space-encapsulation`, `pond-volume-liner`, `pool-deck-resurfacing-materials`
 - **Interior Finishes & Fencing:** `square-footage`, `paint`, `drywall`, `tile-grout-mortar`, `shower-tile`, `backsplash-tile`, `flooring-materials`, `hardwood-flooring`, `laminate-flooring`, `carpet`, `wallpaper`, `kitchen-countertop`, `kitchen-cabinets`, `wood-fence`, `vinyl-fence`, `chain-link-fence`, `aluminum-fence`, `basement-finishing-materials`, `custom-closet-shelving-sizing`, `plantation-shutter-sizing`, `window-blinds-curtain-sizing`
-- **State & Reference Static Widgets (7):** `deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`
+- Reference widgets include `deposit-limits`, `lifespan`, `mechanics-lien`, `homeowner-rights`, `contractor-rules-by-state`, `hiring-a-contractor-rules-by-state`, `home-job-readiness-grade`, `contractor-bid-sheet-builder`
 
 ## Read-only stdio MCP CLI
 
@@ -188,3 +188,18 @@ Homeowners anywhere in the US can post a job; once you send it, InstaBids finds 
 
 - SDK source code: [MIT License](./LICENSE)
 - Open datasets (`instabids.ai/us/*/data.{json,csv}` & `mcp.json`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Bid-sheet builder
+
+Use `contractor-bid-sheet-builder` as a reference widget with `data-credit="off"`.
+The page is [the bid-sheet builder](https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder).
+For older package versions, use the HTML loader directly. Check `LIVE_EMBED_SLUGS`
+before using a package helper. The website can serve widgets outside a given SDK snapshot.
+
+
+```html
+<script async src="https://instabids.ai/us/embed/w.js" data-widget="contractor-bid-sheet-builder" data-credit="off"></script>
+```
+
+The 2026-12-28 calculator snapshot lists 201 calculator targets and eight reference widgets.
+The 38 dataset descriptors retain their own 2026-12-26 snapshot date.

@@ -1,6 +1,6 @@
 ---
 name: instabids-home-calculators
-description: Embed keyless home-improvement calculators (108 live widgets, 165 definitions) and fetch 38 CC BY 4.0 US housing, permit, weather, and energy datasets using @instabids/home-calculators.
+description: Embed keyless home-improvement calculators (209 live widgets, 201 definitions) and fetch 38 CC BY 4.0 US housing, permit, weather, and energy datasets using @instabids/home-calculators.
 ---
 
 # Using `@instabids/home-calculators`
@@ -41,7 +41,7 @@ npm install @instabids/home-calculators
 
 ## 2. Picking a Valid Slug
 
-- Always pick an exact slug from `LIVE_EMBED_SLUGS` (`101` interactive calculators + `7` static state/reference widgets = `108` total) when embedding.
+- Always pick an exact slug from `LIVE_EMBED_SLUGS` (`201` interactive calculators + `8` static state/reference widgets = `209` total) when embedding.
 - Use `searchCalculators(query)` or `listCalculators({ embeddableOnly: true })` from `@instabids/home-calculators/catalog` to locate the exact slug for a trade.
 - Never invent slugs — `resolveEmbedTarget()`, `mountCalculator()`, and `<InstaBidsCalculator />` fail closed on unknown slugs.
 
@@ -78,3 +78,10 @@ catalog exactly; unknown identifiers and extra arguments fail closed.
 - Never attach tracking, referral, or ad query parameters to embed URLs.
 - Use `credit="off"` when the host page prefers a bare calculator without a footer caption.
 - Preserve CC BY 4.0 attribution when republishing open datasets.
+
+## Bid-sheet builder
+
+Use `contractor-bid-sheet-builder` as a reference widget with `data-credit="off"`.
+The page is [the bid-sheet builder](https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder).
+For older package versions, use the HTML loader directly. Check `LIVE_EMBED_SLUGS`
+before using a package helper. The website can serve widgets outside a given SDK snapshot.

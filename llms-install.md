@@ -24,7 +24,7 @@ if (!selected) throw new Error("No matching live embed");
 ```
 
 Select exact slugs from `LIVE_EMBED_SLUGS`; never transform a title into a slug.
-Consult `llms-full.txt` for all 108 entries. Unknown slugs fail closed.
+Consult `llms-full.txt` for all 209 entries. Unknown slugs fail closed.
 
 ## React / Next.js / Vite example
 
@@ -86,3 +86,10 @@ The five read-only tools are `list_calculators`, `get_calculator`, `list_dataset
 `get_dataset`, and `build_embed_snippet`. Dataset tools return CC BY 4.0 metadata
 and source links without fetching dataset contents. Identifiers must match the bundled
 catalog exactly; unknown identifiers and extra arguments fail closed.
+
+## Bid-sheet builder
+
+Use `contractor-bid-sheet-builder` as a reference widget with `data-credit="off"`.
+The page is [the bid-sheet builder](https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder).
+For older package versions, use the HTML loader directly. Check `LIVE_EMBED_SLUGS`
+before using a package helper. The website can serve widgets outside a given SDK snapshot.

@@ -50,7 +50,7 @@ export const OPEN_DATA_HUBS: readonly OpenDataHubEntry[] = [
     sourceUrl: "https://www.energy.gov/",
     name: "Home Project Material & Sizing Calculators",
     toolName: "get_home_project_calculators",
-    description: "Catalog of 165 home-project material and sizing calculators with engineering standards, inputs, and embed URLs.",
+    description: "Catalog of 201 home-project material and sizing calculators with engineering standards, inputs, and embed URLs.",
     canonicalUrl: `${SITE_ORIGIN}/us/calculators`,
     formats: ["json", "csv", "mcp"],
     primaryFields: ["slug", "title", "category", "formula_summary", "inputs", "canonical_url"],

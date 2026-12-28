@@ -31,8 +31,8 @@ HTML:
 
 ## Catalog and data rules
 
-Select exact members of `LIVE_EMBED_SLUGS`: 101 calculators and 7 static widgets.
-The 165 calculator specs include entries without live embeds. Filter with
+Select exact members of `LIVE_EMBED_SLUGS`: 201 calculators and 8 static widgets.
+All 201 calculator specs in this snapshot support embeds. Filter with
 `listCalculators({ embeddableOnly: true })`, then confirm membership before rendering.
 Unknown values must fail closed; never infer a URL from a title or a guessed slug.
 Use `credit="off"` for embeds and preserve CC BY 4.0 attribution for republished data.
@@ -73,3 +73,10 @@ The five read-only tools are `list_calculators`, `get_calculator`, `list_dataset
 `get_dataset`, and `build_embed_snippet`. Dataset tools return CC BY 4.0 metadata
 and source links without fetching dataset contents. Identifiers must match the bundled
 catalog exactly; unknown identifiers and extra arguments fail closed.
+
+## Bid-sheet builder
+
+Use `contractor-bid-sheet-builder` as a reference widget with `data-credit="off"`.
+The page is [the bid-sheet builder](https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder).
+For older package versions, use the HTML loader directly. Check `LIVE_EMBED_SLUGS`
+before using a package helper. The website can serve widgets outside a given SDK snapshot.

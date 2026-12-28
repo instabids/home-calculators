@@ -1,7 +1,7 @@
 {
   "name": "@instabids/home-calculators",
-  "version": "1.0.2",
-  "description": "Keyless React and vanilla JavaScript embeds for 165 home-improvement calculators (108 live widgets via instabids.ai/us/embed/w.js) plus 38 CC BY 4.0 US housing, permit, energy, and weather datasets.",
+  "version": "1.1.0",
+  "description": "201 home-project calculators and eight reference widgets including the bid-sheet builder. React and vanilla JS embeds, a local stdio MCP server and 38 US datasets.",
   "license": "MIT",
   "author": "InstaBids Labs, Inc. <support@instabids.ai>",
   "homepage": "https://instabids.ai/us/calculators",
