@@ -1,0 +1,299 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "InstaBids Home Calculator Data",
+    "version": "1.0.0",
+    "description": "Read calculator definitions, input requirements, formulas and source references. Match JSON records by slug. Use calculator_slug for calculator rows in the CSV download. These feeds return reference data and do not execute calculations.",
+    "contact": {
+      "name": "InstaBids",
+      "url": "https://instabids.ai/us/calculators"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://instabids.ai"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/us/calculators/index.json": {
+      "get": {
+        "operationId": "listCalculatorDefinitions",
+        "summary": "List calculator inputs and output fields",
+        "responses": {
+          "200": {
+            "description": "Calculator definitions and links to source material",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculatorIndex"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/calculators/data.json": {
+      "get": {
+        "operationId": "listCalculatorFormulas",
+        "summary": "Read formulas and reference standards",
+        "responses": {
+          "200": {
+            "description": "Formula summaries and equations by calculator",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormulaCatalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/calculators/data.csv": {
+      "get": {
+        "operationId": "downloadCalculatorData",
+        "summary": "Download calculator reference data as CSV",
+        "responses": {
+          "200": {
+            "description": "CSV with a header row followed by calculator, formula, constant and code records",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "description": "Columns in order are record_type, calculator_slug, key, value, unit_or_notes and standard_or_url."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalculatorIndex": {
+        "type": "object",
+        "required": [
+          "calculators",
+          "count"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "index_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "hub_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dataset_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string"
+          },
+          "lastUpdated": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "calculators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculatorDefinition"
+            }
+          }
+        }
+      },
+      "CalculatorDefinition": {
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "canonical_url",
+          "input_schema",
+          "output_fields"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Identifier shared with the formula catalog."
+          },
+          "trade": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "lastUpdated": {
+            "type": "string"
+          },
+          "source_read_date": {
+            "type": "string"
+          },
+          "primary_standard": {
+            "type": "string"
+          },
+          "code_focus": {
+            "type": "string"
+          },
+          "citation_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "execution": {
+            "type": "string"
+          },
+          "default_input": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "output_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "web_widget": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "FormulaCatalog": {
+        "type": "object",
+        "required": [
+          "calculators"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "canonicalHub": {
+            "type": "string",
+            "format": "uri"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "standardsConstants": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "stateBuildingCodes": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "calculators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculatorFormula"
+            }
+          }
+        }
+      },
+      "CalculatorFormula": {
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "url",
+          "formulaSummary",
+          "formulaEquations"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Identifier shared with the calculator index."
+          },
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "category": {
+            "type": "string"
+          },
+          "primaryStandard": {
+            "type": "string"
+          },
+          "formulaSummary": {
+            "type": "string"
+          },
+          "formulaEquations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "permitTriggers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prepAndDisposalChecklist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changeOrderTraps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "url": "https://instabids.ai/us/calculators",
+    "description": "Browse calculators and download data"
+  }
+}
