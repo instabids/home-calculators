@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-28
 
 - Add 36 calculator definitions and enable 64 existing definitions for embedding.
 - Add the Open Home Quote Standard bid-sheet builder as the eighth reference widget.
